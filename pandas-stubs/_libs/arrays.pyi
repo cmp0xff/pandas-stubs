@@ -4,8 +4,9 @@ from typing import (
     Self,
 )
 
+from pandas._stubs_only import AnyArrayLikeInt
+
 from pandas._typing import (
-    AnyArrayLikeInt,
     AxisInt,
     DtypeObj,
     Shape,

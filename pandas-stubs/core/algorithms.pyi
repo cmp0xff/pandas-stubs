@@ -4,6 +4,10 @@ from typing import (
     overload,
 )
 
+from pandas._stubs_only import (
+    T_EXTENSION_ARRAY,
+    IntervalT,
+)
 from pandas.api.extensions import ExtensionArray
 from pandas.core.arrays.categorical import Categorical
 from pandas.core.indexes.base import Index
@@ -17,9 +21,7 @@ from pandas.core.indexes.timedeltas import TimedeltaIndex
 from pandas.core.series import Series
 
 from pandas._typing import (
-    T_EXTENSION_ARRAY,
     GenericT,
-    IntervalT,
     ShapeT,
     TakeIndexer,
     np_1darray,

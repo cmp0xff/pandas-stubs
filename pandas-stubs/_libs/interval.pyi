@@ -9,6 +9,7 @@ from typing import (
 
 import numpy as np
 from pandas._stubs_only import (
+    IntervalT,
     OrderableScalarT,
     OrderableT,
     OrderableTimesT,
@@ -21,7 +22,6 @@ from pandas._libs.tslibs.timedeltas import Timedelta
 from pandas._libs.tslibs.timestamps import Timestamp
 from pandas._typing import (
     IntervalClosedType,
-    IntervalT,
     np_1darray_bool,
     np_ndarray,
 )

@@ -14,6 +14,7 @@ from typing import (
     type_check_only,
 )
 
+from pandas._stubs_only import S2
 from pandas.core.arrays.categorical import Categorical
 from pandas.core.arrays.string_ import BaseStringArray
 from pandas.core.col import Expression
@@ -25,7 +26,6 @@ from pandas.core.series import Series
 from pandas._libs.missing import NAType
 from pandas._libs.tslibs.nattype import NaTType
 from pandas._typing import (
-    S2,
     AlignJoin,
     Dtype,
     DtypeObj,

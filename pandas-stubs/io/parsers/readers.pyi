@@ -14,6 +14,11 @@ from typing import (
     overload,
 )
 
+from pandas._stubs_only import (
+    CSVQuoting,
+    HashableT1,
+    ListLikeHashable,
+)
 from pandas.core.frame import DataFrame
 from typing_extensions import override
 
@@ -21,13 +26,10 @@ from pandas._libs.lib import NoDefault
 from pandas._typing import (
     CompressionOptions,
     CSVEngine,
-    CSVQuoting,
     DtypeArg,
     DtypeBackend,
     FilePath,
     HashableT,
-    HashableT1,
-    ListLikeHashable,
     ReadCsvBuffer,
     StorageOptions,
     UsecolsArgType,

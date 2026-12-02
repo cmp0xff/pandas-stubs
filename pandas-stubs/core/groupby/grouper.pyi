@@ -5,6 +5,11 @@ from typing import (
     overload,
 )
 
+from pandas._stubs_only import (
+    Incomplete,
+    KeysArgType,
+    ListLikeHashable,
+)
 from pandas.core.resample import TimeGrouper
 from typing_extensions import override
 
@@ -12,10 +17,7 @@ from pandas._libs.lib import NoDefault
 from pandas._typing import (
     Axis,
     Frequency,
-    Incomplete,
-    KeysArgType,
     Level,
-    ListLikeHashable,
 )
 
 class Grouper:

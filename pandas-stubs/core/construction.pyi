@@ -11,6 +11,10 @@ from typing import (
 )
 
 import numpy as np
+from pandas._stubs_only import (
+    IntervalT,
+    PyArrowNotStrDtypeArg,
+)
 from pandas.core.arrays.arrow import ArrowExtensionArray
 from pandas.core.arrays.base import ExtensionArray
 from pandas.core.arrays.boolean import BooleanArray
@@ -49,7 +53,6 @@ from pandas._typing import (
     BuiltinObjectDtypeArg,
     BuiltinStrDtypeArg,
     CategoryDtypeArg,
-    IntervalT,
     Just,
     NumpyNotTimeDtypeArg,
     NumpyTimedeltaDtypeArg,
@@ -61,7 +64,6 @@ from pandas._typing import (
     PandasStrDtypeArg,
     PandasTimestampDtypeArg,
     PandasUIntDtypeArg,
-    PyArrowNotStrDtypeArg,
     PyArrowStrDtypeArg,
     TimedeltaDtypeArg,
     np_1darray_td,

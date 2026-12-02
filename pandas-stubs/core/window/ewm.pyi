@@ -7,20 +7,20 @@ from pandas import (
     DataFrame,
     Series,
 )
+from pandas._stubs_only import (
+    EWMAggFuncTypeFrame,
+    EWMAggFuncTypeSeriesToFrame,
+    EWMAggName,
+    WindowingEngine,
+    WindowingEngineKwargs,
+)
 from pandas.core.window.rolling import (
     BaseWindow,
     BaseWindowGroupBy,
 )
 from typing_extensions import override
 
-from pandas._typing import (
-    EWMAggFuncTypeFrame,
-    EWMAggFuncTypeSeriesToFrame,
-    EWMAggName,
-    NDFrameT,
-    WindowingEngine,
-    WindowingEngineKwargs,
-)
+from pandas._typing import NDFrameT
 
 class ExponentialMovingWindow(BaseWindow[NDFrameT]):
     def mean(

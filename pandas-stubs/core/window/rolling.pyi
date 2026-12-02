@@ -18,21 +18,23 @@ from pandas import (
     Index,
     Series,
 )
-from pandas.core.indexers import BaseIndexer
-
-from pandas._libs.tslibs import BaseOffset
-from pandas._typing import (
-    AxisInt,
+from pandas._stubs_only import (
     CalculationMethod,
-    IntervalClosedType,
-    NDFrameT,
-    P,
-    QuantileInterpolation,
     WindowAggFuncTypeBase,
     WindowAggFuncTypeFrame,
     WindowAggFuncTypeSeriesToFrame,
     WindowingEngine,
     WindowingEngineKwargs,
+)
+from pandas.core.indexers import BaseIndexer
+
+from pandas._libs.tslibs import BaseOffset
+from pandas._typing import (
+    AxisInt,
+    IntervalClosedType,
+    NDFrameT,
+    P,
+    QuantileInterpolation,
     WindowingRankType,
 )
 

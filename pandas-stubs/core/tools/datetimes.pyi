@@ -16,6 +16,7 @@ from pandas import (
     Index,
     Timestamp,
 )
+from pandas._stubs_only import DictConvertible
 from pandas.core.arrays import ExtensionArray
 from pandas.core.indexes.datetimes import DatetimeIndex
 from pandas.core.series import Series
@@ -23,7 +24,6 @@ from pandas.core.series import Series
 from pandas._libs.tslibs import NaTType
 from pandas._typing import (
     AnyArrayLike,
-    DictConvertible,
     RaiseCoerce,
     TimestampConvertibleTypes,
     np_ndarray_anyint,

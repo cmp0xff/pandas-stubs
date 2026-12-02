@@ -21,6 +21,10 @@ from typing import (
 )
 
 import numpy as np
+from pandas._stubs_only import (
+    NaTStrings,
+    PeriodFrequency,
+)
 from pandas.core.indexes.base import Index
 from pandas.core.indexes.datetimes import DatetimeIndex
 from pandas.core.indexes.timedeltas import TimedeltaIndex
@@ -34,8 +38,6 @@ from pandas._libs.tslibs import (
 )
 from pandas._libs.tslibs.nattype import NaTType
 from pandas._typing import (
-    NaTStrings,
-    PeriodFrequency,
     ShapeT,
     TimestampNonexistent,
     TimeUnit,

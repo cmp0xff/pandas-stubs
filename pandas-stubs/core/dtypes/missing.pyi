@@ -9,6 +9,10 @@ from pandas import (
     Index,
     Series,
 )
+from pandas._stubs_only import (
+    ScalarT,
+    ScalarT0,
+)
 from pandas.core.arrays import ExtensionArray
 from typing_extensions import (
     TypeIs,
@@ -19,8 +23,6 @@ from pandas._libs.missing import NAType
 from pandas._libs.tslibs import NaTType
 from pandas._typing import (
     Scalar,
-    ScalarT,
-    ScalarT0,
     ShapeT,
     np_1darray_bool,
     np_ndarray,

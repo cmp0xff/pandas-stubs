@@ -14,6 +14,7 @@ from typing import (
 
 import numpy as np
 from pandas._stubs_only import (
+    AxesData,
     ScalarArrayIndexDatetime,
     ScalarArrayIndexTimedelta,
 )
@@ -29,7 +30,6 @@ from pandas._libs import Timedelta
 from pandas._libs.lib import NoDefault
 from pandas._libs.tslibs.period import Period
 from pandas._typing import (
-    AxesData,
     Frequency,
     Just,
     TimedeltaConvertibleTypes,

@@ -9,7 +9,10 @@ from typing import (
 )
 
 import numpy as np
-from pandas._stubs_only import IndexSubclassBase
+from pandas._stubs_only import (
+    IndexSubclassBase,
+    MaskType,
+)
 from pandas.core.arrays.boolean import BooleanArray
 from pandas.core.base import IndexOpsMixin
 from pandas.core.indexes.base import Index
@@ -19,7 +22,6 @@ from pandas._typing import (
     AnyArrayLike,
     Dtype,
     HashableT,
-    MaskType,
     Scalar,
     np_1darray_intp,
     np_ndarray_anyint,

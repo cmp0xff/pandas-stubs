@@ -15,6 +15,10 @@ from typing import (
 
 import numpy as np
 import pandas as pd
+from pandas._stubs_only import (
+    IndexReplaceValue,
+    MaskType,
+)
 from pandas.api.typing import FrozenList
 from pandas.core.indexes.base import Index
 from typing_extensions import override
@@ -25,10 +29,8 @@ from pandas._typing import (
     Dtype,
     HashableT,
     IndexLabel,
-    IndexReplaceValue,
     Label,
     Level,
-    MaskType,
     NaPosition,
     NumpyNotTimeDtypeArg,
     NumpyTimedeltaDtypeArg,

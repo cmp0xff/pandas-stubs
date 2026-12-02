@@ -8,6 +8,10 @@ from typing import (
     TypeAlias,
 )
 
+from pandas._stubs_only import (
+    ExtScalarOrNA,
+    MaskType,
+)
 from pandas.core.base import IndexOpsMixin
 from typing_extensions import TypeVar
 
@@ -17,8 +21,6 @@ from pandas._libs.tslibs.nattype import NaTType
 from pandas._typing import (
     Axis,
     AxisInt,
-    ExtScalarOrNA,
-    MaskType,
     Scalar,
 )
 

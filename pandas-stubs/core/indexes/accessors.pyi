@@ -14,6 +14,11 @@ from typing import (
     type_check_only,
 )
 
+from pandas._stubs_only import (
+    PeriodFrequency,
+    TimestampConvention,
+    TimeZones,
+)
 from pandas.core.accessor import PandasDelegate
 from pandas.core.arrays.base import ExtensionArray
 from pandas.core.arrays.categorical import Categorical
@@ -36,12 +41,9 @@ from pandas._libs.tslibs.timedeltas import Timedelta
 from pandas._libs.tslibs.timestamps import Timestamp
 from pandas._typing import (
     Frequency,
-    PeriodFrequency,
     TimeAmbiguous,
     TimeNonexistent,
-    TimestampConvention,
     TimeUnit,
-    TimeZones,
     np_1darray_bool,
     np_1darray_object,
 )

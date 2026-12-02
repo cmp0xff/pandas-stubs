@@ -12,6 +12,7 @@ from typing import (
     overload,
 )
 
+from pandas._stubs_only import TimestampConvention
 from pandas.core.frame import DataFrame
 from pandas.core.groupby.generic import SeriesGroupBy
 from pandas.core.groupby.groupby import BaseGroupBy
@@ -28,7 +29,6 @@ from pandas._typing import (
     NDFrameT,
     Scalar,
     TimeGrouperOrigin,
-    TimestampConvention,
     np_ndarray_float,
 )
 

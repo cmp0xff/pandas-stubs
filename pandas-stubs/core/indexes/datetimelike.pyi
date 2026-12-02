@@ -5,6 +5,7 @@ from typing import (
 )
 
 import numpy as np
+from pandas._stubs_only import GenericT_co
 from pandas.core.indexes.extension import ExtensionIndex
 from typing_extensions import override
 
@@ -12,7 +13,6 @@ from pandas._libs.tslibs import BaseOffset
 from pandas._typing import (
     S1,
     AxisIndex,
-    GenericT_co,
     TimeUnit,
     np_1darray_int64,
     np_ndarray_complex,

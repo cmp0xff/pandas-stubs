@@ -18,6 +18,11 @@ from typing import (
 
 from odf.opendocument import OpenDocument  # pyright: ignore[reportMissingTypeStubs]
 from openpyxl.workbook.workbook import Workbook
+from pandas._stubs_only import (
+    ExcelReadEngine,
+    ExcelWriteEngine,
+    ListLikeHashable,
+)
 from pandas.core.frame import DataFrame
 from pyxlsb.workbook import (  # pyright: ignore[reportMissingTypeStubs]
     Workbook as PyXlsbWorkbook,
@@ -32,12 +37,9 @@ from pandas._libs.lib import NoDefault
 from pandas._typing import (
     Dtype,
     DtypeBackend,
-    ExcelReadEngine,
-    ExcelWriteEngine,
     ExcelWriterIfSheetExists,
     FilePath,
     IntStrT,
-    ListLikeHashable,
     ReadBuffer,
     StorageOptions,
     UsecolsArgType,

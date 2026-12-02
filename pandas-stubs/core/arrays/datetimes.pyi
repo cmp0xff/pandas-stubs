@@ -3,6 +3,7 @@ from datetime import tzinfo as _tzinfo
 from typing import Self
 
 import numpy as np
+from pandas._stubs_only import TimeZones
 from pandas.core.arrays.datetimelike import (
     DatelikeOps,
     TimelikeOps,
@@ -21,7 +22,6 @@ from pandas._typing import (
     PandasTimestampDtypeArg,
     TimeAmbiguous,
     TimeNonexistent,
-    TimeZones,
     np_1darray_bool,
     np_1darray_float,
     np_1darray_int32,

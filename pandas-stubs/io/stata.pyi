@@ -11,6 +11,11 @@ from typing import (
     overload,
 )
 
+from pandas._stubs_only import (
+    HashableT1,
+    HashableT3,
+    StataDateFormat,
+)
 from pandas.core.frame import DataFrame
 from typing_extensions import override
 
@@ -18,11 +23,8 @@ from pandas._typing import (
     CompressionOptions,
     FilePath,
     HashableT,
-    HashableT1,
     HashableT2,
-    HashableT3,
     ReadBuffer,
-    StataDateFormat,
     StorageOptions,
     WriteBuffer,
 )

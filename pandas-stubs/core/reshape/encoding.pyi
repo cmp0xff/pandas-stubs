@@ -4,11 +4,11 @@ from collections.abc import (
 )
 
 from pandas import DataFrame
+from pandas._stubs_only import HashableT1
 
 from pandas._typing import (
     AnyArrayLike,
     Dtype,
-    HashableT1,
     HashableT2,
 )
 

@@ -24,6 +24,12 @@ from typing import (
 
 import numpy as np
 from pandas import Index
+from pandas._stubs_only import (
+    CSVQuoting,
+    FileWriteMode,
+    HashableT1,
+    HDFCompLib,
+)
 from pandas.core.resample import DatetimeIndexResampler
 from pandas.core.series import Series
 from sqlalchemy.engine import Connectable
@@ -34,18 +40,14 @@ from pandas._typing import (
     Axis,
     CompressionOptions,
     CovariantList,
-    CSVQuoting,
     Dtype,
     DtypeBackend,
     ExcelWriterMergeCells,
     FilePath,
-    FileWriteMode,
     FloatFormatType,
     FormattersType,
     Frequency,
-    HashableT1,
     HashableT2,
-    HDFCompLib,
     IgnoreRaise,
     IndexLabel,
     Level,

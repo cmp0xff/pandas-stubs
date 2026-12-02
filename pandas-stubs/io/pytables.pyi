@@ -15,6 +15,11 @@ from pandas import (
     DataFrame,
     Series,
 )
+from pandas._stubs_only import (
+    HashableT1,
+    HashableT3,
+    HDFCompLib,
+)
 from pandas.core.computation.pytables import PyTablesExpr
 from pandas.core.generic import NDFrame
 
@@ -23,10 +28,7 @@ from pandas._typing import (
     BaseBuffer,
     FilePath,
     HashableT,
-    HashableT1,
     HashableT2,
-    HashableT3,
-    HDFCompLib,
 )
 
 Term = PyTablesExpr

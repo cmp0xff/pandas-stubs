@@ -9,6 +9,11 @@ from typing import (
 )
 
 import numpy as np
+from pandas._stubs_only import (
+    DTypeLike,
+    GenericT_co,
+    SupportsDType,
+)
 from pandas.core.accessor import DirNamesMixin
 from pandas.core.arraylike import OpsMixin
 from pandas.core.arrays.categorical import Categorical
@@ -20,12 +25,9 @@ from pandas._typing import (
     S1,
     AxisIndex,
     DropKeep,
-    DTypeLike,
     GenericT,
-    GenericT_co,
     ListLike,
     Scalar,
-    SupportsDType,
     np_1darray,
     np_1darray_intp,
 )
