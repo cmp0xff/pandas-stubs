@@ -18,6 +18,13 @@ from typing import (
     overload,
 )
 
+from pandas._stubs_only import (
+    CalculationMethod,
+    MaskType,
+    TimestampConvention,
+    WindowingEngine,
+    WindowingEngineKwargs,
+)
 from pandas.core.frame import DataFrame
 from pandas.core.groupby.generic import (
     DataFrameGroupBy,
@@ -46,12 +53,10 @@ from pandas._libs.tslibs import BaseOffset
 from pandas._typing import (
     S1,
     AnyArrayLike,
-    CalculationMethod,
     CovariantList,
     Dtype,
     Frequency,
     IntervalClosedType,
-    MaskType,
     NDFrameT,
     P,
     RandomState,
@@ -59,10 +64,7 @@ from pandas._typing import (
     T,
     TimedeltaConvertibleTypes,
     TimeGrouperOrigin,
-    TimestampConvention,
     TimestampConvertibleTypes,
-    WindowingEngine,
-    WindowingEngineKwargs,
     np_1darray_int64,
     np_ndarray_dt,
 )

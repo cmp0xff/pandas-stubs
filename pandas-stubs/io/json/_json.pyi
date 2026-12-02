@@ -11,6 +11,10 @@ from typing import (
     overload,
 )
 
+from pandas._stubs_only import (
+    JsonFrameOrient,
+    JsonSeriesOrient,
+)
 from pandas.core.frame import DataFrame
 from pandas.core.series import Series
 from typing_extensions import override
@@ -23,8 +27,6 @@ from pandas._typing import (
     FilePath,
     HashableT,
     JSONEngine,
-    JsonFrameOrient,
-    JsonSeriesOrient,
     NDFrameT,
     ReadBuffer,
     StorageOptions,

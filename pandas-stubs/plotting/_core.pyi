@@ -17,6 +17,11 @@ from matplotlib.axes import Axes
 from matplotlib.colors import Colormap
 from matplotlib.lines import Line2D
 import pandas as pd
+from pandas._stubs_only import (
+    HashableT1,
+    HashableT3,
+    ListLikeHashable,
+)
 from pandas.core.frame import DataFrame
 from pandas.core.series import Series
 from scipy.stats import gaussian_kde
@@ -25,10 +30,7 @@ from pandas._typing import (
     AnyArrayLike,
     ArrayLike,
     HashableT,
-    HashableT1,
     HashableT2,
-    HashableT3,
-    ListLikeHashable,
     np_1darray_object,
     np_2darray_object,
     np_ndarray_float,

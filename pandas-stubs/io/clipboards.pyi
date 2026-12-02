@@ -10,17 +10,19 @@ from typing import (
     overload,
 )
 
+from pandas._stubs_only import (
+    CSVQuoting,
+    ListLikeHashable,
+)
 from pandas.core.frame import DataFrame
 
 from pandas._libs.lib import NoDefault
 from pandas._typing import (
     CompressionOptions,
     CSVEngine,
-    CSVQuoting,
     DtypeArg,
     DtypeBackend,
     HashableT,
-    ListLikeHashable,
     StorageOptions,
     UsecolsArgType,
 )

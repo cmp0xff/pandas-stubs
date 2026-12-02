@@ -17,8 +17,11 @@ from typing import (
 import numpy as np
 import pandas as pd
 from pandas._stubs_only import (
+    AxesData,
+    DateAndDatetimeLike,
     ScalarArrayIndexDatetime,
     ScalarArrayIndexTimedelta,
+    TimeZones,
 )
 from pandas.core.frame import DataFrame
 from pandas.core.indexes.accessors import DatetimeIndexProperties
@@ -34,12 +37,9 @@ from typing_extensions import (
 from pandas._libs.tslibs.offsets import BaseOffset
 from pandas._libs.tslibs.timestamps import Timestamp
 from pandas._typing import (
-    AxesData,
-    DateAndDatetimeLike,
     Frequency,
     IntervalClosedType,
     TimeUnit,
-    TimeZones,
     np_1darray_intp,
     np_ndarray,
     np_ndarray_bool,

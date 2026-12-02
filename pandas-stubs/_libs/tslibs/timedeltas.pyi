@@ -14,6 +14,7 @@ from typing import (
 
 import numpy as np
 from numpy import typing as npt
+from pandas._stubs_only import NaTStrings
 from pandas.core.indexes.base import Index
 from pandas.core.indexes.datetimes import DatetimeIndex
 from pandas.core.indexes.period import PeriodIndex
@@ -27,7 +28,6 @@ from pandas._libs.tslibs.timestamps import Timestamp
 from pandas._typing import (
     Frequency,
     Just,
-    NaTStrings,
     ShapeT,
     TimeUnit,
     np_1darray_bool,

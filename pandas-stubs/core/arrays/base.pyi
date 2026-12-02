@@ -11,10 +11,10 @@ from typing import (
 
 import numpy as np
 from numpy import typing as npt
+from pandas._stubs_only import AnyArrayLikeInt
 from pandas.core.indexes.base import Index
 
 from pandas._typing import (
-    AnyArrayLikeInt,
     ArrayLike,
     AstypeArg,
     AxisInt,

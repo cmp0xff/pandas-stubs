@@ -13,6 +13,7 @@ from typing import (
 )
 
 from matplotlib.colors import Colormap
+from pandas._stubs_only import HashableT1
 from pandas.core.frame import DataFrame
 from pandas.core.series import Series
 
@@ -21,7 +22,6 @@ from pandas._typing import (
     ExcelWriterMergeCells,
     FilePath,
     HashableT,
-    HashableT1,
     HashableT2,
     IndexLabel,
     IntervalClosedType,

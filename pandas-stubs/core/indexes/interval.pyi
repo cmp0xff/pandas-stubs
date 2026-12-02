@@ -16,6 +16,9 @@ import numpy as np
 import pandas as pd
 from pandas import Index
 from pandas._stubs_only import (
+    DatetimeLike,
+    IntervalT,
+    MaskType,
     OrderableScalarT,
     OrderableT,
     OrderableTimesT,
@@ -29,12 +32,9 @@ from pandas._libs.interval import (
 )
 from pandas._libs.tslibs.timedeltas import Timedelta
 from pandas._typing import (
-    DatetimeLike,
     DtypeArg,
     Frequency,
     IntervalClosedType,
-    IntervalT,
-    MaskType,
     np_1darray_bool,
     np_1darray_dt,
     np_1darray_float,

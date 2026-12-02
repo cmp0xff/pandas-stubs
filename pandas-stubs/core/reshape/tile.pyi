@@ -14,10 +14,10 @@ from pandas import (
     IntervalIndex,
     Timestamp,
 )
+from pandas._stubs_only import IntervalT
 from pandas.core.series import Series
 
 from pandas._typing import (
-    IntervalT,
     Label,
     np_1darray_float,
     np_1darray_intp,

@@ -14,6 +14,8 @@ import numpy as np
 import pandas as pd
 from pandas import Index
 from pandas._stubs_only import (
+    AnyArrayLikeInt,
+    AxesData,
     PeriodAddSub,
     ScalarArrayIndexPeriod,
 )
@@ -27,8 +29,6 @@ from pandas._libs.tslibs import (
     Period,
 )
 from pandas._typing import (
-    AnyArrayLikeInt,
-    AxesData,
     Dtype,
     Frequency,
     np_1darray_intp,

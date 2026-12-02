@@ -4,16 +4,12 @@ from collections.abc import (
     Callable,
     Hashable,
     Iterator,
-    KeysView,
     Mapping,
-    MutableSequence,
     Sequence,
 )
 import datetime
 from datetime import tzinfo
 from os import PathLike
-from re import Pattern
-import sys
 from typing import (
     TYPE_CHECKING,
     Any,
@@ -23,7 +19,6 @@ from typing import (
     Protocol,
     SupportsIndex,
     TypeAlias,
-    TypedDict,
     overload,
 )
 
@@ -32,15 +27,10 @@ from numpy import typing as npt
 import pandas as pd
 from pandas.core.arrays import (
     ExtensionArray,
-    IntegerArray,
 )
-from pandas.core.col import Expression
-from pandas.core.frame import DataFrame
 from pandas.core.generic import NDFrame
-from pandas.core.groupby.grouper import Grouper
 from pandas.core.indexes.base import Index
 from pandas.core.series import Series
-from pandas.core.tools.datetimes import FulldatetimeDict
 from typing_extensions import (
     ParamSpec,
     TypeVar,
@@ -63,43 +53,21 @@ from pandas.core.dtypes.dtypes import (
 )
 
 from pandas.io.formats.format import EngFormatter
-from pandas.tseries.offsets import (
-    Day,
-    Hour,
-    Micro,
-    Milli,
-    Minute,
-    MonthEnd,
-    Nano,
-    QuarterEnd,
-    Second,
-    Week,
-    YearEnd,
-)
 
 P = ParamSpec("P")
 
 HashableT = TypeVar("HashableT", bound=Hashable)
 HashableT0 = TypeVar("HashableT0", bound=Hashable, default=Any)
-HashableT1 = TypeVar("HashableT1", bound=Hashable)
 HashableT2 = TypeVar("HashableT2", bound=Hashable)
-HashableT3 = TypeVar("HashableT3", bound=Hashable)
-HashableT4 = TypeVar("HashableT4", bound=Hashable)
-HashableT5 = TypeVar("HashableT5", bound=Hashable)
 
 # array-like
 
 ArrayLike: TypeAlias = ExtensionArray | npt.NDArray[Any]
 AnyArrayLike: TypeAlias = ArrayLike | Index | Series
-if TYPE_CHECKING:
-    AnyArrayLikeInt: TypeAlias = (
-        IntegerArray | Index[int] | Series[int] | npt.NDArray[np.integer]
-    )
 
 # list-like
 
 _T_co = TypeVar("_T_co", covariant=True)
-_T_contra = TypeVar("_T_contra", contravariant=True)
 
 # TODO: caveats pandas-dev/pandas-stubs#1609 hauntsaninja/useful_types#25
 class SequenceNotStr(Protocol[_T_co]):
@@ -120,7 +88,6 @@ ListLike: TypeAlias = AnyArrayLike | SequenceNotStr[Any] | range
 
 PythonScalar: TypeAlias = str | bool | complex
 DatetimeLikeScalar: TypeAlias = Period | Timestamp | Timedelta
-PandasScalar: TypeAlias = Period | Timestamp | Timedelta | Interval
 
 _IndexIterScalar: TypeAlias = (
     str
@@ -140,8 +107,6 @@ _IndexIterScalar: TypeAlias = (
 ScalarNoComplex: TypeAlias = _IndexIterScalar | np.integer | np.floating
 Scalar: TypeAlias = ScalarNoComplex | complex | np.complexfloating
 ScalarOrNA: TypeAlias = Scalar | NAType | NaTType | None
-ExtScalar: TypeAlias = Scalar | np.bool_ | Period | Interval
-ExtScalarOrNA: TypeAlias = ExtScalar | NAType | NaTType | None
 IntStrT = TypeVar("IntStrT", int, str)
 
 # timestamp and timedelta convertible types
@@ -163,7 +128,6 @@ TimestampNonexistent: TypeAlias = (
 TimedeltaConvertibleTypes: TypeAlias = (
     Timedelta | datetime.timedelta | np.timedelta64 | np.integer | float | str
 )
-NaTStrings: TypeAlias = Literal["", "NaT", "nat", "NAT", "nan", "NaN", "NAN"]
 
 Timezone: TypeAlias = str | tzinfo  # Not used in pandas or the stubs
 
@@ -176,7 +140,6 @@ ToTimestampHow: TypeAlias = Literal["s", "e", "start", "end"]
 NDFrameT = TypeVar("NDFrameT", bound=NDFrame)
 
 IndexT = TypeVar("IndexT", bound=Index)
-T_EXTENSION_ARRAY = TypeVar("T_EXTENSION_ARRAY", bound=ExtensionArray)
 
 # From _typing.py, not used here:
 # FreqIndexT = TypeVar("FreqIndexT", "DatetimeIndex", "PeriodIndex", "TimedeltaIndex")
@@ -193,20 +156,6 @@ Suffixes: TypeAlias = tuple[str | None, str | None] | list[str | None]
 Ordered: TypeAlias = bool | None
 JSONSerializable: TypeAlias = PythonScalar | list[Any] | dict[str, Any]
 Frequency: TypeAlias = str | BaseOffset
-PeriodFrequency: TypeAlias = (
-    str
-    | Day
-    | Hour
-    | Minute
-    | Second
-    | Milli
-    | Micro
-    | Nano
-    | YearEnd
-    | QuarterEnd
-    | MonthEnd
-    | Week
-)
 Axes: TypeAlias = ListLike
 
 RandomState: TypeAlias = (
@@ -611,60 +560,11 @@ AggFuncTypeDictSeries: TypeAlias = Mapping[HashableT, AggFuncTypeBase[P]]
 AggFuncTypeDictFrame: TypeAlias = Mapping[
     HashableT, AggFuncTypeBase[P] | Sequence[AggFuncTypeBase[P]]
 ]
-AggFuncTypeSeriesToFrame: TypeAlias = (
-    Sequence[AggFuncTypeBase[P]] | AggFuncTypeDictSeries[HashableT, P]
-)
-AggFuncTypeFrame: TypeAlias = (
-    AggFuncTypeBase[P]
-    | Sequence[AggFuncTypeBase[P]]
-    | AggFuncTypeDictFrame[HashableT, P]
-)
 AggFuncTypeDict: TypeAlias = (
     AggFuncTypeDictSeries[HashableT, P] | AggFuncTypeDictFrame[HashableT, P]
 )
 AggFuncType: TypeAlias = (
     AggFuncTypeBase[P] | Sequence[AggFuncTypeBase[P]] | AggFuncTypeDict[HashableT, P]
-)
-
-# String `func` names a window method (pandas/core/window/{rolling,ewm}.py), a
-# closed set. EWM has only EWMAggName and rejects callables.
-EWMAggName: TypeAlias = Literal["corr", "cov", "mean", "std", "sum", "var"]
-RollingOnlyAggName: TypeAlias = Literal[
-    "count",
-    "first",
-    "kurt",
-    "last",
-    "max",
-    "median",
-    "min",
-    "nunique",
-    "quantile",
-    "rank",
-    "sem",
-    "skew",
-]
-# Scalar `func` for Rolling/Expanding.aggregate. Weighted Window inherits it
-# but only has sum/mean/var/std.
-WindowAggFuncTypeBase: TypeAlias = (
-    Callable[P, Any] | EWMAggName | RollingOnlyAggName | np.ufunc
-)
-# List/dict elements stay open `str` so stored variables still match;
-# SequenceNotStr keeps a bare `str` out of the list branch.
-WindowAggFuncTypeSeriesToFrame: TypeAlias = (
-    SequenceNotStr[AggFuncTypeBase[P]] | AggFuncTypeDictSeries[HashableT, P]
-)
-WindowAggFuncTypeFrame: TypeAlias = (
-    WindowAggFuncTypeBase[P]
-    | SequenceNotStr[AggFuncTypeBase[P]]
-    | AggFuncTypeDictFrame[HashableT, P]
-)
-# List/dict forms of EWM.aggregate: list/tuple, not SequenceNotStr, because
-# mypy does not check SequenceNotStr elements of an inline list (GH #1609).
-EWMAggFuncTypeSeriesToFrame: TypeAlias = (
-    list[str] | tuple[str, ...] | Mapping[HashableT, str]
-)
-EWMAggFuncTypeFrame: TypeAlias = (
-    EWMAggName | list[str] | tuple[str, ...] | Mapping[HashableT, str | Sequence[str]]
 )
 
 # Not used in stubs
@@ -825,7 +725,6 @@ XMLParsers: TypeAlias = Literal["lxml", "etree"]
 HTMLFlavors: TypeAlias = Literal["lxml", "html5lib", "bs4"]
 
 # Interval closed type
-IntervalT = TypeVar("IntervalT", bound=Interval, default=Interval)
 IntervalLeftRight: TypeAlias = Literal["left", "right"]
 IntervalClosedType: TypeAlias = IntervalLeftRight | Literal["both", "neither"]
 
@@ -961,34 +860,17 @@ NumpyNotTimeDtypeArg: TypeAlias = (
     | NumpyObjectDtypeArg
     | NumpyVoidDtypeArg
 )
-PyArrowNotStrDtypeArg: TypeAlias = (
-    PyArrowBooleanDtypeArg
-    | PyArrowIntDtypeArg
-    | PyArrowUIntDtypeArg
-    | PyArrowFloatDtypeArg
-    | PyArrowTimedeltaDtypeArg
-    | PyArrowTimestampDtypeArg
-    | PyArrowBytesDtypeArg
-)
 
-ScalarT = TypeVar("ScalarT", bound=Scalar)
-ScalarT0 = TypeVar("ScalarT0", bound=Scalar, default=Scalar)
 # Refine the definitions below in 3.9 to use the specialized type.
 np_num: TypeAlias = np.bool | np.integer | np.floating | np.complexfloating
 
 # Define shape and generic type variables with defaults similar to numpy
 GenericT = TypeVar("GenericT", bound=np.generic, default=Any)
-GenericT_co = TypeVar("GenericT_co", bound=np.generic, default=Any, covariant=True)
-GenericT_contra = TypeVar(
-    "GenericT_contra", bound=np.generic, default=Any, contravariant=True
-)
-NpNumT = TypeVar("NpNumT", bound=np_num, default=np_num)
 ShapeT = TypeVar("ShapeT", bound=tuple[int, ...], default=tuple[Any, ...])
 # Numpy ndarray with more ergonomic typevar
 np_ndarray: TypeAlias = np.ndarray[ShapeT, np.dtype[GenericT]]
 np_ndarray_intp: TypeAlias = np_ndarray[ShapeT, np.intp]
 np_ndarray_int64: TypeAlias = np_ndarray[ShapeT, np.int64]
-np_ndarray_int: TypeAlias = np_ndarray[ShapeT, np.signedinteger]
 np_ndarray_anyint: TypeAlias = np_ndarray[ShapeT, np.integer]
 np_ndarray_float: TypeAlias = np_ndarray[ShapeT, np.floating]
 np_ndarray_complex: TypeAlias = np_ndarray[ShapeT, np.complexfloating]
@@ -1017,33 +899,8 @@ np_1darray_td: TypeAlias = np_1darray[np.timedelta64]
 np_2darray: TypeAlias = np.ndarray[tuple[int, int], np.dtype[GenericT]]
 np_2darray_object: TypeAlias = np_2darray[np.object_]
 
-NDArrayT = TypeVar("NDArrayT", bound=np.ndarray)
-DtypeNp = TypeVar("DtypeNp", bound=np.dtype[np.generic])
-KeysArgType: TypeAlias = Any
-ListLikeT = TypeVar("ListLikeT", bound=ListLike)
-ListLikeExceptSeriesAndStr: TypeAlias = (
-    MutableSequence[Any] | np_1darray | tuple[Any, ...] | Index
-)
-ListLikeU: TypeAlias = Sequence[Any] | np_1darray | Series | Index
-ListLikeHashable: TypeAlias = (
-    MutableSequence[HashableT0] | np_1darray | tuple[HashableT0, ...] | range
-)
-
-class SupportsDType(Protocol[GenericT_co]):
-    @property
-    def dtype(self) -> np.dtype[GenericT_co]: ...
-
-# Similar to npt.DTypeLike but leaves out np.dtype and None for use in overloads
-DTypeLike: TypeAlias = type[Any] | tuple[Any, Any] | list[Any] | str
-
-if TYPE_CHECKING:
-    IndexType: TypeAlias = slice | np_ndarray_anyint | Index | list[int] | Series[int]
-    MaskType: TypeAlias = Series[bool] | np_ndarray_bool | list[bool]
-
 # Scratch types for generics
 
-T_INT = TypeVar("T_INT", bound=int)
-T_COMPLEX = TypeVar("T_COMPLEX", bound=complex)
 SeriesDTypeNoStrDateTime: TypeAlias = (
     bytes
     | bool
@@ -1067,211 +924,12 @@ SeriesDType: TypeAlias = (
     | datetime.datetime  # includes pd.Timestamp
     | datetime.timedelta  # includes pd.Timedelta
 )
-S0 = TypeVar("S0", bound=SeriesDType, default=Any)
 S1 = TypeVar("S1", bound=SeriesDType, default=Any)
-# Like S0 and S1, but without `default=Any`.
-S2 = TypeVar("S2", bound=SeriesDType)
-S2_contra = TypeVar("S2_contra", bound=SeriesDType, contravariant=True)
-S2_NDT_contra = TypeVar(
-    "S2_NDT_contra", bound=SeriesDTypeNoDateTime, contravariant=True
-)
-S2_NSDT = TypeVar("S2_NSDT", bound=SeriesDTypeNoStrDateTime)
-S3 = TypeVar("S3", bound=SeriesDType)
-
-# Constraint, instead of bound
-C2 = TypeVar(
-    "C2",
-    str,
-    bytes,
-    datetime.date,
-    datetime.time,
-    bool,
-    int,
-    float,
-    complex,
-    Dtype,
-    datetime.datetime,  # includes pd.Timestamp
-    datetime.timedelta,  # includes pd.Timedelta
-    Period,
-    Interval,
-    CategoricalDtype,
-    BaseOffset,
-)
-
-IndexingInt: TypeAlias = (
-    int | np.int_ | np.integer | np.unsignedinteger | np.signedinteger | np.int8
-)
-
-# AxesData is used for data for Index
-AxesData: TypeAlias = Mapping[S0, Any] | Axes | KeysView[S0]
-
-# Any plain Python or numpy function
-Function: TypeAlias = np.ufunc | Callable[..., Any]
-# Use a distinct HashableT in shared types to avoid conflicts with
-# shared HashableT and HashableT#. This one can be used if the identical
-# type is need in a function that uses GroupByObjectNonScalar
-_HashableTa = TypeVar("_HashableTa", bound=Hashable, default=Any)
-if TYPE_CHECKING:
-    SeriesByT_bound: TypeAlias = (
-        str
-        | bytes
-        | datetime.date
-        | bool
-        | int
-        | float
-        | complex
-        | datetime.datetime
-        | datetime.timedelta
-        | Period
-        # TODO: pandas-dev/pandas-stubs#1799 investigate why ty does not accept Interval[int | float | Timestamp | Timedelta] and eventually report
-        | Interval[int]
-        | Interval[float]
-        | Interval[Timestamp]
-        | Interval[Timedelta]
-    )
-    ByT_bound: TypeAlias = (
-        SeriesByT_bound
-        | datetime.datetime
-        | datetime.timedelta
-        | np.datetime64
-        | np.timedelta64
-        | Scalar
-        | tuple[Any, ...]
-    )
-    ByT = TypeVar("ByT", bound=ByT_bound)
-    # Use a distinct SeriesByT when using groupby with Series of known dtype.
-    # Essentially, an intersection between Series S1 TypeVar, and ByT TypeVar
-    SeriesByT = TypeVar("SeriesByT", bound=SeriesByT_bound)
-    GroupByObjectNonScalar: TypeAlias = (
-        tuple[_HashableTa, ...]
-        | list[_HashableTa]
-        | Function
-        | list[Function]
-        | list[Series]
-        | np_ndarray
-        | list[np_ndarray]
-        | Mapping[Label, Any]
-        | list[Mapping[Label, Any]]
-        | list[Index]
-        | Grouper
-        | list[Grouper]
-    )
-    GroupByObject: TypeAlias = (
-        Scalar | Index | GroupByObjectNonScalar[_HashableTa] | Series
-    )
-
-StataDateFormat: TypeAlias = Literal[
-    "tc",
-    "%tc",
-    "td",
-    "%td",
-    "tw",
-    "%tw",
-    "tm",
-    "%tm",
-    "tq",
-    "%tq",
-    "th",
-    "%th",
-    "ty",
-    "%ty",
-]
-
-# Can be passed to `to_replace`, `value`, or `regex` in `DataFrame.replace`.
-# `Series.replace` has a specialised `_ReplaceValueStr`.
-ReplaceValue: TypeAlias = (
-    Scalar
-    | Pattern[str]
-    | NAType
-    | Sequence[Scalar | Pattern[str]]
-    | Mapping[HashableT0, ScalarT0]
-    | Series
-    | None
-)
-
-_IndexReplaceScalar: TypeAlias = ScalarOrNA | PandasScalar | Pattern[str]
-IndexReplaceValue: TypeAlias = (
-    _IndexReplaceScalar
-    | Sequence[_IndexReplaceScalar]
-    | Mapping[HashableT0, _IndexReplaceScalar]
-    | Series
-)
-
-JsonFrameOrient: TypeAlias = Literal[
-    "split", "records", "index", "columns", "values", "table"
-]
-JsonSeriesOrient: TypeAlias = Literal["split", "records", "index", "table"]
-
-TimestampConvention: TypeAlias = Literal["start", "end", "s", "e"]
-
-# [pandas-dev/pandas-stubs/991]
-# Ref: https://github.com/python/cpython/blob/5a4fb7ea1c96f67dbb3df5d4ccaf3f66a1e19731/Modules/_csv.c#L88-L91
-# QUOTE_MINIMAL = 0
-# QUOTE_ALL = 1
-# QUOTE_NONNUMERIC = 2
-# QUOTE_NONE = 3
-# Added in 3.12:
-# QUOTE_STRINGS = 4
-# QUOTE_NOTNULL = 5
-CSVQuotingCompat: TypeAlias = Literal[0, 1, 2, 3]
-if sys.version_info >= (3, 12):
-    CSVQuoting: TypeAlias = CSVQuotingCompat | Literal[4, 5]
-else:
-    CSVQuoting: TypeAlias = CSVQuotingCompat
-
-HDFCompLib: TypeAlias = Literal["zlib", "lzo", "bzip2", "blosc"]
-ParquetEngine: TypeAlias = Literal["auto", "pyarrow", "fastparquet"]
-FileWriteMode: TypeAlias = Literal[
-    "a", "w", "x", "at", "wt", "xt", "ab", "wb", "xb", "w+", "w+b", "a+", "a+b"
-]
-
-WindowingEngine: TypeAlias = Literal["cython", "numba"] | None
-
-class _WindowingNumbaKwargs(TypedDict, total=False):
-    nopython: bool
-    nogil: bool
-    parallel: bool
-
-WindowingEngineKwargs: TypeAlias = _WindowingNumbaKwargs | None
-
-class StyleExportDict(TypedDict, total=False):
-    apply: Any
-    table_attributes: Any
-    table_styles: Any
-    hide_index: bool
-    hide_columns: bool
-    hide_index_names: bool
-    hide_column_names: bool
-    css: dict[str, str | int]
-
-CalculationMethod: TypeAlias = Literal["single", "table"]
-
-ExcelReadEngine: TypeAlias = Literal["xlrd", "openpyxl", "odf", "pyxlsb", "calamine"]
-ExcelWriteEngine: TypeAlias = Literal["openpyxl", "odf", "xlsxwriter"]
-
-# Repeated in `timestamps.pyi` so as to satisfy mixed strict / non-strict paths.
-# https://github.com/pandas-dev/pandas-stubs/pull/1151#issuecomment-2715130190
-TimeZones: TypeAlias = str | tzinfo | int | None
-
-ColumnValue: TypeAlias = AnyArrayLike | Scalar | Sequence[Scalar] | range | None
-# Evaluates to a DataFrame column in DataFrame.assign context.
-IntoColumn: TypeAlias = ColumnValue | Callable[[DataFrame], ColumnValue] | Expression
-
-DatetimeLike: TypeAlias = datetime.datetime | np.datetime64 | Timestamp
-DateAndDatetimeLike: TypeAlias = datetime.date | DatetimeLike
-
-DatetimeDictArg: TypeAlias = (
-    Sequence[int] | Sequence[float] | list[str] | tuple[Scalar, ...] | AnyArrayLike
-)
-DictConvertible: TypeAlias = FulldatetimeDict | DataFrame
-
-# `Incomplete` is equivalent to `Any`. Use it to annotate symbols that you don't
-# know the type of yet and that should be changed in the future. Use `Any` only
-# where it is the only acceptable type.
-Incomplete: TypeAlias = Any
 
 # differentiating between bool and int/float/complex
 # https://github.com/pandas-dev/pandas-stubs/pull/1312#pullrequestreview-3126128971
+# Not in _stubs_only: there, a full mypy run accepts
+# `Series[Timedelta].cumprod()` (tests/series/test_cumul.py).
 class Just(Protocol, Generic[T]):
     # TODO: python/mypy#15900 we did use explicit override but mypy does not see it
     @property  # type: ignore[override,explicit-override]
@@ -1295,11 +953,5 @@ class CovariantList(Protocol[_T_co]):
         self, value: type[list[Any]], /
     ) -> None: ...
     def __iter__(self) -> Iterator[_T_co]: ...
-
-class SupportsTrueDiv(Protocol[_T_contra, _T_co]):
-    def __truediv__(self, x: _T_contra, /) -> _T_co: ...
-
-class SupportsRTrueDiv(Protocol[_T_contra, _T_co]):
-    def __rtruediv__(self, x: _T_contra, /) -> _T_co: ...
 
 __all__ = ["npt", "type_t"]

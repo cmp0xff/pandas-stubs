@@ -10,17 +10,19 @@ from typing import (
     Literal,
 )
 
+from pandas._stubs_only import (
+    HashableT1,
+    HashableT3,
+    HashableT4,
+    HashableT5,
+)
 from pandas.core.frame import DataFrame
 
 from pandas._libs.lib import NoDefault
 from pandas._typing import (
     DtypeBackend,
     FilePath,
-    HashableT1,
     HashableT2,
-    HashableT3,
-    HashableT4,
-    HashableT5,
     HTMLFlavors,
     ReadBuffer,
     StorageOptions,

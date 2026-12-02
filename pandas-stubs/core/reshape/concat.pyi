@@ -10,19 +10,21 @@ from typing import (
     overload,
 )
 
+from pandas._stubs_only import (
+    S2,
+    HashableT1,
+    HashableT3,
+    HashableT4,
+)
 from pandas.core.frame import DataFrame
 from pandas.core.generic import NDFrame
 from pandas.core.series import Series
 
 from pandas._typing import (
-    S2,
     Axis,
     AxisColumn,
     AxisIndex,
-    HashableT1,
     HashableT2,
-    HashableT3,
-    HashableT4,
 )
 
 DataFrameT0 = TypeVar("DataFrameT0", bound=DataFrame)

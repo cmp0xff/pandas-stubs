@@ -20,6 +20,14 @@ from typing import (
 )
 
 from matplotlib.axes import Axes as PlotAxes
+from pandas._stubs_only import (
+    S2,
+    S3,
+    AggFuncTypeFrame,
+    ByT,
+    WindowingEngine,
+    WindowingEngineKwargs,
+)
 from pandas.core.frame import DataFrame
 from pandas.core.groupby.base import TransformReductionListType
 from pandas.core.groupby.groupby import (
@@ -31,11 +39,7 @@ from typing_extensions import override
 
 from pandas._libs.tslibs.timestamps import Timestamp
 from pandas._typing import (
-    S2,
-    S3,
     AggFuncTypeBase,
-    AggFuncTypeFrame,
-    ByT,
     CorrelationMethod,
     CovariantList,
     Dtype,
@@ -47,8 +51,6 @@ from pandas._typing import (
     Scalar,
     SequenceNotStr,
     TakeIndexer,
-    WindowingEngine,
-    WindowingEngineKwargs,
     np_ndarray,
 )
 

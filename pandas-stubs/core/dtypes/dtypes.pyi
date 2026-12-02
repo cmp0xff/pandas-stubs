@@ -11,6 +11,7 @@ from typing import (
 
 import numpy as np
 from numpy import typing as npt
+from pandas._stubs_only import TimeZones
 from pandas.core.arrays.datetimes import DatetimeArray
 from pandas.core.indexes.base import Index
 from pandas.core.series import Series
@@ -33,7 +34,6 @@ from pandas._typing import (
     NumpyTimestampDtypeArg,
     Ordered,
     Scalar,
-    TimeZones,
 )
 
 from pandas.core.dtypes.base import (

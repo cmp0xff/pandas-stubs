@@ -2,6 +2,7 @@ from collections.abc import Sequence
 from typing import Any
 
 from pandas import PeriodDtype
+from pandas._stubs_only import PeriodFrequency
 from pandas.core.arrays.datetimelike import DatelikeOps
 from pandas.core.arrays.datetimes import DatetimeArray
 from pandas.core.indexes.period import PeriodIndex
@@ -18,7 +19,6 @@ from pandas._libs.tslibs.period import (
 from pandas._typing import (
     DtypeArg,
     NpDtype,
-    PeriodFrequency,
     np_1darray_bool,
     np_1darray_int64,
     np_1darray_object,

@@ -15,10 +15,10 @@ from pandas import (
     DatetimeIndex,
     Series,
 )
+from pandas._stubs_only import DateAndDatetimeLike
 
 from pandas._libs.tslibs.offsets import BaseOffset
 from pandas._libs.tslibs.timestamps import Timestamp
-from pandas._typing import DateAndDatetimeLike
 
 def next_monday(dt: datetime) -> datetime: ...
 def next_monday_or_tuesday(dt: datetime) -> datetime: ...

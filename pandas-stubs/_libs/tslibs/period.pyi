@@ -6,7 +6,11 @@ from typing import (
     overload,
 )
 
-from pandas._stubs_only import PeriodAddSub
+from pandas._stubs_only import (
+    NaTStrings,
+    PeriodAddSub,
+    PeriodFrequency,
+)
 from pandas.core.indexes.base import Index
 from pandas.core.indexes.period import PeriodIndex
 from pandas.core.indexes.timedeltas import TimedeltaIndex
@@ -18,8 +22,6 @@ from pandas._libs.tslibs.offsets import BaseOffset
 from pandas._libs.tslibs.timedeltas import Timedelta
 from pandas._libs.tslibs.timestamps import Timestamp
 from pandas._typing import (
-    NaTStrings,
-    PeriodFrequency,
     ShapeT,
     np_1darray_bool,
     np_ndarray_bool,
