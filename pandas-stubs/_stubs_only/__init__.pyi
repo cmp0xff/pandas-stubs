@@ -1,4 +1,5 @@
-# Private types that are not used in tests
+# Stub-only aliases that tests do not use; see "Where type aliases live" in
+# docs/philosophy.md
 
 from collections.abc import (
     Callable,

@@ -151,6 +151,21 @@ def test_multiindex_from_product_forbid_strings() -> None:
             assert_type(pd.MultiIndex.from_product(["12", "34"]), Never)
 ```
 
+## Where type aliases live
+
+Type aliases that exist only in the stubs live in one of two private modules:
+
+- `pandas-stubs/_typing.pyi` mirrors the runtime `pandas._typing`.  Besides the
+  runtime names, it holds only the stub-only aliases that tests import (most of them
+  through `tests/_typing.py`), plus the aliases those reference.  `tests/_typing.py`
+  executes `_typing.pyi` at runtime, so every name left there must resolve at runtime
+  or sit under `if TYPE_CHECKING:`.
+- Every other stub-only alias goes in `pandas-stubs/_stubs_only/__init__.pyi`, imported
+  as `pandas._stubs_only`.  Nothing executes it, so it needs no `TYPE_CHECKING` guard.
+
+When a test needs an alias from `_stubs_only`, move that alias back to `_typing.pyi`,
+together with the `_stubs_only` aliases it references.
+
 ## Narrow vs. Wide Arguments
 
 A consideration in creating stubs is to make the set of type annotations for
