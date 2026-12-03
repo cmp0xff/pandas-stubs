@@ -138,8 +138,7 @@ def test_floordiv_numpy_array(left_i: pd.Series) -> None:
     def _04() -> None:  # pyright: ignore[reportUnusedFunction]
         assert_type(left_i // s, Never)
 
-    def _05() -> None:  # pyright: ignore[reportUnusedFunction]
-        assert_type(left_i // d, Never)
+    # _05 = left_i // d  # This invalid one cannot be detected by static type checking
 
     # `numpy` typing gives the corresponding `ndarray`s in the static type
     # checking, where our `__rfloordiv__` cannot override. At runtime, they lead to
@@ -162,20 +161,10 @@ def test_floordiv_numpy_array(left_i: pd.Series) -> None:
     check(assert_type(left_i.floordiv(i), pd.Series), pd.Series, np.integer)
     check(assert_type(left_i.floordiv(f), pd.Series), pd.Series, np.floating)
 
-    def _23() -> None:  # pyright: ignore[reportUnusedFunction]
-        assert_type(  # pyrefly: ignore[assert-type]
-            left_i.floordiv(c),  # type: ignore[arg-type] # pyright: ignore[reportArgumentType,reportAssertTypeFailure,reportCallIssue] # pyrefly: ignore[no-matching-overload]
-            Never,
-        )
-
-    def _24() -> None:  # pyright: ignore[reportUnusedFunction]
-        assert_type(  # pyrefly: ignore[assert-type]
-            left_i.floordiv(s),  # type: ignore[arg-type] # pyright: ignore[reportArgumentType,reportAssertTypeFailure,reportCallIssue] # pyrefly: ignore[no-matching-overload]
-            Never,
-        )
-
-    def _25() -> None:  # pyright: ignore[reportUnusedFunction]
-        assert_type(left_i.floordiv(d), Never)
+    if TYPE_CHECKING_INVALID_USAGE:
+        left_i.floordiv(c)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType,reportCallIssue] # pyrefly: ignore[no-matching-overload]
+        left_i.floordiv(s)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType,reportCallIssue] # pyrefly: ignore[no-matching-overload]
+        # left_i.floordiv(d)  # This invalid one cannot be detected by static type checking
 
     check(assert_type(left_i.rfloordiv(b), pd.Series), pd.Series, np.integer)
     check(assert_type(left_i.rfloordiv(i), pd.Series), pd.Series, np.integer)
@@ -205,9 +194,7 @@ def test_floordiv_pd_index(left_i: pd.Series) -> None:
     if TYPE_CHECKING_INVALID_USAGE:
         _03 = left_i // c  # type: ignore[operator] # pyright: ignore[reportOperatorIssue,reportUnknownVariableType] # pyrefly: ignore[unsupported-operation]
         _04 = left_i // s  # type: ignore[operator] # pyright: ignore[reportOperatorIssue,reportUnknownVariableType] # pyrefly: ignore[unsupported-operation]
-
-    def _05() -> None:  # pyright: ignore[reportUnusedFunction]
-        assert_type(left_i // d, Never)
+        # _05 = left_i // d  # This invalid one cannot be detected by static type checking
 
     check(assert_type(b // left_i, pd.Series), pd.Series, np.integer)
     check(assert_type(i // left_i, pd.Series), pd.Series, np.integer)
@@ -223,9 +210,7 @@ def test_floordiv_pd_index(left_i: pd.Series) -> None:
     if TYPE_CHECKING_INVALID_USAGE:
         left_i.floordiv(c)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType,reportCallIssue] # pyrefly: ignore[no-matching-overload]
         left_i.floordiv(s)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType,reportCallIssue] # pyrefly: ignore[no-matching-overload]
-
-    def _25() -> None:  # pyright: ignore[reportUnusedFunction]
-        assert_type(left_i.floordiv(d), Never)
+        # left_i.floordiv(d)  # This invalid one cannot be detected by static type checking
 
     check(assert_type(left_i.rfloordiv(b), pd.Series), pd.Series, np.integer)
     check(assert_type(left_i.rfloordiv(i), pd.Series), pd.Series, np.integer)
@@ -315,3 +300,20 @@ def test_floordiv_td_sequence(left_td: pd.Series) -> None:
     check(assert_type(left_td.floordiv(d), "pd.Series[int]"), pd.Series, np.integer)
     check(assert_type(left_td.floordiv(d64), "pd.Series[int]"), pd.Series, np.integer)
     check(assert_type(left_td.floordiv(td), "pd.Series[int]"), pd.Series, np.integer)
+
+
+def test_floordiv_td_numpy_array(left_td: pd.Series) -> None:
+    """Test pd.Series[Any] (Timedelta) // numpy timedelta arrays"""
+    d = np.array([np.timedelta64(s + 1, "s") for s in range(3)], np.timedelta64)
+
+    # ty infers `Unknown` for the operator form, the other checkers `Series[int]`
+    check(left_td // d, pd.Series, np.integer)
+    check(assert_type(left_td.floordiv(d), "pd.Series[int]"), pd.Series, np.integer)
+
+
+def test_floordiv_td_pd_index(left_td: pd.Series) -> None:
+    """Test pd.Series[Any] (Timedelta) // pd.TimedeltaIndex"""
+    d = pd.Index([timedelta(seconds=s + 1) for s in range(3)])
+
+    check(assert_type(left_td // d, "pd.Series[int]"), pd.Series, np.integer)
+    check(assert_type(left_td.floordiv(d), "pd.Series[int]"), pd.Series, np.integer)

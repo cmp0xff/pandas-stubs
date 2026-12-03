@@ -99,6 +99,15 @@ When there are several possible valid outcomes of an arithmetic expression,
 for example numeric types `Series[bool]`, `Series[int]`, etc., `Series[Any]`
 will be given as the resulting type of the arithmetic operation.
 
+The same rule governs the overloads written with `self: Series[Never]` (or
+`Index[Never]`, or a `Series[Never]` parameter), which only `Series[Any]` can
+match.  Type checkers differ in whether they pick such an overload, so its return
+type must be what they infer without it: the single valid outcome (for example
+`Series[Any] / TimedeltaIndex` gives `Series[float]`), or `Any` when the valid
+outcomes differ (`mean()` of a `Series[Any]` may be a `float` or a `Timestamp`).
+A checker may then be less precise than another, but never rejects code that
+another accepts.
+
 ### Interval is Generic
 
 A pandas `Interval` can have `int`, `float`, `Timestamp` or `Timedelta` endpoints.
