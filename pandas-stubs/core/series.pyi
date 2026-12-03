@@ -1038,7 +1038,7 @@ class Series(IndexOpsMixin[S1], ElementOpsMixin[S1], NDFrame):
     def count(self) -> int: ...
     def mode(self, dropna: bool = True) -> Series[S1]: ...
     @overload
-    def unique(self: Series[Never]) -> np_1darray: ...  # type: ignore[overload-overlap]
+    def unique(self: Series[Never]) -> Any: ...
     @overload
     def unique(self: Series[Timestamp]) -> DatetimeArray: ...  # type: ignore[overload-overlap]
     @overload
@@ -2526,9 +2526,9 @@ class Series(IndexOpsMixin[S1], ElementOpsMixin[S1], NDFrame):
     @overload
     def __floordiv__(self, other: np_ndarray_dt, /) -> Never: ...
     @overload
-    def __floordiv__(
+    def __floordiv__(  # type: ignore[overload-overlap]
         self: Series[Never], other: np_ndarray_td | TimedeltaIndex, /
-    ) -> Never: ...
+    ) -> Series[int]: ...
     @overload
     def __floordiv__(
         self: Series[int] | Series[float], other: np_ndarray_complex | np_ndarray_td, /
@@ -2600,7 +2600,7 @@ class Series(IndexOpsMixin[S1], ElementOpsMixin[S1], NDFrame):
         level: Level | None = None,
         fill_value: float | None = None,
         axis: AxisIndex = 0,
-    ) -> Never: ...
+    ) -> Series[int]: ...
     @overload
     def floordiv(
         self: Series[Never],
@@ -4159,9 +4159,9 @@ class Series(IndexOpsMixin[S1], ElementOpsMixin[S1], NDFrame):
         self: Series[Never], other: ScalarArrayIndexSeriesComplex, /
     ) -> Series: ...
     @overload
-    def __truediv__(
+    def __truediv__(  # type: ignore[overload-overlap]
         self: Series[Never], other: ArrayIndexTimedeltaNoSeq, /
-    ) -> Never: ...
+    ) -> Series[float]: ...
     @overload
     def __truediv__(self: Series[T_COMPLEX], other: np_ndarray_td, /) -> Never: ...
     @overload
@@ -4241,7 +4241,7 @@ class Series(IndexOpsMixin[S1], ElementOpsMixin[S1], NDFrame):
         /,
     ) -> Series[S2]: ...
     @overload
-    def truediv(  # type: ignore[overload-overlap]
+    def truediv(
         self: Series[Never],
         other: ScalarArrayIndexSeriesComplex,
         level: Level | None = None,
@@ -4255,7 +4255,7 @@ class Series(IndexOpsMixin[S1], ElementOpsMixin[S1], NDFrame):
         level: Level | None = None,
         fill_value: float | None = None,
         axis: AxisIndex = 0,
-    ) -> Never: ...
+    ) -> Series[float]: ...
     @overload
     def truediv(
         self: SeriesComplex | Series[Timedelta],
@@ -4943,7 +4943,7 @@ class Series(IndexOpsMixin[S1], ElementOpsMixin[S1], NDFrame):
         level: None = None,
         numeric_only: _bool = False,
         **kwargs: Any,
-    ) -> float: ...
+    ) -> Any: ...
     @overload
     def mean(
         self: Series[Timestamp],
@@ -4973,7 +4973,7 @@ class Series(IndexOpsMixin[S1], ElementOpsMixin[S1], NDFrame):
         level: None = None,
         numeric_only: _bool = False,
         **kwargs: Any,
-    ) -> float: ...
+    ) -> Any: ...
     @overload
     def median(
         self: Series[complex],
@@ -5125,7 +5125,7 @@ class Series(IndexOpsMixin[S1], ElementOpsMixin[S1], NDFrame):
         ddof: int = 1,
         numeric_only: _bool = False,
         **kwargs: Any,
-    ) -> float: ...
+    ) -> Any: ...
     @overload
     def std(
         self: Series[complex],
@@ -5167,7 +5167,7 @@ class Series(IndexOpsMixin[S1], ElementOpsMixin[S1], NDFrame):
         numeric_only: _bool = ...,
         min_count: int = ...,
         **kwargs: Any,
-    ) -> float: ...
+    ) -> Any: ...
     @overload
     def sum(
         self: Iterable[SupportsSelfAdd[_T]],
@@ -5412,7 +5412,7 @@ class Series(IndexOpsMixin[S1], ElementOpsMixin[S1], NDFrame):
         ddof: int = 1,
         numeric_only: _bool = False,
         **kwargs: Any,
-    ) -> float: ...
+    ) -> Any: ...
     @overload
     def var(
         self: Series[Timedelta] | Series[Timestamp],
