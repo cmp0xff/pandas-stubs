@@ -1090,8 +1090,11 @@ C2 = TypeVar(
     float,
     complex,
     Dtype,
-    datetime.datetime,  # includes pd.Timestamp
-    datetime.timedelta,  # includes pd.Timedelta
+    datetime.datetime,
+    datetime.timedelta,
+    # A constraint matches only exactly under the invariant Index
+    Timestamp,
+    Timedelta,
     Period,
     Interval,
     CategoricalDtype,

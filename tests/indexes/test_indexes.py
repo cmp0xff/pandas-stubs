@@ -1286,6 +1286,38 @@ def test_append_str() -> None:
     check(assert_type(first.append([second]), "pd.Index[str]"), pd.Index, str)
 
 
+def test_append_timestamp() -> None:
+    """Test pd.Index[pd.Timestamp].append"""
+    first = pd.DatetimeIndex(["2020-01-01"])
+    second = pd.DatetimeIndex(["2020-01-02"])
+    check(
+        assert_type(first.append(second), "pd.Index[pd.Timestamp]"),
+        pd.Index,
+        pd.Timestamp,
+    )
+    check(
+        assert_type(first.append([second]), "pd.Index[pd.Timestamp]"),
+        pd.Index,
+        pd.Timestamp,
+    )
+
+
+def test_append_timedelta() -> None:
+    """Test pd.Index[pd.Timedelta].append"""
+    first = pd.TimedeltaIndex(["1D"])
+    second = pd.TimedeltaIndex(["2D"])
+    check(
+        assert_type(first.append(second), "pd.Index[pd.Timedelta]"),
+        pd.Index,
+        pd.Timedelta,
+    )
+    check(
+        assert_type(first.append([second]), "pd.Index[pd.Timedelta]"),
+        pd.Index,
+        pd.Timedelta,
+    )
+
+
 def test_range_index_range() -> None:
     """Test that pd.RangeIndex can be initialized from range."""
     iri = pd.RangeIndex(range(5))
