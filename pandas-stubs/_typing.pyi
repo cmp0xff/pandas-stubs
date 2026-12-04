@@ -1079,10 +1079,12 @@ S2_NDT_contra = TypeVar(
 S2_NSDT = TypeVar("S2_NSDT", bound=SeriesDTypeNoStrDateTime)
 S3 = TypeVar("S3", bound=SeriesDType)
 
-# Constraint, instead of bound
+# Constraint, instead of bound: the element types of SeriesDType, without the
+# CategoricalDtype marker (no Index is parametrized by it)
 C2 = TypeVar(
     "C2",
     str,
+    list[str],
     bytes,
     datetime.date,
     datetime.time,
@@ -1094,7 +1096,6 @@ C2 = TypeVar(
     datetime.timedelta,  # includes pd.Timedelta
     Period,
     Interval,
-    CategoricalDtype,
     BaseOffset,
 )
 
