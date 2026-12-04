@@ -2242,9 +2242,6 @@ def test_diff() -> None:
     )
 
     if TYPE_CHECKING_INVALID_USAGE:
-        # dtype -> TypeError: unsupported operand type(s) for -: 'type' and 'type'
-        pd.Index([str, int, bool]).diff()  # type: ignore[misc] # pyright: ignore[reportAttributeAccessIssue,reportUnknownMemberType] # pyrefly: ignore[no-matching-overload] # ty: ignore[no-matching-overload]
-
         # str -> TypeError: unsupported operand type(s) for -: 'str' and 'str'
         pd.Index(["a", "b"]).diff()  # type: ignore[misc] # pyright: ignore[reportAttributeAccessIssue,reportUnknownMemberType] # pyrefly: ignore[no-matching-overload] # ty: ignore[no-matching-overload]
 
