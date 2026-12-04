@@ -1283,6 +1283,14 @@ def test_append_str() -> None:
     check(assert_type(first.append([second]), "pd.Index[str]"), pd.Index, str)
 
 
+def test_append_list_str() -> None:
+    """Test pd.Index[list[str]].append"""
+    first = pd.Index(["a-b"]).str.split("-")
+    second = pd.Index(["c-d"]).str.split("-")
+    check(assert_type(first.append(second), "pd.Index[list[str]]"), pd.Index, list)
+    check(assert_type(first.append([second]), "pd.Index[list[str]]"), pd.Index, list)
+
+
 def test_append_timestamp() -> None:
     """Test pd.DatetimeIndex.append"""
     first = pd.DatetimeIndex(["2020-01-01"])
