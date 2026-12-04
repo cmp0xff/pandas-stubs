@@ -49,10 +49,7 @@ from tests._typing import (
 )
 
 if TYPE_CHECKING:
-    from pandas.api.typing.aliases import (  # noqa: F401
-        Dtype,
-        Scalar,
-    )
+    from pandas.api.typing.aliases import Scalar  # noqa: F401
 
 
 def test_index_unique() -> None:
@@ -1329,7 +1326,7 @@ def test_range_index_range() -> None:
 def test_multiindex_dtypes() -> None:
     # GH-597
     mi = pd.MultiIndex.from_tuples([(1, 2.0), (2, 3.0)], names=["foo", "bar"])
-    check(assert_type(mi.dtypes, "pd.Series[Dtype]"), pd.Series)
+    check(assert_type(mi.dtypes, pd.Series), pd.Series)
 
 
 def test_index_constructors() -> None:
