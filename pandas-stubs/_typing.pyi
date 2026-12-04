@@ -1044,16 +1044,20 @@ if TYPE_CHECKING:
 
 T_INT = TypeVar("T_INT", bound=int)
 T_COMPLEX = TypeVar("T_COMPLEX", bound=complex)
+# The one dtype marker in the bound: `.cat` is typed on `Series[CategoricalDtype[X]]`
+if TYPE_CHECKING:
+    _CategoricalDtypeAny: TypeAlias = CategoricalDtype[Any]
+else:
+    _CategoricalDtypeAny: TypeAlias = CategoricalDtype
 SeriesDTypeNoStrDateTime: TypeAlias = (
     bytes
     | bool
     | int
     | float
     | complex
-    | ExtensionDtype
     | Period
     | Interval
-    | CategoricalDtype
+    | _CategoricalDtypeAny
     | BaseOffset
 )
 SeriesDTypeNoDateTime: TypeAlias = str | SeriesDTypeNoStrDateTime | list[str]
@@ -1086,7 +1090,6 @@ C2 = TypeVar(
     int,
     float,
     complex,
-    ExtensionDtype,
     datetime.datetime,  # includes pd.Timestamp
     datetime.timedelta,  # includes pd.Timedelta
     Period,
