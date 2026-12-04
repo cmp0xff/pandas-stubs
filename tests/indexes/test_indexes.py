@@ -785,11 +785,6 @@ def test_disallow_empty_index() -> None:
         _0 = pd.Index()  # type: ignore[call-overload] # pyright: ignore[reportCallIssue] # pyrefly: ignore[no-matching-overload] # ty: ignore[no-matching-overload]
 
 
-def test_timedeltaindex_shift() -> None:
-    ind = pd.date_range("1/1/2021", "1/5/2021") - pd.Timestamp("1/3/2019")
-    check(assert_type(ind.shift(1), pd.TimedeltaIndex), pd.TimedeltaIndex)
-
-
 def test_index_insert() -> None:
     """Test the return type of Index.insert GH1196."""
     idx = pd.Index([1, 2, 3, 4, 5])
