@@ -41,7 +41,7 @@ from pandas._typing import (
     np_ndarray_anyint,
 )
 
-class MultiIndex(Index):
+class MultiIndex(Index[tuple[Hashable, ...]]):
     @override
     def any(
         self, axis: None = None, out: None = None, keepdims: Literal[False] = False
@@ -50,8 +50,6 @@ class MultiIndex(Index):
     def all(
         self, axis: None = None, out: None = None, keepdims: Literal[False] = False
     ) -> Never: ...
-    @override
-    def to_list(self) -> list[tuple[Hashable, ...]]: ...
     @override
     def replace(
         self,
