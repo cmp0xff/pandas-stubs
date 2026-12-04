@@ -121,6 +121,7 @@ def test_interval_range() -> None:
         pd.IntervalIndex,
         pd.Interval,
     )
+    # TODO: zubanls/zuban#706
     check(
         assert_type(  # zuban: ignore[misc]
             pd.interval_range(0.0, 10),  # zuban: ignore[call-overload]
@@ -130,6 +131,7 @@ def test_interval_range() -> None:
         pd.Interval,
     )
     # TODO: facebook/pyrefly#5317
+    # TODO: zubanls/zuban#706
     check(
         assert_type(  # pyrefly: ignore[assert-type] # zuban: ignore[misc]
             pd.interval_range(  # pyrefly: ignore[no-matching-overload] # zuban: ignore[call-overload]
@@ -149,6 +151,7 @@ def test_interval_range() -> None:
         pd.Interval,
     )
     # TODO: facebook/pyrefly#5317
+    # TODO: zubanls/zuban#706
     check(
         assert_type(  # pyrefly: ignore[assert-type] # zuban: ignore[misc]
             pd.interval_range(  # pyrefly: ignore[no-matching-overload] # zuban: ignore[call-overload]
@@ -160,6 +163,7 @@ def test_interval_range() -> None:
         pd.Interval,
     )
     # TODO: facebook/pyrefly#5317
+    # TODO: zubanls/zuban#706
     check(
         assert_type(  # pyrefly: ignore[assert-type] # zuban: ignore[misc]
             pd.interval_range(  # pyrefly: ignore[no-matching-overload] # zuban: ignore[call-overload]
@@ -420,6 +424,7 @@ def test_interval_index_breaks() -> None:
         pd.IntervalIndex,
     )
     pd_series_float = pd.Series([1.0, 2.0, 3.0, 4.0], dtype=float)
+    # TODO: zubanls/zuban#708
     check(
         assert_type(  # zuban: ignore[misc]
             pd.IntervalIndex.from_breaks(pd_series_float),
@@ -542,6 +547,7 @@ def test_interval_index_arrays() -> None:
     )
     series_float_left = pd.Series([1.0, 2.0, 3.0, 4.0], dtype=float)
     series_float_right = pd.Series([2.0, 3.0, 4.0, 5.0], dtype=float)
+    # TODO: zubanls/zuban#708
     check(
         assert_type(  # zuban: ignore[misc]
             pd.IntervalIndex.from_arrays(series_float_left, series_float_right),
@@ -689,6 +695,7 @@ td_l, td_r = dt.timedelta(seconds=1), dt.timedelta(seconds=2)
     ("itv_idx", "typ_left", "typ_mid", "typ_length"),
     [
         (pd.interval_range(0, 10), np.integer, np.floating, np.integer),
+        # TODO: zubanls/zuban#706
         (
             pd.interval_range(0.0, 10),  # zuban: ignore[call-overload]
             np.floating,
@@ -713,6 +720,7 @@ def test_interval_properties(
         assert_type(pd.interval_range(0, 10).mid, "pd.Index[float]")
         assert_type(pd.interval_range(0, 10).length, "pd.Index[int]")
 
+        # TODO: zubanls/zuban#706
         assert_type(  # zuban: ignore[misc]
             pd.interval_range(0.0, 10).left,  # zuban: ignore[call-overload]
             "pd.Index[float]",
