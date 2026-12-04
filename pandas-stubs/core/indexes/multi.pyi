@@ -22,7 +22,6 @@ from typing_extensions import override
 from pandas._libs.lib import NoDefault
 from pandas._typing import (
     Axes,
-    Dtype,
     HashableT,
     IndexLabel,
     IndexReplaceValue,
@@ -42,7 +41,7 @@ from pandas._typing import (
     np_ndarray_anyint,
 )
 
-class MultiIndex(Index):
+class MultiIndex(Index[tuple[Hashable, ...]]):
     @override
     def any(
         self, axis: None = None, out: None = None, keepdims: Literal[False] = False
@@ -51,8 +50,6 @@ class MultiIndex(Index):
     def all(
         self, axis: None = None, out: None = None, keepdims: Literal[False] = False
     ) -> Never: ...
-    @override
-    def to_list(self) -> list[tuple[Hashable, ...]]: ...
     @override
     def replace(
         self,
@@ -153,7 +150,7 @@ class MultiIndex(Index):
     @override
     def dtype(self) -> np.dtype: ...
     @property
-    def dtypes(self) -> pd.Series[Dtype]: ...
+    def dtypes(self) -> pd.Series: ...
     @override
     def droplevel(self, level: Level | Sequence[Level] = 0) -> MultiIndex | Index: ...  # type: ignore[override] # pyrefly: ignore[bad-override] # ty: ignore[incompatible-method-override]
     @override

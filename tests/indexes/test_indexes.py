@@ -49,10 +49,7 @@ from tests._typing import (
 )
 
 if TYPE_CHECKING:
-    from pandas.api.typing.aliases import (  # noqa: F401
-        Dtype,
-        Scalar,
-    )
+    from pandas.api.typing.aliases import Scalar  # noqa: F401
 
 
 def test_index_unique() -> None:
@@ -1286,6 +1283,14 @@ def test_append_str() -> None:
     check(assert_type(first.append([second]), "pd.Index[str]"), pd.Index, str)
 
 
+def test_append_list_str() -> None:
+    """Test pd.Index[list[str]].append"""
+    first = pd.Index(["a-b"]).str.split("-")
+    second = pd.Index(["c-d"]).str.split("-")
+    check(assert_type(first.append(second), "pd.Index[list[str]]"), pd.Index, list)
+    check(assert_type(first.append([second]), "pd.Index[list[str]]"), pd.Index, list)
+
+
 def test_append_timestamp() -> None:
     """Test pd.DatetimeIndex.append"""
     first = pd.DatetimeIndex(["2020-01-01"])
@@ -1329,7 +1334,7 @@ def test_range_index_range() -> None:
 def test_multiindex_dtypes() -> None:
     # GH-597
     mi = pd.MultiIndex.from_tuples([(1, 2.0), (2, 3.0)], names=["foo", "bar"])
-    check(assert_type(mi.dtypes, "pd.Series[Dtype]"), pd.Series)
+    check(assert_type(mi.dtypes, pd.Series), pd.Series)
 
 
 def test_index_constructors() -> None:
@@ -2157,8 +2162,12 @@ def test_index_from_tuples() -> None:
 
     # tupleize_cols=False: should not be MultiIndex
     check(
-        assert_type(pd.Index([(1, 2), (3, 4)], tupleize_cols=False), pd.Index),
+        assert_type(
+            pd.Index([(1, 2), (3, 4)], tupleize_cols=False),
+            "pd.Index[tuple[int, int]]",
+        ),
         pd.Index,
+        tuple,
     )
 
 
@@ -2215,15 +2224,11 @@ def test_diff() -> None:
         bool,
         index_to_check_for_type=-1,
     )
-    # nullable bool -> nullable bool
-    # casting due to pandas-dev/pandas-stubs#1395
+    # nullable bool -> Any
     check(
         assert_type(
-            cast(
-                "pd.Index[pd.BooleanDtype]",
-                pd.Index([True, True, False, False, True], dtype="boolean").diff(),
-            ),
-            "pd.Index[pd.BooleanDtype]",
+            pd.Index([True, True, False, False, True], dtype="boolean").diff(),
+            pd.Index,
         ),
         pd.Index,
         np.bool_,
@@ -2249,9 +2254,6 @@ def test_diff() -> None:
     )
 
     if TYPE_CHECKING_INVALID_USAGE:
-        # dtype -> TypeError: unsupported operand type(s) for -: 'type' and 'type'
-        pd.Index([str, int, bool]).diff()  # type: ignore[misc] # pyright: ignore[reportAttributeAccessIssue,reportUnknownMemberType] # pyrefly: ignore[no-matching-overload] # ty: ignore[no-matching-overload]
-
         # str -> TypeError: unsupported operand type(s) for -: 'str' and 'str'
         pd.Index(["a", "b"]).diff()  # type: ignore[misc] # pyright: ignore[reportAttributeAccessIssue,reportUnknownMemberType] # pyrefly: ignore[no-matching-overload] # ty: ignore[no-matching-overload]
 

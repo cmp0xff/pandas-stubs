@@ -1757,8 +1757,20 @@ def test_types_apply() -> None:
     def returns_listlike_of_2(_: pd.Series, _extra: int = 0) -> tuple[int, int]:
         return (7, 8)
 
-    def returns_listlike_of_3(_: pd.Series, _extra: int = 0) -> tuple[int, int, int]:
+    # `pd.Series` (Series[Any]) here would make mypy widen the "reduce" results to
+    # Series[Any], since the unhashable-tuple fallback overload also matches
+    def returns_listlike_of_3(
+        _: pd.Series[int], _extra: int = 0
+    ) -> tuple[int, int, int]:
         return (7, 8, 9)
+
+    def returns_unhashable_tuple(
+        _: pd.Series, _extra: int = 0
+    ) -> tuple[list[int], int]:
+        return ([7], 8)
+
+    def returns_list_of_3(_: pd.Series, _extra: int = 0) -> list[int]:
+        return [7, 8, 9]
 
     def returns_dict(_: pd.Series, _extra: int = 0) -> dict[str, int]:
         return {"col4": 7, "col5": 8}
@@ -1807,6 +1819,7 @@ def test_types_apply() -> None:
     )
     check(assert_type(df.apply(returns_series), pd.DataFrame), pd.DataFrame)
     check(assert_type(df.apply(returns_listlike_of_3), pd.DataFrame), pd.DataFrame)
+    check(assert_type(df.apply(returns_list_of_3), pd.DataFrame), pd.DataFrame)
     check(assert_type(df.apply(returns_dict), pd.Series), pd.Series)
 
     # Check various return types for result_type="expand" with default axis (0)
@@ -1825,6 +1838,10 @@ def test_types_apply() -> None:
         assert_type(
             df.apply(returns_listlike_of_3, result_type="expand"), pd.DataFrame
         ),
+        pd.DataFrame,
+    )
+    check(
+        assert_type(df.apply(returns_list_of_3, result_type="expand"), pd.DataFrame),
         pd.DataFrame,
     )
     check(
@@ -1847,7 +1864,15 @@ def test_types_apply() -> None:
         pd.Series,  # This technically returns a pd.Series[pd.Series], but typing does not support that
     )
     check(
-        assert_type(df.apply(returns_listlike_of_3, result_type="reduce"), pd.Series),
+        assert_type(
+            df.apply(returns_listlike_of_3, result_type="reduce"),
+            "pd.Series[tuple[int, int, int]]",
+        ),
+        pd.Series,
+        tuple,
+    )
+    check(
+        assert_type(df.apply(returns_list_of_3, result_type="reduce"), pd.Series),
         pd.Series,
     )
     check(
@@ -1862,7 +1887,14 @@ def test_types_apply() -> None:
     )
     check(assert_type(df.apply(returns_scalar_na, axis=1), "pd.Series[int]"), pd.Series)
     check(assert_type(df.apply(returns_series, axis=1), pd.DataFrame), pd.DataFrame)
-    check(assert_type(df.apply(returns_listlike_of_3, axis=1), pd.Series), pd.Series)
+    check(
+        assert_type(
+            df.apply(returns_listlike_of_3, axis=1), "pd.Series[tuple[int, int, int]]"
+        ),
+        pd.Series,
+        tuple,
+    )
+    check(assert_type(df.apply(returns_list_of_3, axis=1), pd.Series), pd.Series)
     check(assert_type(df.apply(returns_dict, axis=1), pd.Series), pd.Series)
     rows = pd.DataFrame({"a": [1, 2, 3], "b": [2, 3, 4]})
     check(assert_type(rows.apply(make_row, axis=1), pd.Series), pd.Series, Row)
@@ -1916,6 +1948,12 @@ def test_types_apply() -> None:
         pd.DataFrame,
     )
     check(
+        assert_type(
+            df.apply(returns_list_of_3, axis=1, result_type="expand"), pd.DataFrame
+        ),
+        pd.DataFrame,
+    )
+    check(
         assert_type(df.apply(returns_dict, axis=1, result_type="expand"), pd.DataFrame),
         pd.DataFrame,
     )
@@ -1940,9 +1978,31 @@ def test_types_apply() -> None:
     )
     check(
         assert_type(
-            df.apply(returns_listlike_of_3, axis=1, result_type="reduce"), pd.Series
+            df.apply(returns_listlike_of_3, axis=1, result_type="reduce"),
+            "pd.Series[tuple[int, int, int]]",
         ),
         pd.Series,
+        tuple,
+    )
+    check(
+        assert_type(
+            df.apply(returns_list_of_3, axis=1, result_type="reduce"), pd.Series
+        ),
+        pd.Series,
+    )
+    check(
+        assert_type(
+            df.apply(returns_unhashable_tuple, result_type="reduce"), pd.Series
+        ),
+        pd.Series,
+        tuple,
+    )
+    check(
+        assert_type(
+            df.apply(returns_unhashable_tuple, axis=1, result_type="reduce"), pd.Series
+        ),
+        pd.Series,
+        tuple,
     )
     check(
         assert_type(df.apply(returns_dict, axis=1, result_type="reduce"), pd.Series),
@@ -2055,8 +2115,12 @@ def test_types_apply() -> None:
         np.integer,
     )
     check(
-        assert_type(df.apply(returns_listlike_of_3, axis=1, raw=False), pd.Series),
+        assert_type(
+            df.apply(returns_listlike_of_3, axis=1, raw=False),
+            "pd.Series[tuple[int, int, int]]",
+        ),
         pd.Series,
+        tuple,
     )
     check(
         assert_type(df.apply(returns_dict, axis="columns", raw=False), pd.Series),
@@ -2118,9 +2182,10 @@ def test_types_apply() -> None:
         check(
             assert_type(
                 df.apply(returns_listlike_of_3, result_type="reduce", args=args),
-                pd.Series,
+                "pd.Series[tuple[int, int, int]]",
             ),
             pd.Series,
+            tuple,
         )
         check(
             assert_type(
@@ -2141,8 +2206,12 @@ def test_types_apply() -> None:
             np.integer,
         )
         check(
-            assert_type(df.apply(returns_listlike_of_3, axis=1, args=args), pd.Series),
+            assert_type(
+                df.apply(returns_listlike_of_3, axis=1, args=args),
+                "pd.Series[tuple[int, int, int]]",
+            ),
             pd.Series,
+            tuple,
         )
         check(
             assert_type(df.apply(returns_series, axis=1, args=args), pd.DataFrame),
