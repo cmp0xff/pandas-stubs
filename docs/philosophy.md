@@ -135,7 +135,7 @@ arithmetic operators returning `Never`, type checkers still check the rest of
 the scope, so a bare assertion is fine.  Some `Never`-returning calls, however,
 make everything after them unreachable, so type checkers stop checking the rest
 of the block.  Wrap those assertions in an uncalled function, as in
-`tests/indexes/test_indexes.py`:
+`tests/indexes/test_multi_indexes.py`:
 
 ```python
 def test_multiindex_from_product_forbid_strings() -> None:

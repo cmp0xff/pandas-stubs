@@ -47,10 +47,7 @@ from tests._typing import (
 )
 
 if TYPE_CHECKING:
-    from pandas.api.typing.aliases import (  # noqa: F401
-        Dtype,
-        Scalar,
-    )
+    from pandas.api.typing.aliases import Scalar  # noqa: F401
 
 
 def test_index_unique() -> None:
@@ -204,98 +201,6 @@ def test_index_astype() -> None:
         ),
         pd.MultiIndex,
     )
-
-
-def test_multiindex_get_level_values() -> None:
-    mi = pd.MultiIndex.from_product([["a", "b"], ["c", "d"]], names=["ab", "cd"])
-    i1 = mi.get_level_values("ab")
-    check(assert_type(i1, pd.Index), pd.Index)
-
-
-def test_multiindex_constructors() -> None:
-    check(
-        assert_type(
-            pd.MultiIndex([[1], [4]], codes=[[0], [0]], names=["a", "b"]), pd.MultiIndex
-        ),
-        pd.MultiIndex,
-    )
-    check(
-        assert_type(
-            pd.MultiIndex(
-                [[1], [4]],
-                codes=[[0], [0]],
-                names=["a", "b"],
-                sortorder=0,
-                copy=True,
-                verify_integrity=True,
-            ),
-            pd.MultiIndex,
-        ),
-        pd.MultiIndex,
-    )
-    check(
-        assert_type(pd.MultiIndex.from_arrays([[1], [4]]), pd.MultiIndex), pd.MultiIndex
-    )
-    check(
-        assert_type(
-            pd.MultiIndex.from_arrays([np.arange(3), np.arange(3)]), pd.MultiIndex
-        ),
-        pd.MultiIndex,
-    )
-    check(
-        assert_type(pd.MultiIndex.from_tuples(zip([1, 2], [3, 4])), pd.MultiIndex),
-        pd.MultiIndex,
-    )
-    check(
-        assert_type(pd.MultiIndex.from_tuples([(1, 3), (2, 4)]), pd.MultiIndex),
-        pd.MultiIndex,
-    )
-    check(
-        assert_type(pd.MultiIndex.from_frame(pd.DataFrame({"a": [1]})), pd.MultiIndex),
-        pd.MultiIndex,
-    )
-
-    check(
-        assert_type(
-            pd.MultiIndex(levels=[[1, 2, 3], [4, 5, 6]], codes=[[0, 1, 2], [0, 1, 2]]),
-            pd.MultiIndex,
-        ),
-        pd.MultiIndex,
-    )
-    check(
-        assert_type(
-            pd.MultiIndex(levels=UserList([[1, 2], [4, 5]]), codes=[[0, 1], [0, 1]]),
-            pd.MultiIndex,
-        ),
-        pd.MultiIndex,
-    )
-    check(
-        assert_type(
-            pd.MultiIndex(
-                levels=UserList([UserList([1, 2]), UserList([4, 5])]),
-                codes=[[0, 1], [0, 1]],
-            ),
-            pd.MultiIndex,
-        ),
-        pd.MultiIndex,
-    )
-
-    if TYPE_CHECKING_INVALID_USAGE:
-        pd.MultiIndex()  # type: ignore[call-arg] # pyrefly: ignore[missing-argument] # pyright: ignore[reportCallIssue] # ty: ignore[missing-argument]
-
-        data = [(1,), (2,)]
-        pd.MultiIndex(data)  # type: ignore[call-arg] # pyrefly: ignore[missing-argument] # pyright: ignore[reportCallIssue] # ty: ignore[missing-argument]
-        pd.MultiIndex(UserList(data))  # type: ignore[call-arg] # pyrefly: ignore[missing-argument] # pyright: ignore[reportCallIssue] # ty: ignore[missing-argument]
-        pd.MultiIndex(deque(data))  # type: ignore[call-arg] # pyrefly: ignore[missing-argument] # pyright: ignore[reportCallIssue] # ty: ignore[missing-argument]
-
-        pd.MultiIndex(UserList([[1, 2, 3], [4, 5, 6]]))  # type: ignore[call-arg] # pyrefly: ignore[missing-argument] # pyright: ignore[reportCallIssue] # ty: ignore[missing-argument]
-        pd.MultiIndex(UserList([UserList([1, 2, 3]), UserList([4, 5, 6])]))  # type: ignore[call-arg] # pyrefly: ignore[missing-argument] # pyright: ignore[reportCallIssue] # ty: ignore[missing-argument]
-
-        pd.MultiIndex("12345", "abcde")  # type: ignore[arg-type] # pyright: ignore[reportArgumentType] # pyrefly: ignore[bad-argument-type] # ty: ignore[invalid-argument-type]
-        pd.MultiIndex([[1, 2, 3], [4, 5, 6]], "abcdef")  # type: ignore[arg-type] # pyright: ignore[reportArgumentType] # pyrefly: ignore[bad-argument-type] # ty: ignore[invalid-argument-type]
-        pd.MultiIndex("abcdef", [[1, 2, 3], [4, 5, 6]])  # type: ignore[arg-type] # pyright: ignore[reportArgumentType] # pyrefly: ignore[bad-argument-type] # ty: ignore[invalid-argument-type]
-        pd.MultiIndex(["abcdef"], [[1, 2, 3], [4, 5, 6]])  # type: ignore[list-item] # pyright: ignore[reportArgumentType] # pyrefly: ignore[bad-argument-type] # ty: ignore[invalid-argument-type]
-        pd.MultiIndex([[1], [4]], codes=[["b"], ["a"]])  # type: ignore[list-item] # pyright: ignore[reportArgumentType] # pyrefly: ignore[bad-argument-type] # ty: ignore[invalid-argument-type]
 
 
 def test_index_tolist() -> None:
@@ -681,12 +586,6 @@ def test_append_timedelta() -> None:
     check(assert_type(first.append(pd.Index([1])), pd.Index), pd.Index)
 
 
-def test_multiindex_dtypes() -> None:
-    # GH-597
-    mi = pd.MultiIndex.from_tuples([(1, 2.0), (2, 3.0)], names=["foo", "bar"])
-    check(assert_type(mi.dtypes, "pd.Series[Dtype]"), pd.Series)
-
-
 def test_index_constructors() -> None:
     # See if we can pick up the different index types in 2.0
     # Eventually should be using a generic index
@@ -950,44 +849,6 @@ def test_index_infer_objects() -> None:
     check(assert_type(idx.infer_objects(), pd.Index), pd.Index)
 
 
-def test_multiindex_range() -> None:
-    """Test using range in `MultiIndex.from_product` GH1285."""
-    midx = pd.MultiIndex.from_product(
-        [range(3), range(5)],
-    )
-    check(assert_type(midx, pd.MultiIndex), pd.MultiIndex)
-
-    midx_mixed_types = pd.MultiIndex.from_product(
-        [range(3), pd.Series([2, 3, 5])],
-    )
-    check(assert_type(midx_mixed_types, pd.MultiIndex), pd.MultiIndex)
-
-
-def test_multiindex_from_product_with_sets() -> None:
-    """Test using sets in `MultiIndex.from_product` GH1637."""
-    midx = pd.MultiIndex.from_product([{1, 2, 3}, {"a", "b", "c"}])
-    check(assert_type(midx, pd.MultiIndex), pd.MultiIndex)
-
-
-def test_multiindex_from_product_with_iterables() -> None:
-    """Test using genuinely iterable inputs in `MultiIndex.from_product` GH1637."""
-    # Test with generator expressions
-    midx = pd.MultiIndex.from_product([iter([1, 2, 3]), iter(["a", "b", "c"])])
-    check(assert_type(midx, pd.MultiIndex), pd.MultiIndex)
-
-    # Test with map object (iterator)
-    midx2 = pd.MultiIndex.from_product([map(str, [1, 2, 3]), iter(["x", "y"])])
-    check(assert_type(midx2, pd.MultiIndex), pd.MultiIndex)
-
-
-def test_multiindex_from_product_forbid_strings() -> None:
-    """Test that passing strings directly to `MultiIndex.from_product` is forbidden."""
-    if TYPE_CHECKING_INVALID_USAGE:
-
-        def _0() -> None:  # pyright: ignore[reportUnusedFunction]
-            assert_type(pd.MultiIndex.from_product(["12", "34"]), Never)
-
-
 def test_index_naming() -> None:
     """
     Test index names type both for the getter and the setter.
@@ -1113,12 +974,6 @@ def test_multiindex_union() -> None:
     check(assert_type(mi.union([("c", 3), ("d", 4)]), "pd.MultiIndex"), pd.MultiIndex)
 
 
-def test_multiindex_swaplevel() -> None:
-    """Test that MultiIndex.swaplevel returns MultiIndex"""
-    mi = pd.MultiIndex.from_product([["a", "b"], [1, 2]], names=["let", "num"])
-    check(assert_type(mi.swaplevel(0, 1), "pd.MultiIndex"), pd.MultiIndex)
-
-
 def test_index_replace_scalar() -> None:
     index = pd.Index([1, 2, 3], name="source")
 
@@ -1138,13 +993,6 @@ def test_index_replace_regex() -> None:
 
     check(assert_type(index.replace(re.compile("^a"), "x", True), pd.Index), pd.Index)
     check(assert_type(index.replace(value="x", regex="^a"), pd.Index), pd.Index)
-
-
-def test_multiindex_replace_unsupported() -> None:
-    if TYPE_CHECKING_INVALID_USAGE:
-
-        def _0() -> None:  # pyright: ignore[reportUnusedFunction]
-            assert_type(pd.MultiIndex.from_tuples([(1, 2)]).replace(1, 3), Never)
 
 
 def test_index_replace_pandas_scalars() -> None:
