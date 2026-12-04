@@ -122,14 +122,17 @@ def test_interval_range() -> None:
         pd.Interval,
     )
     check(
-        assert_type(pd.interval_range(0.0, 10), "pd.IntervalIndex[pd.Interval[float]]"),
+        assert_type(  # zuban: ignore[misc]
+            pd.interval_range(0.0, 10),  # zuban: ignore[call-overload]
+            "pd.IntervalIndex[pd.Interval[float]]",
+        ),
         pd.IntervalIndex,
         pd.Interval,
     )
     # TODO: facebook/pyrefly#5317
     check(
-        assert_type(  # pyrefly: ignore[assert-type]
-            pd.interval_range(  # pyrefly: ignore[no-matching-overload]
+        assert_type(  # pyrefly: ignore[assert-type] # zuban: ignore[misc]
+            pd.interval_range(  # pyrefly: ignore[no-matching-overload] # zuban: ignore[call-overload]
                 start=0, periods=4, freq=1.5
             ),
             "pd.IntervalIndex[pd.Interval[float]]",
@@ -147,8 +150,8 @@ def test_interval_range() -> None:
     )
     # TODO: facebook/pyrefly#5317
     check(
-        assert_type(  # pyrefly: ignore[assert-type]
-            pd.interval_range(  # pyrefly: ignore[no-matching-overload]
+        assert_type(  # pyrefly: ignore[assert-type] # zuban: ignore[misc]
+            pd.interval_range(  # pyrefly: ignore[no-matching-overload] # zuban: ignore[call-overload]
                 end=6, periods=4, freq=1.5
             ),
             "pd.IntervalIndex[pd.Interval[float]]",
@@ -158,8 +161,10 @@ def test_interval_range() -> None:
     )
     # TODO: facebook/pyrefly#5317
     check(
-        assert_type(  # pyrefly: ignore[assert-type]
-            pd.interval_range(0, None, 4, 1.5),  # pyrefly: ignore[no-matching-overload]
+        assert_type(  # pyrefly: ignore[assert-type] # zuban: ignore[misc]
+            pd.interval_range(  # pyrefly: ignore[no-matching-overload] # zuban: ignore[call-overload]
+                0, None, 4, 1.5
+            ),
             "pd.IntervalIndex[pd.Interval[float]]",
         ),
         pd.IntervalIndex,
@@ -416,7 +421,7 @@ def test_interval_index_breaks() -> None:
     )
     pd_series_float = pd.Series([1.0, 2.0, 3.0, 4.0], dtype=float)
     check(
-        assert_type(
+        assert_type(  # zuban: ignore[misc]
             pd.IntervalIndex.from_breaks(pd_series_float),
             "pd.IntervalIndex[pd.Interval[float]]",
         ),
@@ -538,7 +543,7 @@ def test_interval_index_arrays() -> None:
     series_float_left = pd.Series([1.0, 2.0, 3.0, 4.0], dtype=float)
     series_float_right = pd.Series([2.0, 3.0, 4.0, 5.0], dtype=float)
     check(
-        assert_type(
+        assert_type(  # zuban: ignore[misc]
             pd.IntervalIndex.from_arrays(series_float_left, series_float_right),
             "pd.IntervalIndex[pd.Interval[float]]",
         ),
@@ -684,7 +689,12 @@ td_l, td_r = dt.timedelta(seconds=1), dt.timedelta(seconds=2)
     ("itv_idx", "typ_left", "typ_mid", "typ_length"),
     [
         (pd.interval_range(0, 10), np.integer, np.floating, np.integer),
-        (pd.interval_range(0.0, 10), np.floating, np.floating, np.floating),
+        (
+            pd.interval_range(0.0, 10),  # zuban: ignore[call-overload]
+            np.floating,
+            np.floating,
+            np.floating,
+        ),
         (pd.interval_range(dt_l, dt_r), pd.Timestamp, pd.Timestamp, pd.Timedelta),
         (pd.interval_range(td_l, td_r, 2), pd.Timedelta, pd.Timedelta, pd.Timedelta),
     ],
@@ -703,10 +713,22 @@ def test_interval_properties(
         assert_type(pd.interval_range(0, 10).mid, "pd.Index[float]")
         assert_type(pd.interval_range(0, 10).length, "pd.Index[int]")
 
-        assert_type(pd.interval_range(0.0, 10).left, "pd.Index[float]")
-        assert_type(pd.interval_range(0.0, 10).right, "pd.Index[float]")
-        assert_type(pd.interval_range(0.0, 10).mid, "pd.Index[float]")
-        assert_type(pd.interval_range(0.0, 10).length, "pd.Index[float]")
+        assert_type(  # zuban: ignore[misc]
+            pd.interval_range(0.0, 10).left,  # zuban: ignore[call-overload]
+            "pd.Index[float]",
+        )
+        assert_type(  # zuban: ignore[misc]
+            pd.interval_range(0.0, 10).right,  # zuban: ignore[call-overload]
+            "pd.Index[float]",
+        )
+        assert_type(  # zuban: ignore[misc]
+            pd.interval_range(0.0, 10).mid,  # zuban: ignore[call-overload]
+            "pd.Index[float]",
+        )
+        assert_type(  # zuban: ignore[misc]
+            pd.interval_range(0.0, 10).length,  # zuban: ignore[call-overload]
+            "pd.Index[float]",
+        )
 
         assert_type(pd.interval_range(dt_l, dt_r).left, "pd.Index[pd.Timestamp]")
         assert_type(pd.interval_range(dt_l, dt_r).right, "pd.Index[pd.Timestamp]")
