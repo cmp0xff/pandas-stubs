@@ -189,6 +189,7 @@ def test_multiindex_constructors() -> None:
     check(
         assert_type(
             pd.MultiIndex(
+                # TODO: zubanls/zuban#707
                 levels=UserList(
                     [UserList([1, 2]), UserList([4, 5])]  # zuban: ignore[list-item]
                 ),
@@ -208,6 +209,7 @@ def test_multiindex_constructors() -> None:
         pd.MultiIndex(deque(data))  # type: ignore[call-arg] # pyrefly: ignore[missing-argument] # pyright: ignore[reportCallIssue] # ty: ignore[missing-argument]
 
         pd.MultiIndex(UserList([[1, 2, 3], [4, 5, 6]]))  # type: ignore[call-arg] # pyrefly: ignore[missing-argument] # pyright: ignore[reportCallIssue] # ty: ignore[missing-argument]
+        # TODO: zubanls/zuban#707
         pd.MultiIndex(UserList([UserList([1, 2, 3]), UserList([4, 5, 6])]))  # type: ignore[call-arg] # pyrefly: ignore[missing-argument] # pyright: ignore[reportCallIssue] # ty: ignore[missing-argument] # zuban: ignore[list-item]
 
         pd.MultiIndex("12345", "abcde")  # type: ignore[arg-type] # pyright: ignore[reportArgumentType] # pyrefly: ignore[bad-argument-type] # ty: ignore[invalid-argument-type]
