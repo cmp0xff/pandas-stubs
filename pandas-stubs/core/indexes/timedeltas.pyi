@@ -27,6 +27,10 @@ from typing_extensions import override
 
 from pandas._libs import Timedelta
 from pandas._libs.lib import NoDefault
+from pandas._libs.tslibs.offsets import (
+    Day,
+    Tick,
+)
 from pandas._libs.tslibs.period import Period
 from pandas._typing import (
     AxesData,
@@ -77,7 +81,7 @@ class TimedeltaIndex(
     def __add__(self, other: ScalarArrayIndexDatetime, /) -> DatetimeIndex: ...
     @overload
     def __add__(  # pyright: ignore[reportIncompatibleMethodOverride] # ty: ignore[incompatible-method-override]
-        self, other: ScalarArrayIndexTimedelta, /
+        self, other: ScalarArrayIndexTimedelta | Tick | Day, /
     ) -> Self: ...
     @overload  # type: ignore[override]
     @override
@@ -87,7 +91,7 @@ class TimedeltaIndex(
     def __radd__(self, other: ScalarArrayIndexDatetime, /) -> DatetimeIndex: ...
     @overload
     def __radd__(  # pyright: ignore[reportIncompatibleMethodOverride] # ty: ignore[incompatible-method-override]
-        self, other: ScalarArrayIndexTimedelta, /
+        self, other: ScalarArrayIndexTimedelta | Tick | Day, /
     ) -> Self: ...
     @overload  # type: ignore[override]
     @override
