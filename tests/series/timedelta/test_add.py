@@ -2,7 +2,10 @@ from datetime import (
     datetime,
     timedelta,
 )
-from typing import assert_type
+from typing import (
+    Never,
+    assert_type,
+)
 
 import numpy as np
 import pandas as pd
@@ -15,6 +18,13 @@ from tests import (
 from tests._typing import (
     np_ndarray_dt,
     np_ndarray_td,
+)
+
+from pandas.tseries.offsets import (
+    BusinessDay,
+    Day,
+    Hour,
+    Week,
 )
 
 
@@ -65,18 +75,60 @@ def test_add_pd_scalar(left: "pd.Series[pd.Timedelta]") -> None:
     """Test pd.Series[pd.Timedelta] + pandas scalars"""
     s = pd.Timestamp("2025-08-20")
     d = pd.Timedelta(seconds=1)
+    h = Hour()
+    day = Day()
+    w = Week()
+    bd = BusinessDay()
 
     check(assert_type(left + s, "pd.Series[pd.Timestamp]"), pd.Series, pd.Timestamp)
     check(assert_type(left + d, "pd.Series[pd.Timedelta]"), pd.Series, pd.Timedelta)
+    check(assert_type(left + h, "pd.Series[pd.Timedelta]"), pd.Series, pd.Timedelta)
+    check(assert_type(left + day, "pd.Series[pd.Timedelta]"), pd.Series, pd.Timedelta)
 
     check(assert_type(s + left, "pd.Series[pd.Timestamp]"), pd.Series, pd.Timestamp)
     check(assert_type(d + left, "pd.Series[pd.Timedelta]"), pd.Series, pd.Timedelta)
+    check(assert_type(h + left, "pd.Series[pd.Timedelta]"), pd.Series, pd.Timedelta)
+    check(assert_type(day + left, "pd.Series[pd.Timedelta]"), pd.Series, pd.Timedelta)
 
     check(assert_type(left.add(s), "pd.Series[pd.Timestamp]"), pd.Series, pd.Timestamp)
     check(assert_type(left.add(d), "pd.Series[pd.Timedelta]"), pd.Series, pd.Timedelta)
+    check(assert_type(left.add(h), "pd.Series[pd.Timedelta]"), pd.Series, pd.Timedelta)
+    check(
+        assert_type(left.add(day), "pd.Series[pd.Timedelta]"), pd.Series, pd.Timedelta
+    )
 
     check(assert_type(left.radd(s), "pd.Series[pd.Timestamp]"), pd.Series, pd.Timestamp)
     check(assert_type(left.radd(d), "pd.Series[pd.Timedelta]"), pd.Series, pd.Timedelta)
+    check(assert_type(left.radd(h), "pd.Series[pd.Timedelta]"), pd.Series, pd.Timedelta)
+    check(
+        assert_type(left.radd(day), "pd.Series[pd.Timedelta]"), pd.Series, pd.Timedelta
+    )
+
+    if TYPE_CHECKING_INVALID_USAGE:
+
+        def _0() -> None:  # pyright: ignore[reportUnusedFunction]
+            assert_type(left + w, Never)
+
+        def _1() -> None:  # pyright: ignore[reportUnusedFunction]
+            assert_type(w + left, Never)
+
+        def _2() -> None:  # pyright: ignore[reportUnusedFunction]
+            assert_type(left.add(w), Never)
+
+        def _3() -> None:  # pyright: ignore[reportUnusedFunction]
+            assert_type(left.radd(w), Never)
+
+        def _4() -> None:  # pyright: ignore[reportUnusedFunction]
+            assert_type(left + bd, Never)
+
+        def _5() -> None:  # pyright: ignore[reportUnusedFunction]
+            assert_type(bd + left, Never)
+
+        def _6() -> None:  # pyright: ignore[reportUnusedFunction]
+            assert_type(left.add(bd), Never)
+
+        def _7() -> None:  # pyright: ignore[reportUnusedFunction]
+            assert_type(left.radd(bd), Never)
 
 
 def test_add_py_sequence(left: "pd.Series[pd.Timedelta]") -> None:
