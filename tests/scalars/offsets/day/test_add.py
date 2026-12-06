@@ -143,9 +143,13 @@ def test_add_numpy_array(left: Day) -> None:
 def test_add_pd_index(left: Day) -> None:
     """Test Day + pandas Indexes"""
     s = pd.Index([pd.Timestamp("2026-10-02")])
+    d = pd.Index([pd.Timedelta("2h")])
 
     check(assert_type(left + s, pd.DatetimeIndex), pd.DatetimeIndex, pd.Timestamp)
     check(assert_type(s + left, pd.DatetimeIndex), pd.DatetimeIndex, pd.Timestamp)
+
+    check(assert_type(left + d, pd.TimedeltaIndex), pd.TimedeltaIndex, pd.Timedelta)
+    check(assert_type(d + left, pd.TimedeltaIndex), pd.TimedeltaIndex, pd.Timedelta)
 
 
 def test_add_pd_series(left: Day) -> None:

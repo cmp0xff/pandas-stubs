@@ -8,10 +8,20 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from tests import check
+from tests import (
+    TYPE_CHECKING_INVALID_USAGE,
+    check,
+)
 from tests._typing import (
     np_ndarray_dt,
     np_ndarray_td,
+)
+
+from pandas.tseries.offsets import (
+    BusinessDay,
+    Day,
+    Hour,
+    Week,
 )
 
 
@@ -32,6 +42,32 @@ def test_add_py_scalar(left: pd.TimedeltaIndex) -> None:
 
     check(assert_type(s + left, pd.DatetimeIndex), pd.DatetimeIndex, pd.Timestamp)
     check(assert_type(d + left, pd.TimedeltaIndex), pd.TimedeltaIndex, pd.Timedelta)
+
+
+def test_add_pd_scalar(left: pd.TimedeltaIndex) -> None:
+    """Test pd.TimedeltaIndex + pandas scalars"""
+    s = pd.Timestamp("2025-08-20")
+    d = pd.Timedelta(seconds=1)
+    h = Hour()
+    day = Day()
+    w = Week()
+    bd = BusinessDay()
+
+    check(assert_type(left + s, pd.DatetimeIndex), pd.DatetimeIndex, pd.Timestamp)
+    check(assert_type(left + d, pd.TimedeltaIndex), pd.TimedeltaIndex, pd.Timedelta)
+    check(assert_type(left + h, pd.TimedeltaIndex), pd.TimedeltaIndex, pd.Timedelta)
+    check(assert_type(left + day, pd.TimedeltaIndex), pd.TimedeltaIndex, pd.Timedelta)
+
+    check(assert_type(s + left, pd.DatetimeIndex), pd.DatetimeIndex, pd.Timestamp)
+    check(assert_type(d + left, pd.TimedeltaIndex), pd.TimedeltaIndex, pd.Timedelta)
+    check(assert_type(h + left, pd.TimedeltaIndex), pd.TimedeltaIndex, pd.Timedelta)
+    check(assert_type(day + left, pd.TimedeltaIndex), pd.TimedeltaIndex, pd.Timedelta)
+
+    if TYPE_CHECKING_INVALID_USAGE:
+        _0 = left + w  # type: ignore[operator] # pyright: ignore[reportOperatorIssue,reportUnknownVariableType] # pyrefly: ignore[unsupported-operation]
+        _1 = w + left  # type: ignore[operator] # pyright: ignore[reportOperatorIssue,reportUnknownVariableType] # pyrefly: ignore[unsupported-operation]
+        _2 = left + bd  # type: ignore[operator] # pyright: ignore[reportOperatorIssue,reportUnknownVariableType] # pyrefly: ignore[unsupported-operation]
+        _3 = bd + left  # type: ignore[operator] # pyright: ignore[reportOperatorIssue,reportUnknownVariableType] # pyrefly: ignore[unsupported-operation]
 
 
 def test_add_py_sequence(left: pd.TimedeltaIndex) -> None:
