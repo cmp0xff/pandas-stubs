@@ -95,11 +95,40 @@ def test_add_pd_scalar(left: Week) -> None:
         _me_l = me + left  # type: ignore[operator] # pyright: ignore[reportOperatorIssue,reportUnknownVariableType] # pyrefly: ignore[unsupported-operation] # ty: ignore[unsupported-operator]
 
 
+def test_add_py_sequence(left: Week) -> None:
+    """Test Week + Python native sequences"""
+    s = [datetime(2026, 10, 2)]
+    d = [timedelta(hours=2)]
+
+    if TYPE_CHECKING_INVALID_USAGE:
+        _l_s = left + s  # type: ignore[operator] # pyright: ignore[reportOperatorIssue,reportUnknownVariableType] # pyrefly: ignore[unsupported-operation] # ty: ignore[unsupported-operator]
+        _s_l = s + left  # type: ignore[operator] # pyright: ignore[reportOperatorIssue,reportUnknownVariableType] # pyrefly: ignore[unsupported-operation] # ty: ignore[unsupported-operator]
+
+        _l_d = left + d  # type: ignore[operator] # pyright: ignore[reportOperatorIssue,reportUnknownVariableType] # pyrefly: ignore[unsupported-operation] # ty: ignore[unsupported-operator]
+        _d_l = d + left  # type: ignore[operator] # pyright: ignore[reportOperatorIssue,reportUnknownVariableType] # pyrefly: ignore[unsupported-operation] # ty: ignore[unsupported-operator]
+
+
 def test_add_numpy_array(left: Week) -> None:
     """Test Week + numpy arrays"""
+    s = np.array([np.datetime64("2026-10-02")], np.datetime64)
+    d = np.array([np.timedelta64(2, "h")], np.timedelta64)
     o = np.array([datetime(2026, 10, 2)], np.object_)
 
     if TYPE_CHECKING_INVALID_USAGE:
+        # zuban takes the `Never` overload when no overload matches an ndarray, so
+        # each negative gets its own function, like the `Never` asserts below,
+        # see zubanls/zuban#714.
+        def _l_s() -> None:  # pyright: ignore[reportUnusedFunction]
+            _ = left + s  # type: ignore[operator] # pyright: ignore[reportOperatorIssue,reportUnknownVariableType] # pyrefly: ignore[unsupported-operation] # ty: ignore[unsupported-operator]
+
+        def _s_l() -> None:  # pyright: ignore[reportUnusedFunction]
+            _ = s + left  # type: ignore[operator] # pyright: ignore[reportOperatorIssue,reportUnknownVariableType] # pyrefly: ignore[unsupported-operation] # ty: ignore[unsupported-operator]
+
+        def _l_d() -> None:  # pyright: ignore[reportUnusedFunction]
+            _ = left + d  # type: ignore[operator] # pyright: ignore[reportOperatorIssue,reportUnknownVariableType] # pyrefly: ignore[unsupported-operation] # ty: ignore[unsupported-operator]
+
+        def _d_l() -> None:  # pyright: ignore[reportUnusedFunction]
+            _ = d + left  # type: ignore[operator] # pyright: ignore[reportOperatorIssue,reportUnknownVariableType] # pyrefly: ignore[unsupported-operation] # ty: ignore[unsupported-operator]
 
         def _l_o() -> None:  # pyright: ignore[reportUnusedFunction]
             assert_type(left + o, Never)
@@ -108,3 +137,24 @@ def test_add_numpy_array(left: Week) -> None:
         # checked directly, in its own function since `Never` ends reachability.
         def _o_l() -> None:  # pyright: ignore[reportUnusedFunction]
             assert_type(left.__radd__(o), Never)
+
+
+def test_add_pd_index(left: Week) -> None:
+    """Test Week + pandas Indexes"""
+    s = pd.Index([pd.Timestamp("2026-10-02")])
+    d = pd.Index([pd.Timedelta("2h")])
+
+    check(assert_type(left + s, pd.DatetimeIndex), pd.DatetimeIndex, pd.Timestamp)
+    check(assert_type(s + left, pd.DatetimeIndex), pd.DatetimeIndex, pd.Timestamp)
+
+    if TYPE_CHECKING_INVALID_USAGE:
+        _l_d = left + d  # type: ignore[operator] # pyright: ignore[reportOperatorIssue,reportUnknownVariableType] # pyrefly: ignore[unsupported-operation] # ty: ignore[unsupported-operator]
+        _d_l = d + left  # type: ignore[operator] # pyright: ignore[reportOperatorIssue,reportUnknownVariableType] # pyrefly: ignore[unsupported-operation] # ty: ignore[unsupported-operator]
+
+
+def test_add_pd_series(left: Week) -> None:
+    """Test Week + pandas Series"""
+    s = pd.Series([pd.Timestamp("2026-10-02")])
+
+    check(assert_type(left + s, "pd.Series[pd.Timestamp]"), pd.Series, pd.Timestamp)
+    check(assert_type(s + left, "pd.Series[pd.Timestamp]"), pd.Series, pd.Timestamp)
