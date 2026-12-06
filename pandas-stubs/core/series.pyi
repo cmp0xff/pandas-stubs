@@ -139,6 +139,10 @@ from pandas._libs.lib import NoDefault
 from pandas._libs.missing import NAType
 from pandas._libs.tslibs import BaseOffset
 from pandas._libs.tslibs.nattype import NaTType
+from pandas._libs.tslibs.offsets import (
+    BusinessDay,
+    Week,
+)
 from pandas._typing import (
     S1,
     S2,
@@ -2050,6 +2054,8 @@ class Series(IndexOpsMixin[S1], ElementOpsMixin[S1], NDFrame):
         /,
     ) -> Series[Timedelta]: ...
     @overload
+    def __add__(self: Series[Timedelta], other: Week | BusinessDay, /) -> Never: ...
+    @overload
     def __add__(
         self: Supports_ProtoAdd[S2_contra, S2],
         other: S2_contra | Sequence[S2_contra],
@@ -2182,6 +2188,14 @@ class Series(IndexOpsMixin[S1], ElementOpsMixin[S1], NDFrame):
     ) -> Series[Timedelta]: ...
     @overload
     def add(
+        self: Series[Timedelta],
+        other: Week | BusinessDay,
+        level: Level | None = None,
+        fill_value: float | None = None,
+        axis: int = 0,
+    ) -> Never: ...
+    @overload
+    def add(
         self: Supports_ProtoAdd[S2_contra, S2],
         other: S2_contra | Sequence[S2_contra],
         level: Level | None = None,
@@ -2292,6 +2306,8 @@ class Series(IndexOpsMixin[S1], ElementOpsMixin[S1], NDFrame):
         ),
         /,
     ) -> Series[Timedelta]: ...
+    @overload
+    def __radd__(self: Series[Timedelta], other: Week | BusinessDay, /) -> Never: ...
     # pyright is unhappy without the 3 overloads below
     @overload
     def __radd__(
@@ -2439,6 +2455,14 @@ class Series(IndexOpsMixin[S1], ElementOpsMixin[S1], NDFrame):
         fill_value: float | None = None,
         axis: int = 0,
     ) -> Series[Timedelta]: ...
+    @overload
+    def radd(
+        self: Series[Timedelta],
+        other: Week | BusinessDay,
+        level: Level | None = None,
+        fill_value: float | None = None,
+        axis: int = 0,
+    ) -> Never: ...
     @overload
     def radd(
         self: Series[T_COMPLEX],

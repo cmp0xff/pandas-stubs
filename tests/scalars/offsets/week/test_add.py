@@ -155,6 +155,15 @@ def test_add_pd_index(left: Week) -> None:
 def test_add_pd_series(left: Week) -> None:
     """Test Week + pandas Series"""
     s = pd.Series([pd.Timestamp("2026-10-02")])
+    d = pd.Series([pd.Timedelta("2h")])
 
     check(assert_type(left + s, "pd.Series[pd.Timestamp]"), pd.Series, pd.Timestamp)
     check(assert_type(s + left, "pd.Series[pd.Timestamp]"), pd.Series, pd.Timestamp)
+
+    if TYPE_CHECKING_INVALID_USAGE:
+
+        def _l_d() -> None:  # pyright: ignore[reportUnusedFunction]
+            assert_type(left + d, Never)
+
+        def _d_l() -> None:  # pyright: ignore[reportUnusedFunction]
+            assert_type(d + left, Never)
