@@ -3,17 +3,13 @@ from typing import (
     overload,
 )
 
-import numpy as np
 from pandas import (
     DataFrame,
     Index,
     Series,
 )
 from pandas.core.arrays import ExtensionArray
-from typing_extensions import (
-    TypeIs,
-    TypeVar,
-)
+from typing_extensions import TypeIs
 
 from pandas._libs.missing import NAType
 from pandas._libs.tslibs import NaTType
@@ -26,9 +22,6 @@ from pandas._typing import (
     np_ndarray,
     np_ndarray_bool,
 )
-
-# Bind the input type to preserve mypy's ndarray overload selection with Any.
-_ObjectT = TypeVar("_ObjectT", bound=object)
 
 @overload
 def isna(obj: DataFrame) -> DataFrame: ...
@@ -44,10 +37,6 @@ def isna(obj: list[Any]) -> np_ndarray_bool: ...
 def isna(obj: tuple[Any, ...]) -> bool: ...
 @overload
 def isna(obj: Scalar | NaTType | NAType | None) -> TypeIs[NaTType | NAType | None]: ...
-@overload
-def isna(
-    obj: _ObjectT,  # pyright: ignore[reportInvalidTypeVarUse]
-) -> bool | np.bool_ | np_ndarray_bool | Series[bool] | DataFrame: ...
 
 isnull = isna
 
@@ -65,9 +54,5 @@ def notna(obj: list[Any]) -> np_ndarray_bool: ...
 def notna(obj: tuple[Any, ...]) -> bool: ...
 @overload
 def notna(obj: ScalarT0 | NaTType | NAType | None) -> TypeIs[ScalarT0]: ...
-@overload
-def notna(
-    obj: _ObjectT,  # pyright: ignore[reportInvalidTypeVarUse]
-) -> bool | np.bool_ | np_ndarray_bool | Series[bool] | DataFrame: ...
 
 notnull = notna
