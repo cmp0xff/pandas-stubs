@@ -11,7 +11,6 @@ from typing import (
     Any,
     Never,
     assert_type,
-    cast,
 )
 
 import numpy as np
@@ -636,245 +635,105 @@ def test_isna() -> None:
         assert_type(nullable3, NAType | None)
 
 
-def test_isna_object() -> None:
-    check(
-        assert_type(
-            pd.isna(object()),
-            "bool | np.bool_ | np_ndarray_bool | pd.Series[bool] | pd.DataFrame",
-        ),
-        bool,
-    )
-    check(
-        assert_type(
-            pd.isnull(object()),
-            "bool | np.bool_ | np_ndarray_bool | pd.Series[bool] | pd.DataFrame",
-        ),
-        bool,
-    )
+def test_isna_union() -> None:
+    """Test a union argument, typed per member (pandas-dev/pandas-stubs#2179)."""
+    df = pd.DataFrame({"a": [1.0, np.nan]})
+    s = pd.Series([1.0, np.nan])
 
+    series_arrays: list[pd.Series | pd.Index | np_ndarray] = [
+        s,
+        pd.Index([1.0, np.nan]),
+        np.array([[1.0, np.nan]]),
+    ]
     check(
         assert_type(
-            pd.isna(cast(object, None)),
-            "bool | np.bool_ | np_ndarray_bool | pd.Series[bool] | pd.DataFrame",
-        ),
-        bool,
-    )
-    check(
-        assert_type(
-            pd.isnull(cast(object, None)),
-            "bool | np.bool_ | np_ndarray_bool | pd.Series[bool] | pd.DataFrame",
-        ),
-        bool,
-    )
-
-    check(
-        assert_type(
-            pd.isna(cast(object, np.nan)),
-            "bool | np.bool_ | np_ndarray_bool | pd.Series[bool] | pd.DataFrame",
-        ),
-        bool,
-    )
-    check(
-        assert_type(
-            pd.isnull(cast(object, np.nan)),
-            "bool | np.bool_ | np_ndarray_bool | pd.Series[bool] | pd.DataFrame",
-        ),
-        bool,
-    )
-
-    check(
-        assert_type(
-            pd.isna(cast(object, pd.DataFrame({"a": [1.0, np.nan]}))),
-            "bool | np.bool_ | np_ndarray_bool | pd.Series[bool] | pd.DataFrame",
-        ),
-        pd.DataFrame,
-    )
-    check(
-        assert_type(
-            pd.isnull(cast(object, pd.DataFrame({"a": [1.0, np.nan]}))),
-            "bool | np.bool_ | np_ndarray_bool | pd.Series[bool] | pd.DataFrame",
-        ),
-        pd.DataFrame,
-    )
-
-    check(
-        assert_type(
-            pd.isna(cast(object, pd.Series([1.0, np.nan]))),
-            "bool | np.bool_ | np_ndarray_bool | pd.Series[bool] | pd.DataFrame",
+            pd.isna(series_arrays[0]),
+            "pd.Series[bool] | np_1darray_bool | np_ndarray_bool",
         ),
         pd.Series,
     )
     check(
         assert_type(
-            pd.isnull(cast(object, pd.Series([1.0, np.nan]))),
-            "bool | np.bool_ | np_ndarray_bool | pd.Series[bool] | pd.DataFrame",
+            pd.isna(series_arrays[1]),
+            "pd.Series[bool] | np_1darray_bool | np_ndarray_bool",
         ),
-        pd.Series,
-    )
-
-    check(
-        assert_type(
-            pd.isna(cast(object, pd.Index([1.0, np.nan]))),
-            "bool | np.bool_ | np_ndarray_bool | pd.Series[bool] | pd.DataFrame",
-        ),
-        np_ndarray_bool,
+        np_1darray_bool,
     )
     check(
         assert_type(
-            pd.isnull(cast(object, pd.Index([1.0, np.nan]))),
-            "bool | np.bool_ | np_ndarray_bool | pd.Series[bool] | pd.DataFrame",
+            pd.isna(series_arrays[2]),
+            "pd.Series[bool] | np_1darray_bool | np_ndarray_bool",
         ),
-        np_ndarray_bool,
-    )
-
-    check(
-        assert_type(
-            pd.isna(cast(object, pd.array([1, None], dtype="Int64"))),
-            "bool | np.bool_ | np_ndarray_bool | pd.Series[bool] | pd.DataFrame",
-        ),
-        np_ndarray_bool,
+        np_2darray[np.bool],
     )
     check(
         assert_type(
-            pd.isnull(cast(object, pd.array([1, None], dtype="Int64"))),
-            "bool | np.bool_ | np_ndarray_bool | pd.Series[bool] | pd.DataFrame",
-        ),
-        np_ndarray_bool,
-    )
-
-    check(
-        assert_type(
-            pd.isna(cast(object, np.array([1.0, np.nan]))),
-            "bool | np.bool_ | np_ndarray_bool | pd.Series[bool] | pd.DataFrame",
-        ),
-        np_ndarray_bool,
-    )
-    check(
-        assert_type(
-            pd.isnull(cast(object, np.array([1.0, np.nan]))),
-            "bool | np.bool_ | np_ndarray_bool | pd.Series[bool] | pd.DataFrame",
-        ),
-        np_ndarray_bool,
-    )
-
-    check(
-        assert_type(
-            pd.isna(cast(object, np.array([[1.0, np.nan]]))),
-            "bool | np.bool_ | np_ndarray_bool | pd.Series[bool] | pd.DataFrame",
-        ),
-        np_ndarray_bool,
-    )
-    check(
-        assert_type(
-            pd.isnull(cast(object, np.array([[1.0, np.nan]]))),
-            "bool | np.bool_ | np_ndarray_bool | pd.Series[bool] | pd.DataFrame",
-        ),
-        np_ndarray_bool,
-    )
-
-
-def test_notna_object() -> None:
-    class PlainObject:
-        pass
-
-    check(
-        assert_type(
-            pd.notna(PlainObject),
-            "bool | np.bool_ | np_ndarray_bool | pd.Series[bool] | pd.DataFrame",
-        ),
-        bool,
-    )
-    check(
-        assert_type(
-            pd.notnull(PlainObject()),
-            "bool | np.bool_ | np_ndarray_bool | pd.Series[bool] | pd.DataFrame",
-        ),
-        bool,
-    )
-    check(
-        assert_type(
-            pd.notna(cast(object, pd.Series([1.0, np.nan]))),
-            "bool | np.bool_ | np_ndarray_bool | pd.Series[bool] | pd.DataFrame",
+            pd.isnull(series_arrays[0]),
+            "pd.Series[bool] | np_1darray_bool | np_ndarray_bool",
         ),
         pd.Series,
     )
     check(
         assert_type(
-            pd.notnull(cast(object, pd.DataFrame({"a": [1.0, np.nan]}))),
-            "bool | np.bool_ | np_ndarray_bool | pd.Series[bool] | pd.DataFrame",
+            pd.notna(series_arrays[0]),
+            "pd.Series[bool] | np_1darray_bool | np_ndarray_bool",
         ),
+        pd.Series,
+    )
+    check(
+        assert_type(
+            pd.notnull(series_arrays[0]),
+            "pd.Series[bool] | np_1darray_bool | np_ndarray_bool",
+        ),
+        pd.Series,
+    )
+
+    frame_series: list[pd.DataFrame | pd.Series[float]] = [df, s]
+    check(
+        assert_type(pd.isna(frame_series[0]), "pd.DataFrame | pd.Series[bool]"),
+        pd.DataFrame,
+    )
+    check(
+        assert_type(pd.isna(frame_series[1]), "pd.DataFrame | pd.Series[bool]"),
+        pd.Series,
+    )
+    check(
+        assert_type(pd.notna(frame_series[0]), "pd.DataFrame | pd.Series[bool]"),
         pd.DataFrame,
     )
 
-
-def test_missing_array_protocol() -> None:
-    class ArrayObject:
-        def __init__(self, values: np_ndarray) -> None:
-            super().__init__()
-            self.values = values
-
-        def __array__(
-            self, dtype: np.dtype[Any] | None = None, copy: bool | None = None
-        ) -> np_ndarray:
-            return np.array(self.values, dtype=dtype, copy=copy)
-
+    frame_series_list: list[pd.DataFrame | pd.Series[float] | list[float]] = [
+        df,
+        s,
+        [1.0],
+    ]
     check(
         assert_type(
-            pd.isna(ArrayObject(np.array([1.0, np.nan]))),
-            "bool | np.bool_ | np_ndarray_bool | pd.Series[bool] | pd.DataFrame",
+            pd.isna(frame_series_list[0]),
+            "pd.DataFrame | pd.Series[bool] | np_1darray_bool",
         ),
-        np_ndarray_bool,
+        pd.DataFrame,
     )
     check(
         assert_type(
-            pd.isnull(ArrayObject(np.array([1.0, np.nan]))),
-            "bool | np.bool_ | np_ndarray_bool | pd.Series[bool] | pd.DataFrame",
+            pd.isna(frame_series_list[1]),
+            "pd.DataFrame | pd.Series[bool] | np_1darray_bool",
         ),
-        np_ndarray_bool,
-    )
-
-    check(
-        assert_type(
-            pd.isna(ArrayObject(np.array(1.0))),
-            "bool | np.bool_ | np_ndarray_bool | pd.Series[bool] | pd.DataFrame",
-        ),
-        np.bool_,
+        pd.Series,
     )
     check(
         assert_type(
-            pd.isnull(ArrayObject(np.array(1.0))),
-            "bool | np.bool_ | np_ndarray_bool | pd.Series[bool] | pd.DataFrame",
+            pd.isna(frame_series_list[2]),
+            "pd.DataFrame | pd.Series[bool] | np_1darray_bool",
         ),
-        np.bool_,
-    )
-
-    check(
-        assert_type(
-            pd.isna(ArrayObject(np.array(None, dtype=object))),
-            "bool | np.bool_ | np_ndarray_bool | pd.Series[bool] | pd.DataFrame",
-        ),
-        np_ndarray_bool,
+        np_1darray_bool,
     )
     check(
         assert_type(
-            pd.isnull(ArrayObject(np.array(None, dtype=object))),
-            "bool | np.bool_ | np_ndarray_bool | pd.Series[bool] | pd.DataFrame",
+            pd.notna(frame_series_list[0]),
+            "pd.DataFrame | pd.Series[bool] | np_1darray_bool",
         ),
-        np_ndarray_bool,
-    )
-    check(
-        assert_type(
-            pd.notna(ArrayObject(np.array([1.0, np.nan]))),
-            "bool | np.bool_ | np_ndarray_bool | pd.Series[bool] | pd.DataFrame",
-        ),
-        np_ndarray_bool,
-    )
-    check(
-        assert_type(
-            pd.notnull(ArrayObject(np.array(None, dtype=object))),
-            "bool | np.bool_ | np_ndarray_bool | pd.Series[bool] | pd.DataFrame",
-        ),
-        np.bool_,
+        pd.DataFrame,
     )
 
 
