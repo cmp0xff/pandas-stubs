@@ -65,6 +65,13 @@ from pandas._typing import (
     np_ndarray_td,
 )
 
+_ShapeT_co = TypeVar(
+    "_ShapeT_co", bound=tuple[int, ...], default=tuple[Any, ...], covariant=True
+)
+
+class SupportsArray(Protocol[_ShapeT_co]):
+    def __array__(self) -> np_ndarray[_ShapeT_co]: ...
+
 T_co = TypeVar("T_co", covariant=True)
 T_contra = TypeVar("T_contra", contravariant=True)
 
