@@ -878,6 +878,266 @@ def test_missing_array_protocol() -> None:
     )
 
 
+def test_isna_union_containers() -> None:
+    """Test a union of containers, which type checkers match as a whole (GH2179)."""
+    df = pd.DataFrame({"a": [1.0, np.nan]})
+    s = pd.Series([1.0, np.nan])
+    idx = pd.Index([1.0, np.nan])
+
+    arrays: list[
+        pd.Index[float] | ExtensionArray | np_2darray[np.float64] | list[float]
+    ] = [idx, pd.array([1, None], dtype="Int64"), np.array([[1.0, np.nan]]), [1.0]]
+    check(assert_type(pd.isna(arrays[0]), np_ndarray_bool), np_1darray_bool)
+    check(assert_type(pd.isna(arrays[1]), np_ndarray_bool), np_1darray_bool)
+    check(assert_type(pd.isna(arrays[2]), np_ndarray_bool), np_2darray[np.bool])
+    check(assert_type(pd.isna(arrays[3]), np_ndarray_bool), np_1darray_bool)
+    check(assert_type(pd.notna(arrays[0]), np_ndarray_bool), np_1darray_bool)
+
+    frame_series: list[pd.DataFrame | pd.Series[float]] = [df, s]
+    check(
+        assert_type(pd.isna(frame_series[0]), "pd.DataFrame | pd.Series[bool]"),
+        pd.DataFrame,
+    )
+    check(
+        assert_type(pd.isna(frame_series[1]), "pd.DataFrame | pd.Series[bool]"),
+        pd.Series,
+    )
+    check(
+        assert_type(pd.notna(frame_series[0]), "pd.DataFrame | pd.Series[bool]"),
+        pd.DataFrame,
+    )
+
+    frame_arrays: list[pd.DataFrame | pd.Index[float]] = [df, idx]
+    check(
+        assert_type(pd.isna(frame_arrays[0]), pd.DataFrame | np_ndarray_bool),
+        pd.DataFrame,
+    )
+    check(
+        assert_type(pd.isna(frame_arrays[1]), pd.DataFrame | np_ndarray_bool),
+        np_1darray_bool,
+    )
+    check(
+        assert_type(pd.notna(frame_arrays[0]), pd.DataFrame | np_ndarray_bool),
+        pd.DataFrame,
+    )
+
+    series_arrays: list[pd.Series | pd.Index | np_ndarray] = [
+        s,
+        idx,
+        np.array([[1.0, np.nan]]),
+    ]
+    check(
+        assert_type(pd.isna(series_arrays[0]), "pd.Series[bool] | np_ndarray_bool"),
+        pd.Series,
+    )
+    check(
+        assert_type(pd.isna(series_arrays[1]), "pd.Series[bool] | np_ndarray_bool"),
+        np_1darray_bool,
+    )
+    check(
+        assert_type(pd.isna(series_arrays[2]), "pd.Series[bool] | np_ndarray_bool"),
+        np_2darray[np.bool],
+    )
+    check(
+        assert_type(pd.isnull(series_arrays[0]), "pd.Series[bool] | np_ndarray_bool"),
+        pd.Series,
+    )
+    check(
+        assert_type(pd.notna(series_arrays[0]), "pd.Series[bool] | np_ndarray_bool"),
+        pd.Series,
+    )
+    check(
+        assert_type(pd.notnull(series_arrays[0]), "pd.Series[bool] | np_ndarray_bool"),
+        pd.Series,
+    )
+
+    frame_series_arrays: list[pd.DataFrame | pd.Series[float] | list[float]] = [
+        df,
+        s,
+        [1.0],
+    ]
+    check(
+        assert_type(
+            pd.isna(frame_series_arrays[0]),
+            "pd.DataFrame | pd.Series[bool] | np_ndarray_bool",
+        ),
+        pd.DataFrame,
+    )
+    check(
+        assert_type(
+            pd.isna(frame_series_arrays[1]),
+            "pd.DataFrame | pd.Series[bool] | np_ndarray_bool",
+        ),
+        pd.Series,
+    )
+    check(
+        assert_type(
+            pd.isna(frame_series_arrays[2]),
+            "pd.DataFrame | pd.Series[bool] | np_ndarray_bool",
+        ),
+        np_1darray_bool,
+    )
+    check(
+        assert_type(
+            pd.notna(frame_series_arrays[0]),
+            "pd.DataFrame | pd.Series[bool] | np_ndarray_bool",
+        ),
+        pd.DataFrame,
+    )
+
+
+def test_isna_union_scalar() -> None:
+    """Test a union with a scalar member, which is typed as `bool`."""
+    df = pd.DataFrame({"a": [1.0, np.nan]})
+    s = pd.Series([1.0, np.nan])
+    idx = pd.Index([1.0, np.nan])
+
+    frame_scalar: list[pd.DataFrame | None] = [df, None]
+    check(assert_type(pd.isna(frame_scalar[0]), pd.DataFrame | bool), pd.DataFrame)
+    check(assert_type(pd.isna(frame_scalar[1]), pd.DataFrame | bool), bool)
+    check(assert_type(pd.notna(frame_scalar[0]), pd.DataFrame | bool), pd.DataFrame)
+
+    series_scalar: list[pd.Series[float] | float] = [s, 1.0]
+    check(assert_type(pd.isna(series_scalar[0]), "pd.Series[bool] | bool"), pd.Series)
+    check(assert_type(pd.isna(series_scalar[1]), "pd.Series[bool] | bool"), bool)
+    check(assert_type(pd.notna(series_scalar[0]), "pd.Series[bool] | bool"), pd.Series)
+
+    arrays_scalar: list[pd.Index[float] | str] = [idx, "a"]
+    check(
+        assert_type(pd.isna(arrays_scalar[0]), np_ndarray_bool | bool), np_1darray_bool
+    )
+    check(assert_type(pd.isna(arrays_scalar[1]), np_ndarray_bool | bool), bool)
+    check(
+        assert_type(pd.notna(arrays_scalar[0]), np_ndarray_bool | bool), np_1darray_bool
+    )
+
+    frame_series_scalar: list[pd.DataFrame | pd.Series[float] | NAType] = [df, s, pd.NA]
+    check(
+        assert_type(
+            pd.isna(frame_series_scalar[0]), "pd.DataFrame | pd.Series[bool] | bool"
+        ),
+        pd.DataFrame,
+    )
+    check(
+        assert_type(
+            pd.isna(frame_series_scalar[1]), "pd.DataFrame | pd.Series[bool] | bool"
+        ),
+        pd.Series,
+    )
+    check(
+        assert_type(
+            pd.isna(frame_series_scalar[2]), "pd.DataFrame | pd.Series[bool] | bool"
+        ),
+        bool,
+    )
+    check(
+        assert_type(
+            pd.notna(frame_series_scalar[0]), "pd.DataFrame | pd.Series[bool] | bool"
+        ),
+        pd.DataFrame,
+    )
+
+    frame_arrays_scalar: list[pd.DataFrame | np_1darray[np.float64] | NaTType] = [
+        df,
+        np.array([1.0, np.nan]),
+        pd.NaT,
+    ]
+    check(
+        assert_type(
+            pd.isna(frame_arrays_scalar[0]), pd.DataFrame | np_ndarray_bool | bool
+        ),
+        pd.DataFrame,
+    )
+    check(
+        assert_type(
+            pd.isna(frame_arrays_scalar[1]), pd.DataFrame | np_ndarray_bool | bool
+        ),
+        np_1darray_bool,
+    )
+    check(
+        assert_type(
+            pd.isna(frame_arrays_scalar[2]), pd.DataFrame | np_ndarray_bool | bool
+        ),
+        bool,
+    )
+    check(
+        assert_type(
+            pd.notna(frame_arrays_scalar[0]), pd.DataFrame | np_ndarray_bool | bool
+        ),
+        pd.DataFrame,
+    )
+
+    series_arrays_scalar: list[pd.Series[float] | list[float] | tuple[float, None]] = [
+        s,
+        [1.0],
+        (1.0, None),
+    ]
+    check(
+        assert_type(
+            pd.isna(series_arrays_scalar[0]), "pd.Series[bool] | np_ndarray_bool | bool"
+        ),
+        pd.Series,
+    )
+    check(
+        assert_type(
+            pd.isna(series_arrays_scalar[1]), "pd.Series[bool] | np_ndarray_bool | bool"
+        ),
+        np_1darray_bool,
+    )
+    check(
+        assert_type(
+            pd.isna(series_arrays_scalar[2]), "pd.Series[bool] | np_ndarray_bool | bool"
+        ),
+        bool,
+    )
+    check(
+        assert_type(
+            pd.notna(series_arrays_scalar[0]),
+            "pd.Series[bool] | np_ndarray_bool | bool",
+        ),
+        pd.Series,
+    )
+
+    frame_series_arrays_scalar: list[
+        pd.DataFrame | pd.Series[float] | pd.Index[float] | float
+    ] = [df, s, idx, 1.0]
+    check(
+        assert_type(
+            pd.isna(frame_series_arrays_scalar[0]),
+            "pd.DataFrame | pd.Series[bool] | np_ndarray_bool | bool",
+        ),
+        pd.DataFrame,
+    )
+    check(
+        assert_type(
+            pd.isna(frame_series_arrays_scalar[1]),
+            "pd.DataFrame | pd.Series[bool] | np_ndarray_bool | bool",
+        ),
+        pd.Series,
+    )
+    check(
+        assert_type(
+            pd.isna(frame_series_arrays_scalar[2]),
+            "pd.DataFrame | pd.Series[bool] | np_ndarray_bool | bool",
+        ),
+        np_1darray_bool,
+    )
+    check(
+        assert_type(
+            pd.isna(frame_series_arrays_scalar[3]),
+            "pd.DataFrame | pd.Series[bool] | np_ndarray_bool | bool",
+        ),
+        bool,
+    )
+    check(
+        assert_type(
+            pd.notna(frame_series_arrays_scalar[0]),
+            "pd.DataFrame | pd.Series[bool] | np_ndarray_bool | bool",
+        ),
+        pd.DataFrame,
+    )
+
+
 def test_isnull_narrowing() -> None:
     values: list[str | NAType | NaTType | None] = ["value", None, pd.NA, pd.NaT]
     value = values[0]
