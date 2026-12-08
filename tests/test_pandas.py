@@ -737,6 +737,137 @@ def test_isna_union() -> None:
     )
 
 
+def test_isna_union_scalar() -> None:
+    """Test a union with a scalar member (pandas-dev/pandas-stubs#2179)."""
+    # TODO: pyrefly-org/pyrefly#2187: `TypeIs[...]` is still kept for a union argument
+    s = pd.Series([1.0, np.nan])
+
+    series_float: list[pd.Series[float] | float] = [s, 1.0]
+    check(
+        assert_type(  # pyrefly: ignore[assert-type]
+            pd.isna(series_float[0]), "pd.Series[bool] | bool"
+        ),
+        pd.Series,
+    )
+    check(
+        assert_type(  # pyrefly: ignore[assert-type]
+            pd.isna(series_float[1]), "pd.Series[bool] | bool"
+        ),
+        bool,
+    )
+    check(
+        assert_type(  # pyrefly: ignore[assert-type]
+            pd.notna(series_float[0]), "pd.Series[bool] | bool"
+        ),
+        pd.Series,
+    )
+
+    series_none: list[pd.Series[float] | None] = [s, None]
+    check(
+        assert_type(  # pyrefly: ignore[assert-type]
+            pd.isna(series_none[0]), "pd.Series[bool] | bool"
+        ),
+        pd.Series,
+    )
+    check(
+        assert_type(  # pyrefly: ignore[assert-type]
+            pd.isna(series_none[1]), "pd.Series[bool] | bool"
+        ),
+        bool,
+    )
+    check(
+        assert_type(  # pyrefly: ignore[assert-type]
+            pd.notna(series_none[0]), "pd.Series[bool] | bool"
+        ),
+        pd.Series,
+    )
+
+    series_tuple: list[pd.Series[float] | tuple[float, None]] = [s, (1.0, None)]
+    check(
+        assert_type(pd.isna(series_tuple[0]), "pd.Series[bool] | bool"),
+        pd.Series,
+    )
+    check(
+        assert_type(pd.isna(series_tuple[1]), "pd.Series[bool] | bool"),
+        bool,
+    )
+    check(
+        assert_type(pd.notna(series_tuple[0]), "pd.Series[bool] | bool"),
+        pd.Series,
+    )
+
+
+def test_isna_object() -> None:
+    class PlainObject:
+        pass
+
+    class ArrayObject:
+        def __init__(self, values: np_ndarray) -> None:
+            super().__init__()
+            self.values = values
+
+        def __array__(
+            self, dtype: np.dtype[Any] | None = None, copy: bool | None = None
+        ) -> np_ndarray:
+            return np.array(self.values, dtype=dtype, copy=copy)
+
+    # TODO: pandas-dev/pandas-stubs#2082: accepted at runtime, rejected by the stubs
+    check(
+        assert_type(  # type: ignore[assert-type] # pyrefly: ignore[assert-type] # ty: ignore[type-assertion-failure]
+            pd.isna(object()),  # type: ignore[call-overload] # pyright: ignore[reportCallIssue,reportAssertTypeFailure,reportArgumentType] # pyrefly: ignore[no-matching-overload] # ty: ignore[no-matching-overload]
+            "bool | np.bool_ | np_ndarray_bool | pd.Series[bool] | pd.DataFrame",
+        ),
+        bool,
+    )
+    check(
+        assert_type(  # type: ignore[assert-type] # pyrefly: ignore[assert-type] # ty: ignore[type-assertion-failure]
+            pd.isna(PlainObject()),  # type: ignore[call-overload] # pyright: ignore[reportCallIssue,reportAssertTypeFailure,reportArgumentType] # pyrefly: ignore[no-matching-overload] # ty: ignore[no-matching-overload]
+            "bool | np.bool_ | np_ndarray_bool | pd.Series[bool] | pd.DataFrame",
+        ),
+        bool,
+    )
+    check(
+        assert_type(  # type: ignore[assert-type] # pyrefly: ignore[assert-type] # ty: ignore[type-assertion-failure]
+            pd.notna(PlainObject()),  # type: ignore[call-overload] # pyright: ignore[reportCallIssue,reportAssertTypeFailure,reportArgumentType] # pyrefly: ignore[no-matching-overload] # ty: ignore[no-matching-overload]
+            "bool | np.bool_ | np_ndarray_bool | pd.Series[bool] | pd.DataFrame",
+        ),
+        bool,
+    )
+    check(
+        assert_type(  # type: ignore[assert-type] # pyrefly: ignore[assert-type] # ty: ignore[type-assertion-failure]
+            pd.isna(ArrayObject(np.array([1.0, np.nan]))),  # type: ignore[call-overload] # pyright: ignore[reportCallIssue,reportAssertTypeFailure,reportArgumentType] # pyrefly: ignore[no-matching-overload] # ty: ignore[no-matching-overload]
+            "bool | np.bool_ | np_ndarray_bool | pd.Series[bool] | pd.DataFrame",
+        ),
+        np_ndarray_bool,
+    )
+
+    plain_series: list[PlainObject | pd.Series[float]] = [
+        PlainObject(),
+        pd.Series([1.0, np.nan]),
+    ]
+    check(
+        assert_type(  # type: ignore[assert-type] # pyrefly: ignore[assert-type] # ty: ignore[type-assertion-failure]
+            pd.isna(plain_series[0]),  # type: ignore[arg-type] # pyright: ignore[reportCallIssue,reportAssertTypeFailure,reportArgumentType] # pyrefly: ignore[no-matching-overload] # ty: ignore[no-matching-overload]
+            "bool | np.bool_ | np_ndarray_bool | pd.Series[bool] | pd.DataFrame",
+        ),
+        bool,
+    )
+    check(
+        assert_type(  # type: ignore[assert-type] # pyrefly: ignore[assert-type] # ty: ignore[type-assertion-failure]
+            pd.isna(plain_series[1]),  # type: ignore[arg-type] # pyright: ignore[reportCallIssue,reportAssertTypeFailure,reportArgumentType] # pyrefly: ignore[no-matching-overload] # ty: ignore[no-matching-overload]
+            "bool | np.bool_ | np_ndarray_bool | pd.Series[bool] | pd.DataFrame",
+        ),
+        pd.Series,
+    )
+    check(
+        assert_type(  # type: ignore[assert-type] # pyrefly: ignore[assert-type] # ty: ignore[type-assertion-failure]
+            pd.notna(plain_series[0]),  # type: ignore[arg-type] # pyright: ignore[reportCallIssue,reportAssertTypeFailure,reportArgumentType] # pyrefly: ignore[no-matching-overload] # ty: ignore[no-matching-overload]
+            "bool | np.bool_ | np_ndarray_bool | pd.Series[bool] | pd.DataFrame",
+        ),
+        bool,
+    )
+
+
 def test_isnull_narrowing() -> None:
     values: list[str | NAType | NaTType | None] = ["value", None, pd.NA, pd.NaT]
     value = values[0]
