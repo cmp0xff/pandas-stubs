@@ -123,7 +123,7 @@ def test_interval_range() -> None:
     )
     # TODO: zubanls/zuban#706
     check(
-        assert_type(  # zuban: ignore[misc]
+        assert_type(  # zuban: ignore[assert-type]
             pd.interval_range(0.0, 10),  # zuban: ignore[call-overload]
             "pd.IntervalIndex[pd.Interval[float]]",
         ),
@@ -133,7 +133,7 @@ def test_interval_range() -> None:
     # TODO: facebook/pyrefly#5317
     # TODO: zubanls/zuban#706
     check(
-        assert_type(  # pyrefly: ignore[assert-type] # zuban: ignore[misc]
+        assert_type(  # pyrefly: ignore[assert-type] # zuban: ignore[assert-type]
             pd.interval_range(  # pyrefly: ignore[no-matching-overload] # zuban: ignore[call-overload]
                 start=0, periods=4, freq=1.5
             ),
@@ -153,7 +153,7 @@ def test_interval_range() -> None:
     # TODO: facebook/pyrefly#5317
     # TODO: zubanls/zuban#706
     check(
-        assert_type(  # pyrefly: ignore[assert-type] # zuban: ignore[misc]
+        assert_type(  # pyrefly: ignore[assert-type] # zuban: ignore[assert-type]
             pd.interval_range(  # pyrefly: ignore[no-matching-overload] # zuban: ignore[call-overload]
                 end=6, periods=4, freq=1.5
             ),
@@ -165,7 +165,7 @@ def test_interval_range() -> None:
     # TODO: facebook/pyrefly#5317
     # TODO: zubanls/zuban#706
     check(
-        assert_type(  # pyrefly: ignore[assert-type] # zuban: ignore[misc]
+        assert_type(  # pyrefly: ignore[assert-type] # zuban: ignore[assert-type]
             pd.interval_range(  # pyrefly: ignore[no-matching-overload] # zuban: ignore[call-overload]
                 0, None, 4, 1.5
             ),
@@ -426,7 +426,7 @@ def test_interval_index_breaks() -> None:
     pd_series_float = pd.Series([1.0, 2.0, 3.0, 4.0], dtype=float)
     # TODO: zubanls/zuban#708
     check(
-        assert_type(  # zuban: ignore[misc]
+        assert_type(  # zuban: ignore[assert-type]
             pd.IntervalIndex.from_breaks(pd_series_float),
             "pd.IntervalIndex[pd.Interval[float]]",
         ),
@@ -549,7 +549,7 @@ def test_interval_index_arrays() -> None:
     series_float_right = pd.Series([2.0, 3.0, 4.0, 5.0], dtype=float)
     # TODO: zubanls/zuban#708
     check(
-        assert_type(  # zuban: ignore[misc]
+        assert_type(  # zuban: ignore[assert-type]
             pd.IntervalIndex.from_arrays(series_float_left, series_float_right),
             "pd.IntervalIndex[pd.Interval[float]]",
         ),
@@ -721,19 +721,19 @@ def test_interval_properties(
         assert_type(pd.interval_range(0, 10).length, "pd.Index[int]")
 
         # TODO: zubanls/zuban#706
-        assert_type(  # zuban: ignore[misc]
+        assert_type(  # zuban: ignore[assert-type]
             pd.interval_range(0.0, 10).left,  # zuban: ignore[call-overload]
             "pd.Index[float]",
         )
-        assert_type(  # zuban: ignore[misc]
+        assert_type(  # zuban: ignore[assert-type]
             pd.interval_range(0.0, 10).right,  # zuban: ignore[call-overload]
             "pd.Index[float]",
         )
-        assert_type(  # zuban: ignore[misc]
+        assert_type(  # zuban: ignore[assert-type]
             pd.interval_range(0.0, 10).mid,  # zuban: ignore[call-overload]
             "pd.Index[float]",
         )
-        assert_type(  # zuban: ignore[misc]
+        assert_type(  # zuban: ignore[assert-type]
             pd.interval_range(0.0, 10).length,  # zuban: ignore[call-overload]
             "pd.Index[float]",
         )
