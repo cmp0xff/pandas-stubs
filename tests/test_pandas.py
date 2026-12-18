@@ -2359,7 +2359,8 @@ def test_pivot_table() -> None:
     )
 
     def f(x: pd.Series) -> float:
-        return x.sum()  # type: ignore[no-any-return]
+        # TODO: remove ty ignore astral-sh/ty#4360 astral-sh/ty#4135
+        return x.sum()  # type: ignore[no-any-return] # ty: ignore[unsound-return]
 
     check(
         assert_type(
