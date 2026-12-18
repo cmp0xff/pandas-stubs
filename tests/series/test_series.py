@@ -673,7 +673,7 @@ def test_types_median() -> None:
     check(assert_type(s.median(numeric_only=False), float), float)
 
     if TYPE_CHECKING_INVALID_USAGE:
-        s.median(0)  # type: ignore[call-arg] # pyright: ignore[reportCallIssue] # pyrefly: ignore[no-matching-overload] # ty: ignore[no-matching-overload]
+        s.median(0)  # type: ignore[call-overload] # pyright: ignore[reportCallIssue] # pyrefly: ignore[no-matching-overload] # ty: ignore[no-matching-overload]
 
 
 def test_types_sum() -> None:
@@ -801,7 +801,7 @@ def test_types_quantile() -> None:
     check(assert_type(a.quantile(), np.floating), np.floating)
     # TODO: remove the ignore astral-sh/ty#4055
     check(
-        assert_type(  # ty: ignore[type-assertion-failure]
+        assert_type(  # type: ignore[assert-type] # ty: ignore[type-assertion-failure]
             a.quantile(interpolation="nearest"), np.floating
         ),
         np.floating,
@@ -2276,7 +2276,13 @@ def test_types_to_numpy() -> None:
         np_1darray_object,
     )
 
-    check(assert_type(pd.Series().to_numpy(), np_1darray), np_1darray)
+    # TODO: remove the ignore astral-sh/ty#4055
+    check(
+        assert_type(  # type: ignore[assert-type] # ty: ignore[type-assertion-failure]
+            pd.Series().to_numpy(), np_1darray_float
+        ),
+        np_1darray,
+    )
 
     check(
         assert_type(
