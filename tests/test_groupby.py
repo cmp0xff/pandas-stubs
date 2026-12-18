@@ -67,7 +67,8 @@ GB_S = cast(
 
 def s2scalar(val: Series) -> float:
     # TODO: remove ty ignore astral-sh/ty#4360 astral-sh/ty#4135
-    return val.mean()  # ty: ignore[unsound-return]
+    # TODO: microsoft/pyright#12091 facebook/pyrefly#5205
+    return val.mean()  # type: ignore[no-any-return] # pyright: ignore[reportReturnType] # pyrefly: ignore[bad-return] # ty: ignore[unsound-return]
 
 
 def test_frame_groupby_resample() -> None:
@@ -1094,7 +1095,11 @@ def test_dataframe_apply_kwargs() -> None:
 
     def add_constant_to_mean(group: DataFrame, constant: int) -> DataFrame:
         mean_val = group["value"].mean()
-        group["adjusted"] = mean_val + constant
+        # TODO: microsoft/pyright#12091 facebook/pyrefly#5205
+        group["adjusted"] = (
+            mean_val  # pyrefly: ignore[unsupported-operation]
+            + constant  # pyright: ignore[reportOperatorIssue]
+        )
         return group
 
     check(

@@ -814,10 +814,13 @@ def test_types_quantile() -> None:
     )
     check(assert_type(a.quantile(0.75), np.floating), np.floating)
     check(assert_type(a.quantile(), np.floating), np.floating)
-    # TODO: remove the ignore astral-sh/ty#4055
+    # TODO: microsoft/pyright#12091 facebook/pyrefly#5205
     check(
-        assert_type(  # ty: ignore[type-assertion-failure]
-            a.quantile(interpolation="nearest"), np.floating
+        assert_type(  # pyrefly: ignore[assert-type]
+            a.quantile(
+                interpolation="nearest"
+            ),  # pyright: ignore[reportAssertTypeFailure]
+            Any,
         ),
         np.floating,
     )
@@ -1235,7 +1238,7 @@ def test_types_groupby_methods() -> None:
     )
 
     if TYPE_CHECKING_INVALID_USAGE:
-        s.sum(0)  # type: ignore[call-arg] # pyright: ignore[reportCallIssue] # pyrefly: ignore[no-matching-overload] # ty: ignore[no-matching-overload]
+        s.sum(0)  # type: ignore[call-arg] # pyright: ignore[reportCallIssue] # pyrefly: ignore[bad-argument-count] # ty: ignore[too-many-positional-arguments]
         s.prod(0)  # type: ignore[call-arg] # pyright: ignore[reportCallIssue] # pyrefly: ignore[bad-argument-count] # ty: ignore[too-many-positional-arguments]
         s.std(0)  # type: ignore[call-arg] # pyright: ignore[reportCallIssue] # pyrefly: ignore[no-matching-overload] # ty: ignore[no-matching-overload]
         s.var(0)  # type: ignore[call-arg] # pyright: ignore[reportCallIssue] # pyrefly: ignore[no-matching-overload] # ty: ignore[no-matching-overload]
@@ -2297,7 +2300,14 @@ def test_types_to_numpy() -> None:
         np_1darray_object,
     )
 
-    check(assert_type(pd.Series().to_numpy(), np_1darray), np_1darray)
+    # TODO: microsoft/pyright#12091 facebook/pyrefly#5205
+    check(
+        assert_type(  # type: ignore[assert-type] # pyrefly: ignore[assert-type]
+            pd.Series().to_numpy(),  # pyright: ignore[reportAssertTypeFailure]
+            np_1darray,
+        ),
+        np_1darray,
+    )
 
     check(
         assert_type(
