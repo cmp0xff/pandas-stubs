@@ -1078,12 +1078,52 @@ def test_types_apply() -> None:
             BaseOffset,
         )
 
+    # by_row="compat" is the default
+    check(assert_type(s.apply(square, by_row="compat"), pd.Series), pd.Series, float)
+    check(assert_type(s.apply(makeseries, by_row="compat"), pd.DataFrame), pd.DataFrame)
+    check(
+        assert_type(
+            s.apply(makeoffset, (1,), by_row="compat"), "pd.Series[BaseOffset]"
+        ),
+        pd.Series,
+        BaseOffset,
+    )
+
+    # by_row=False passes the whole Series to func and returns its result as is
+    def total(x: pd.Series[float]) -> float:
+        return float(x.sum())
+
+    def total_extra(x: pd.Series[float], extra: int) -> float:
+        return float(x.sum()) + extra
+
+    def double(x: pd.Series[float]) -> pd.Series[float]:
+        return x * 2
+
+    def to_frame(x: pd.Series[float]) -> pd.DataFrame:
+        return x.to_frame()
+
+    check(assert_type(s.apply(total, by_row=False), float), float)
+    check(assert_type(s.apply(total_extra, (1,), by_row=False), float), float)
+    check(assert_type(s.apply(total_extra, args=[1], by_row=False), float), float)
+    check(assert_type(s.apply(total_extra, by_row=False, extra=1), float), float)
+    check(
+        assert_type(s.apply(double, by_row=False), "pd.Series[float]"),
+        pd.Series,
+        float,
+    )
+    check(assert_type(s.apply(to_frame, by_row=False), pd.DataFrame), pd.DataFrame)
+    check(
+        assert_type(s.apply(lambda x: x.to_frame(), by_row=False), pd.DataFrame),
+        pd.DataFrame,
+    )
+
     if TYPE_CHECKING_INVALID_USAGE:
         s.apply(square, args=1)  # type: ignore[call-overload] # pyright: ignore[reportCallIssue,reportArgumentType] # pyrefly: ignore[no-matching-overload] # ty: ignore[no-matching-overload]
         s.apply(makeoffset, args=1)  # type: ignore[call-overload] # pyright: ignore[reportCallIssue,reportArgumentType] # pyrefly: ignore[no-matching-overload] # ty: ignore[no-matching-overload]
         s.apply(makeseries, args=1)  # type: ignore[call-overload] # pyright: ignore[reportCallIssue,reportArgumentType] # pyrefly: ignore[no-matching-overload] # ty: ignore[no-matching-overload]
         s.apply(square, args="abc")  # type: ignore[call-overload] # pyright: ignore[reportCallIssue,reportArgumentType] # pyrefly: ignore[no-matching-overload] # ty: ignore[no-matching-overload]
         s.apply(square, args=b"abc")  # type: ignore[call-overload] # pyright: ignore[reportCallIssue,reportArgumentType] # pyrefly: ignore[no-matching-overload] # ty: ignore[no-matching-overload]
+        s.apply(square, by_row=True)  # type: ignore[call-overload] # pyright: ignore[reportCallIssue,reportArgumentType] # pyrefly: ignore[no-matching-overload] # ty: ignore[no-matching-overload]
 
 
 def test_types_element_wise_arithmetic() -> None:
