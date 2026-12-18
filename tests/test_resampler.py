@@ -36,7 +36,8 @@ DF = DataFrame({"col1": S, "col2": S})
 
 def s2scalar(val: Series) -> float:
     # TODO: remove ty ignore astral-sh/ty#4360 astral-sh/ty#4135
-    return val.mean()  # ty: ignore[unsound-return]
+    # TODO: microsoft/pyright#12091 facebook/pyrefly#5205
+    return val.mean()  # type: ignore[no-any-return] # pyright: ignore[reportReturnType] # pyrefly: ignore[bad-return] # ty: ignore[unsound-return]
 
 
 def test_iter() -> None:
