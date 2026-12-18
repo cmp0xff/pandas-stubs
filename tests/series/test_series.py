@@ -688,7 +688,7 @@ def test_types_median() -> None:
     check(assert_type(s.median(numeric_only=False), float), float)
 
     if TYPE_CHECKING_INVALID_USAGE:
-        s.median(0)  # type: ignore[call-arg] # pyright: ignore[reportCallIssue] # pyrefly: ignore[no-matching-overload] # ty: ignore[no-matching-overload]
+        s.median(0)  # type: ignore[call-overload] # pyright: ignore[reportCallIssue] # pyrefly: ignore[no-matching-overload] # ty: ignore[no-matching-overload]
 
 
 def test_types_sum() -> None:
@@ -814,13 +814,10 @@ def test_types_quantile() -> None:
     )
     check(assert_type(a.quantile(0.75), np.floating), np.floating)
     check(assert_type(a.quantile(), np.floating), np.floating)
-    # TODO: microsoft/pyright#12091 facebook/pyrefly#5205
+    # TODO: remove the ignore astral-sh/ty#4055
     check(
-        assert_type(  # pyrefly: ignore[assert-type]
-            a.quantile(
-                interpolation="nearest"
-            ),  # pyright: ignore[reportAssertTypeFailure]
-            Any,
+        assert_type(  # type: ignore[assert-type] # ty: ignore[type-assertion-failure]
+            a.quantile(interpolation="nearest"), np.floating
         ),
         np.floating,
     )
@@ -1238,7 +1235,7 @@ def test_types_groupby_methods() -> None:
     )
 
     if TYPE_CHECKING_INVALID_USAGE:
-        s.sum(0)  # type: ignore[call-arg] # pyright: ignore[reportCallIssue] # pyrefly: ignore[bad-argument-count] # ty: ignore[too-many-positional-arguments]
+        s.sum(0)  # type: ignore[call-arg] # pyright: ignore[reportCallIssue] # pyrefly: ignore[no-matching-overload] # ty: ignore[no-matching-overload]
         s.prod(0)  # type: ignore[call-arg] # pyright: ignore[reportCallIssue] # pyrefly: ignore[bad-argument-count] # ty: ignore[too-many-positional-arguments]
         s.std(0)  # type: ignore[call-arg] # pyright: ignore[reportCallIssue] # pyrefly: ignore[no-matching-overload] # ty: ignore[no-matching-overload]
         s.var(0)  # type: ignore[call-arg] # pyright: ignore[reportCallIssue] # pyrefly: ignore[no-matching-overload] # ty: ignore[no-matching-overload]
@@ -2300,11 +2297,10 @@ def test_types_to_numpy() -> None:
         np_1darray_object,
     )
 
-    # TODO: microsoft/pyright#12091 facebook/pyrefly#5205
+    # TODO: remove the ignore astral-sh/ty#4055
     check(
-        assert_type(  # type: ignore[assert-type] # pyrefly: ignore[assert-type]
-            pd.Series().to_numpy(),  # pyright: ignore[reportAssertTypeFailure]
-            np_1darray,
+        assert_type(  # type: ignore[assert-type] # ty: ignore[type-assertion-failure]
+            pd.Series().to_numpy(), np_1darray_float
         ),
         np_1darray,
     )

@@ -1040,6 +1040,8 @@ class Series(IndexOpsMixin[S1], ElementOpsMixin[S1], NDFrame):
     def count(self) -> int: ...
     def mode(self, dropna: bool = True) -> Series[S1]: ...
     @overload
+    def unique(self: Series[float]) -> np_1darray: ...
+    @overload
     def unique(self: Series[Timestamp]) -> DatetimeArray: ...  # type: ignore[overload-overlap]
     @overload
     def unique(self: Series[Timedelta]) -> TimedeltaArray: ...  # type: ignore[overload-overlap]
@@ -1080,6 +1082,18 @@ class Series(IndexOpsMixin[S1], ElementOpsMixin[S1], NDFrame):
     def round(self, decimals: int = 0, *args: Any, **kwargs: Any) -> Series[S1]: ...
     @overload
     def quantile(
+        self: Series[float],
+        q: float = 0.5,
+        interpolation: QuantileInterpolation = "linear",
+    ) -> np.floating: ...
+    @overload
+    def quantile(
+        self: Series[float],
+        q: ListLike,
+        interpolation: QuantileInterpolation = "linear",
+    ) -> Series[float]: ...
+    @overload
+    def quantile(
         self: Series[int], q: float = 0.5, *, interpolation: QuantileIntInterpolation
     ) -> np.integer: ...
     @overload
@@ -1094,12 +1108,6 @@ class Series(IndexOpsMixin[S1], ElementOpsMixin[S1], NDFrame):
     ) -> np.floating: ...
     @overload
     def quantile(
-        self: Series[float],
-        q: float = 0.5,
-        interpolation: QuantileInterpolation = "linear",
-    ) -> np.floating: ...
-    @overload
-    def quantile(
         self: Series[int], q: ListLike, interpolation: QuantileIntInterpolation
     ) -> Series[int]: ...
     @overload
@@ -1107,12 +1115,6 @@ class Series(IndexOpsMixin[S1], ElementOpsMixin[S1], NDFrame):
         self: Series[int],
         q: ListLike,
         interpolation: QuantileFloatInterpolation = "linear",
-    ) -> Series[float]: ...
-    @overload
-    def quantile(
-        self: Series[float],
-        q: ListLike,
-        interpolation: QuantileInterpolation = "linear",
     ) -> Series[float]: ...
     def corr(
         self,
@@ -4965,6 +4967,16 @@ class Series(IndexOpsMixin[S1], ElementOpsMixin[S1], NDFrame):
     ) -> S1: ...
     @overload
     def mean(
+        self: Series[float],
+        *,
+        axis: AxisIndex | None = ...,
+        skipna: _bool = ...,
+        level: None = None,
+        numeric_only: _bool = False,
+        **kwargs: Any,
+    ) -> float: ...
+    @overload
+    def mean(
         self: Series[Timestamp],
         *,
         axis: AxisIndex | None = ...,
@@ -4983,6 +4995,16 @@ class Series(IndexOpsMixin[S1], ElementOpsMixin[S1], NDFrame):
         numeric_only: _bool = False,
         **kwargs: Any,
     ) -> S2: ...
+    @overload
+    def median(
+        self: Series[float],
+        *,
+        axis: AxisIndex | None = 0,
+        skipna: _bool = True,
+        level: None = None,
+        numeric_only: _bool = False,
+        **kwargs: Any,
+    ) -> float: ...
     @overload
     def median(
         self: Series[complex],
@@ -5127,6 +5149,16 @@ class Series(IndexOpsMixin[S1], ElementOpsMixin[S1], NDFrame):
     ) -> Scalar: ...
     @overload
     def std(
+        self: Series[float],
+        *,
+        axis: AxisIndex | None = 0,
+        skipna: _bool | None = True,
+        ddof: int = 1,
+        numeric_only: _bool = False,
+        **kwargs: Any,
+    ) -> float: ...
+    @overload
+    def std(
         self: Series[complex],
         *,
         axis: AxisIndex | None = 0,
@@ -5157,6 +5189,17 @@ class Series(IndexOpsMixin[S1], ElementOpsMixin[S1], NDFrame):
         numeric_only: _bool = False,
         **kwargs: Any,
     ) -> S2: ...
+    @overload
+    def sum(
+        self: Series[float],
+        *,
+        axis: AxisIndex | None = None,
+        skipna: _bool | None = ...,
+        numeric_only: _bool = ...,
+        min_count: int = ...,
+        **kwargs: Any,
+    ) -> float: ...
+    @overload
     def sum(
         self: Iterable[SupportsSelfAdd[_T]],
         *,
@@ -5166,6 +5209,14 @@ class Series(IndexOpsMixin[S1], ElementOpsMixin[S1], NDFrame):
         min_count: int = ...,
         **kwargs: Any,
     ) -> _T: ...
+    @overload
+    def to_numpy(
+        self: Series[float],
+        dtype: None = None,
+        copy: bool = False,
+        na_value: Scalar = ...,
+        **kwargs: Any,
+    ) -> np_1darray_float: ...
     @overload
     def to_numpy(
         self: Series[Timestamp],
@@ -5382,6 +5433,16 @@ class Series(IndexOpsMixin[S1], ElementOpsMixin[S1], NDFrame):
         na_value: Scalar = ...,
         **kwargs: Any,
     ) -> np_1darray: ...
+    @overload
+    def var(
+        self: Series[float],
+        *,
+        axis: AxisIndex | None = 0,
+        skipna: _bool | None = True,
+        ddof: int = 1,
+        numeric_only: _bool = False,
+        **kwargs: Any,
+    ) -> float: ...
     @overload
     def var(
         self: Series[Timedelta] | Series[Timestamp],

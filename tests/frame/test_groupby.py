@@ -666,8 +666,7 @@ def test_groupby_apply() -> None:
 
     def sum_mean(x: pd.DataFrame) -> float:
         # TODO: remove ty ignore astral-sh/ty#4360 astral-sh/ty#4135
-        # TODO: microsoft/pyright#12091 facebook/pyrefly#5205
-        return x.sum().mean()  # type: ignore[no-any-return] # pyright: ignore[reportReturnType] # pyrefly: ignore[bad-return] # ty: ignore[unsound-return]
+        return x.sum().mean()  # type: ignore[no-any-return] # ty: ignore[unsound-return]
 
     check(assert_type(df_gb.apply(sum_mean), pd.Series), pd.Series)
     check(
