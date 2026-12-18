@@ -152,6 +152,7 @@ def test_truediv_numpy_array(left_i: pd.Series) -> None:
     check(assert_type(left_i / c, pd.Series), pd.Series)
     if TYPE_CHECKING_INVALID_USAGE:
         assert_type(left_i / s, Never)
+        # TODO: microsoft/pyright#12091 facebook/pyrefly#5205
         assert_type(  # pyrefly: ignore[assert-type]
             left_i / d,  # pyright: ignore[reportAssertTypeFailure]
             "pd.Series[float]",

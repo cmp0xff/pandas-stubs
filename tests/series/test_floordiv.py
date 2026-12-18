@@ -67,6 +67,7 @@ def test_floordiv_py_scalar(left_i: pd.Series) -> None:
     if TYPE_CHECKING_INVALID_USAGE:
         left_i.rfloordiv(c)  # type: ignore[call-overload] # pyright: ignore[reportArgumentType,reportCallIssue] # pyrefly: ignore[no-matching-overload]
         left_i.rfloordiv(s)  # type: ignore[call-overload] # pyright: ignore[reportArgumentType,reportCallIssue] # pyrefly: ignore[no-matching-overload]
+    # TODO: microsoft/pyright#12091 facebook/pyrefly#5205
     check(
         assert_type(  # pyrefly: ignore[assert-type]
             left_i.rfloordiv(d),  # pyright: ignore[reportAssertTypeFailure]
@@ -142,6 +143,7 @@ def test_floordiv_numpy_array(left_i: pd.Series) -> None:
         assert_type(left_i // s, Never)
 
     def _05() -> None:  # pyright: ignore[reportUnusedFunction]
+        # TODO: microsoft/pyright#12091 facebook/pyrefly#5205
         assert_type(  # pyrefly: ignore[assert-type]
             left_i // d,  # pyright: ignore[reportAssertTypeFailure]
             "pd.Series[int]",
@@ -189,6 +191,7 @@ def test_floordiv_numpy_array(left_i: pd.Series) -> None:
     if TYPE_CHECKING_INVALID_USAGE:
         left_i.rfloordiv(c)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType,reportCallIssue] # pyrefly: ignore[no-matching-overload]
         left_i.rfloordiv(s)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType,reportCallIssue] # pyrefly: ignore[no-matching-overload]
+    # TODO: microsoft/pyright#12091 facebook/pyrefly#5205
     check(
         assert_type(  # pyrefly: ignore[assert-type]
             left_i.rfloordiv(d),  # pyright: ignore[reportAssertTypeFailure]
@@ -224,6 +227,7 @@ def test_floordiv_pd_index(left_i: pd.Series) -> None:
     if TYPE_CHECKING_INVALID_USAGE:
         _13 = c // left_i  # type: ignore[operator] # pyright: ignore[reportOperatorIssue,reportUnknownVariableType] # pyrefly: ignore[unsupported-operation]
         _14 = s // left_i  # type: ignore[operator] # pyright: ignore[reportOperatorIssue,reportUnknownVariableType] # pyrefly: ignore[unsupported-operation]
+    # TODO: microsoft/pyright#12091 facebook/pyrefly#5205
     check(
         assert_type(  # pyrefly: ignore[assert-type]
             d // left_i,  # pyright: ignore[reportAssertTypeFailure]
@@ -249,6 +253,7 @@ def test_floordiv_pd_index(left_i: pd.Series) -> None:
     if TYPE_CHECKING_INVALID_USAGE:
         left_i.rfloordiv(c)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType,reportCallIssue] # pyrefly: ignore[no-matching-overload]
         left_i.rfloordiv(s)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType,reportCallIssue] # pyrefly: ignore[no-matching-overload]
+    # TODO: microsoft/pyright#12091 facebook/pyrefly#5205
     check(
         assert_type(  # pyrefly: ignore[assert-type]
             left_i.rfloordiv(d),  # pyright: ignore[reportAssertTypeFailure]
@@ -299,6 +304,7 @@ def test_floordiv_pd_series(left_i: pd.Series) -> None:
         left_i.rfloordiv(c)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType,reportCallIssue] # pyrefly: ignore[no-matching-overload]
         left_i.rfloordiv(s)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType,reportCallIssue] # pyrefly: ignore[no-matching-overload]
 
+    # TODO: microsoft/pyright#12091 facebook/pyrefly#5205
     check(
         assert_type(  # pyrefly: ignore[assert-type]
             left_i.rfloordiv(d),  # pyright: ignore[reportAssertTypeFailure]
