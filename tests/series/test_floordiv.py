@@ -121,7 +121,7 @@ def test_floordiv_py_sequence(left_i: pd.Series) -> None:
     )
 
 
-def test_floordiv_numpy_array(left_i: pd.Series) -> None:
+def test_floordiv_numpy_array(left_i: pd.Series, left_td: pd.Series) -> None:
     """Test pd.Series[int] // numpy arrays"""
     b = np.array([True, True, True], np.bool_)
     i = np.array([2, 3, 5], np.int64)
@@ -142,12 +142,7 @@ def test_floordiv_numpy_array(left_i: pd.Series) -> None:
     def _04() -> None:  # pyright: ignore[reportUnusedFunction]
         assert_type(left_i // s, Never)
 
-    def _05() -> None:  # pyright: ignore[reportUnusedFunction]
-        # TODO: microsoft/pyright#12091 facebook/pyrefly#5205
-        assert_type(  # pyrefly: ignore[assert-type]
-            left_i // d,  # pyright: ignore[reportAssertTypeFailure]
-            "pd.Series[int]",
-        )
+    # left_i // d  # This invalid one cannot be detected by static type checking
 
     # `numpy` typing gives the corresponding `ndarray`s in the static type
     # checking, where our `__rfloordiv__` cannot override. At runtime, they lead to
@@ -170,20 +165,10 @@ def test_floordiv_numpy_array(left_i: pd.Series) -> None:
     check(assert_type(left_i.floordiv(i), pd.Series), pd.Series, np.integer)
     check(assert_type(left_i.floordiv(f), pd.Series), pd.Series, np.floating)
 
-    def _23() -> None:  # pyright: ignore[reportUnusedFunction]
-        assert_type(  # pyrefly: ignore[assert-type]
-            left_i.floordiv(c),  # type: ignore[arg-type] # pyright: ignore[reportArgumentType,reportAssertTypeFailure,reportCallIssue] # pyrefly: ignore[no-matching-overload]
-            pd.Series,
-        )
-
-    def _24() -> None:  # pyright: ignore[reportUnusedFunction]
-        assert_type(  # pyrefly: ignore[assert-type]
-            left_i.floordiv(s),  # type: ignore[arg-type] # pyright: ignore[reportArgumentType,reportAssertTypeFailure,reportCallIssue] # pyrefly: ignore[no-matching-overload]
-            pd.Series,
-        )
-
-    def _25() -> None:  # pyright: ignore[reportUnusedFunction]
-        assert_type(left_i.floordiv(d), "pd.Series[int]")
+    if TYPE_CHECKING_INVALID_USAGE:
+        left_i.floordiv(c)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType,reportCallIssue] # pyrefly: ignore[no-matching-overload]
+        left_i.floordiv(s)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType,reportCallIssue] # pyrefly: ignore[no-matching-overload]
+    # left_i.floordiv(d)  # This invalid one cannot be detected by static type checking
 
     check(assert_type(left_i.rfloordiv(b), pd.Series), pd.Series, np.integer)
     check(assert_type(left_i.rfloordiv(i), pd.Series), pd.Series, np.integer)
@@ -201,8 +186,19 @@ def test_floordiv_numpy_array(left_i: pd.Series) -> None:
         pd.Timedelta,
     )
 
+    check(assert_type(left_td.floordiv(d), "pd.Series[int]"), pd.Series, np.integer)
+    # TODO: microsoft/pyright#12091 facebook/pyrefly#5205
+    check(
+        assert_type(  # pyrefly: ignore[assert-type]
+            left_td // d,  # pyright: ignore[reportAssertTypeFailure]
+            "pd.Series[int]",
+        ),
+        pd.Series,
+        np.integer,
+    )
 
-def test_floordiv_pd_index(left_i: pd.Series) -> None:
+
+def test_floordiv_pd_index(left_i: pd.Series, left_td: pd.Series) -> None:
     """Test pd.Series[int] // pandas Indexes"""
     b = pd.Index([True, True, True])
     i = pd.Index([2, 3, 5])
@@ -218,8 +214,7 @@ def test_floordiv_pd_index(left_i: pd.Series) -> None:
         _03 = left_i // c  # type: ignore[operator] # pyright: ignore[reportOperatorIssue,reportUnknownVariableType] # pyrefly: ignore[unsupported-operation]
         _04 = left_i // s  # type: ignore[operator] # pyright: ignore[reportOperatorIssue,reportUnknownVariableType] # pyrefly: ignore[unsupported-operation]
 
-    def _05() -> None:  # pyright: ignore[reportUnusedFunction]
-        assert_type(left_i // d, "pd.Series[int]")
+    # left_i // d  # This invalid one cannot be detected by static type checking
 
     check(assert_type(b // left_i, pd.Series), pd.Series, np.integer)
     check(assert_type(i // left_i, pd.Series), pd.Series, np.integer)
@@ -244,8 +239,7 @@ def test_floordiv_pd_index(left_i: pd.Series) -> None:
         left_i.floordiv(c)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType,reportCallIssue] # pyrefly: ignore[no-matching-overload]
         left_i.floordiv(s)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType,reportCallIssue] # pyrefly: ignore[no-matching-overload]
 
-    def _25() -> None:  # pyright: ignore[reportUnusedFunction]
-        assert_type(left_i.floordiv(d), "pd.Series[int]")
+    # left_i.floordiv(d)  # This invalid one cannot be detected by static type checking
 
     check(assert_type(left_i.rfloordiv(b), pd.Series), pd.Series, np.integer)
     check(assert_type(left_i.rfloordiv(i), pd.Series), pd.Series, np.integer)
@@ -262,6 +256,9 @@ def test_floordiv_pd_index(left_i: pd.Series) -> None:
         pd.Series,
         pd.Timedelta,
     )
+
+    check(assert_type(left_td // d, "pd.Series[int]"), pd.Series, np.integer)
+    check(assert_type(left_td.floordiv(d), "pd.Series[int]"), pd.Series, np.integer)
 
 
 def test_floordiv_pd_series(left_i: pd.Series) -> None:

@@ -26,6 +26,13 @@ def left_i() -> pd.Series:
     return check(assert_type(lo, pd.Series), pd.Series, np.integer)
 
 
+@pytest.fixture
+def left_td() -> pd.Series:
+    """Left operand"""
+    lo = pd.DataFrame({"a": [timedelta(hours=h, minutes=1) for h in range(3)]})["a"]
+    return check(assert_type(lo, pd.Series), pd.Series, pd.Timedelta)
+
+
 def test_truediv_py_scalar(left_i: pd.Series) -> None:
     """Test pd.Series[Any] (int) / Python native scalars"""
     b, i, f, c = True, 1, 1.0, 1j
@@ -135,7 +142,7 @@ def test_truediv_py_sequence(left_i: pd.Series) -> None:
     check(assert_type(left_i.rdiv(d), pd.Series), pd.Series)
 
 
-def test_truediv_numpy_array(left_i: pd.Series) -> None:
+def test_truediv_numpy_array(left_i: pd.Series, left_td: pd.Series) -> None:
     """Test pd.Series[Any] (int) / numpy arrays"""
     b = np.array([True, False, True], np.bool_)
     i = np.array([2, 3, 5], np.int64)
@@ -152,11 +159,7 @@ def test_truediv_numpy_array(left_i: pd.Series) -> None:
     check(assert_type(left_i / c, pd.Series), pd.Series)
     if TYPE_CHECKING_INVALID_USAGE:
         assert_type(left_i / s, Never)
-        # TODO: microsoft/pyright#12091 facebook/pyrefly#5205
-        assert_type(  # pyrefly: ignore[assert-type]
-            left_i / d,  # pyright: ignore[reportAssertTypeFailure]
-            "pd.Series[float]",
-        )
+        # left_i / d  # This invalid one cannot be detected by static type checking
 
     # `numpy` typing gives the corresponding `ndarray`s in the static type
     # checking, where our `__rtruediv__` cannot override. At runtime, they return
@@ -195,8 +198,7 @@ def test_truediv_numpy_array(left_i: pd.Series) -> None:
     if TYPE_CHECKING_INVALID_USAGE:
         left_i.truediv(s)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType,reportCallIssue] # pyrefly: ignore[no-matching-overload]
 
-    def _25() -> None:  # pyright: ignore[reportUnusedFunction]
-        assert_type(left_i.truediv(d), "pd.Series[float]")
+    # left_i.truediv(d)  # This invalid one cannot be detected by static type checking
 
     check(assert_type(left_i.div(b), pd.Series), pd.Series)
     check(assert_type(left_i.div(i), pd.Series), pd.Series)
@@ -205,8 +207,7 @@ def test_truediv_numpy_array(left_i: pd.Series) -> None:
     if TYPE_CHECKING_INVALID_USAGE:
         left_i.div(s)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType,reportCallIssue] # pyrefly: ignore[no-matching-overload]
 
-    def _35() -> None:  # pyright: ignore[reportUnusedFunction]
-        assert_type(left_i.div(d), "pd.Series[float]")
+    # left_i.div(d)  # This invalid one cannot be detected by static type checking
 
     check(assert_type(left_i.rtruediv(b), pd.Series), pd.Series)
     check(assert_type(left_i.rtruediv(i), pd.Series), pd.Series)
@@ -224,8 +225,20 @@ def test_truediv_numpy_array(left_i: pd.Series) -> None:
         left_i.rdiv(s)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType,reportCallIssue] # pyrefly: ignore[no-matching-overload]
     check(assert_type(left_i.rdiv(d), pd.Series), pd.Series)
 
+    check(assert_type(left_td.truediv(d), "pd.Series[float]"), pd.Series, np.floating)
+    check(assert_type(left_td.div(d), "pd.Series[float]"), pd.Series, np.floating)
+    # TODO: microsoft/pyright#12091 facebook/pyrefly#5205
+    check(
+        assert_type(  # pyrefly: ignore[assert-type]
+            left_td / d,  # pyright: ignore[reportAssertTypeFailure]
+            "pd.Series[float]",
+        ),
+        pd.Series,
+        np.floating,
+    )
 
-def test_truediv_pd_index(left_i: pd.Series) -> None:
+
+def test_truediv_pd_index(left_i: pd.Series, left_td: pd.Series) -> None:
     """Test pd.Series[Any] (int) / pandas Indexes"""
     a = pd.MultiIndex.from_tuples([(1,), (2,), (3,)]).levels[0]
     b = pd.Index([True, False, True])
@@ -242,7 +255,7 @@ def test_truediv_pd_index(left_i: pd.Series) -> None:
     check(assert_type(left_i / c, pd.Series), pd.Series)
     if TYPE_CHECKING_INVALID_USAGE:
         _05 = left_i / s  # type: ignore[operator] # pyright: ignore[reportOperatorIssue,reportUnknownVariableType] # pyrefly: ignore[unsupported-operation]
-        assert_type(left_i / d, "pd.Series[float]")
+        # left_i / d  # This invalid one cannot be detected by static type checking
 
     check(assert_type(a / left_i, pd.Series), pd.Series)
     check(assert_type(b / left_i, pd.Series), pd.Series)
@@ -261,8 +274,7 @@ def test_truediv_pd_index(left_i: pd.Series) -> None:
     if TYPE_CHECKING_INVALID_USAGE:
         left_i.truediv(s)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType,reportCallIssue] # pyrefly: ignore[no-matching-overload]
 
-    def _26() -> None:  # pyright: ignore[reportUnusedFunction]
-        assert_type(left_i.truediv(d), "pd.Series[float]")
+    # left_i.truediv(d)  # This invalid one cannot be detected by static type checking
 
     check(assert_type(left_i.div(a), pd.Series), pd.Series)
     check(assert_type(left_i.div(b), pd.Series), pd.Series)
@@ -272,8 +284,7 @@ def test_truediv_pd_index(left_i: pd.Series) -> None:
     if TYPE_CHECKING_INVALID_USAGE:
         left_i.div(s)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType,reportCallIssue] # pyrefly: ignore[no-matching-overload]
 
-    def _36() -> None:  # pyright: ignore[reportUnusedFunction]
-        assert_type(left_i.div(d), "pd.Series[float]")
+    # left_i.div(d)  # This invalid one cannot be detected by static type checking
 
     check(assert_type(left_i.rtruediv(a), pd.Series), pd.Series)
     check(assert_type(left_i.rtruediv(b), pd.Series), pd.Series)
@@ -292,6 +303,10 @@ def test_truediv_pd_index(left_i: pd.Series) -> None:
     if TYPE_CHECKING_INVALID_USAGE:
         left_i.rdiv(s)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType,reportCallIssue] # pyrefly: ignore[no-matching-overload]
     check(assert_type(left_i.rdiv(d), pd.Series), pd.Series)
+
+    check(assert_type(left_td / d, "pd.Series[float]"), pd.Series, np.floating)
+    check(assert_type(left_td.truediv(d), "pd.Series[float]"), pd.Series, np.floating)
+    check(assert_type(left_td.div(d), "pd.Series[float]"), pd.Series, np.floating)
 
 
 def test_truediv_pd_series(left_i: pd.Series) -> None:
