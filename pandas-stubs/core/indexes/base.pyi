@@ -1021,6 +1021,8 @@ class Index(IndexOpsMixin[S1], ElementOpsMixin[S1]):
         /,
     ) -> Index[S2_NSDT]: ...
     @overload
+    def __mul__(self: Index[int], other: Index[_str], /) -> Index[_str]: ...
+    @overload
     def __rmul__(
         self: Index[Never], other: complex | ArrayLike | SequenceNotStr[S1] | Index, /
     ) -> Index: ...
@@ -1250,6 +1252,8 @@ class Index(IndexOpsMixin[S1], ElementOpsMixin[S1]):
         other: float | Sequence[float] | np_ndarray_float | Index[float],
         /,
     ) -> Index[float]: ...
+    @overload
+    def __floordiv__(self: Index[bool], other: Index[float], /) -> Index[float]: ...
     @overload
     def __rfloordiv__(  # type: ignore[overload-overlap]
         self: Index[Never], other: ScalarArrayIndexReal, /

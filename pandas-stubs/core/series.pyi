@@ -2656,6 +2656,10 @@ class Series(IndexOpsMixin[S1], ElementOpsMixin[S1], NDFrame):
         /,
     ) -> Series[float]: ...
     @overload
+    def __floordiv__(
+        self: Series[bool], other: Index[float] | Series[float], /
+    ) -> Series[float]: ...
+    @overload
     def floordiv(
         self: Series[Never],
         other: ScalarArrayIndexSeriesReal,
@@ -2733,6 +2737,14 @@ class Series(IndexOpsMixin[S1], ElementOpsMixin[S1], NDFrame):
         other: (
             float | Sequence[float] | np_ndarray_float | Index[float] | Series[float]
         ),
+        level: Level | None = ...,
+        fill_value: float | None = None,
+        axis: AxisIndex | None = 0,
+    ) -> Series[float]: ...
+    @overload
+    def floordiv(
+        self: Series[bool],
+        other: Index[float] | Series[float],
         level: Level | None = ...,
         fill_value: float | None = None,
         axis: AxisIndex | None = 0,
@@ -3159,6 +3171,10 @@ class Series(IndexOpsMixin[S1], ElementOpsMixin[S1], NDFrame):
         /,
     ) -> Series[S2_NSDT]: ...
     @overload
+    def __mul__(
+        self: Series[int], other: Index[_str] | Series[_str], /
+    ) -> Series[_str]: ...
+    @overload
     def mul(
         self: Series[Never],
         other: complex | NumpyComplexScalar | ListLike,
@@ -3279,6 +3295,14 @@ class Series(IndexOpsMixin[S1], ElementOpsMixin[S1], NDFrame):
         fill_value: float | None = None,
         axis: int = 0,
     ) -> Series[complex]: ...
+    @overload
+    def mul(
+        self: Series[int],
+        other: Index[_str] | Series[_str],
+        level: Level | None = None,
+        fill_value: float | None = None,
+        axis: int = 0,
+    ) -> Series[_str]: ...
     @overload
     def __rmul__(  # type: ignore[overload-overlap]
         self: Series[Never], other: ScalarArrayIndexComplex | Index | Series, /
