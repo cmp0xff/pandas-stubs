@@ -1148,11 +1148,11 @@ def test_timedelta64_and_arithmatic_operator() -> None:
     td1 = pd.Timedelta(1, "D")
     # GH 758
     s4 = s1.astype(object)
-    # TODO: microsoft/pyright#12091 facebook/pyrefly#5205
+    # TODO: pandas-dev/pandas-stubs#1799 investigate and report to ty
+    # mypy>=2.5 gives `Any` for a `Series[Any]` receiver (python/mypy#22011)
     check(
-        assert_type(  # pyrefly: ignore[assert-type]
-            s4 - td1,  # pyright: ignore[reportAssertTypeFailure]
-            pd.Series,
+        assert_type(  # type: ignore[assert-type] # ty: ignore[type-assertion-failure]
+            s4 - td1, "pd.Series[pd.Timestamp]"
         ),
         pd.Series,
         pd.Timestamp,
