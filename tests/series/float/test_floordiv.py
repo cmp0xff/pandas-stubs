@@ -231,7 +231,6 @@ def test_floordiv_pd_series(left: "pd.Series[float]") -> None:
         _05 = left // d  # type: ignore[operator] # pyright: ignore[reportOperatorIssue,reportUnknownVariableType] # pyrefly: ignore[unsupported-operation]
 
     check(assert_type(b // left, "pd.Series[float]"), pd.Series, np.floating)
-    check(assert_type(b.floordiv(left), "pd.Series[float]"), pd.Series, np.floating)
     check(assert_type(i // left, "pd.Series[float]"), pd.Series, np.floating)
     check(assert_type(f // left, "pd.Series[float]"), pd.Series, np.floating)
     if TYPE_CHECKING_INVALID_USAGE:

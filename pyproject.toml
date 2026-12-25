@@ -478,6 +478,7 @@ exclude = [
   "tests/**/*truediv.py",
   "tests/**/*mul.py",
   "tests/**/*floordiv.py",
+  "!tests/series/bool/test_floordiv.py",
 ]
 
 # zuban checks every file not listed here.

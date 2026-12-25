@@ -666,6 +666,7 @@ def test_groupby_apply() -> None:
 
     def sum_mean(x: pd.DataFrame) -> float:
         # TODO: remove ty ignore astral-sh/ty#4360 astral-sh/ty#4135
+        # mypy>=2.5 gives `Any` for a `Series[Any]` receiver (python/mypy#22011)
         return x.sum().mean()  # type: ignore[no-any-return] # ty: ignore[unsound-return]
 
     check(assert_type(df_gb.apply(sum_mean), pd.Series), pd.Series)

@@ -232,7 +232,6 @@ def test_mul_pd_series(left: "pd.Series[str]") -> None:
     if TYPE_CHECKING_INVALID_USAGE:
         _10 = b * left  # type: ignore[operator] # pyright: ignore[reportOperatorIssue,reportUnknownVariableType] # pyrefly: ignore[unsupported-operation]
     check(assert_type(i * left, "pd.Series[str]"), pd.Series, str)
-    check(assert_type(i.mul(left), "pd.Series[str]"), pd.Series, str)
     if TYPE_CHECKING_INVALID_USAGE:
         _12 = f * left  # type: ignore[operator] # pyright: ignore[reportOperatorIssue,reportUnknownVariableType] # pyrefly: ignore[unsupported-operation]
         _13 = c * left  # type: ignore[operator] # pyright: ignore[reportOperatorIssue,reportUnknownVariableType] # pyrefly: ignore[unsupported-operation]

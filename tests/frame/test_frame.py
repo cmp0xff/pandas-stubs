@@ -1782,7 +1782,7 @@ def test_types_value_counts() -> None:
 def test_types_unique() -> None:
     # This is really more for of a Series test
     df = pd.DataFrame(data={"col1": [1, 2], "col2": [1, 4]})
-    # TODO: astral-sh/ty#2182
+    # mypy>=2.5 and ty give `Any` for a `Series[Any]` receiver (python/mypy#22011)
     check(
         assert_type(  # type: ignore[assert-type] # ty: ignore[type-assertion-failure]
             df["col1"].unique(), np_1darray

@@ -206,6 +206,10 @@ def test_mul_pd_index(left: "pd.Series[int]") -> None:
         left.rmul(s)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType,reportCallIssue] # pyrefly: ignore[no-matching-overload]
     check(assert_type(left.rmul(d), "pd.Series[pd.Timedelta]"), pd.Series, pd.Timedelta)
 
+    st = pd.Index(["a", "b", "c"])
+    check(assert_type(left * st, "pd.Series[str]"), pd.Series, str)
+    check(assert_type(left.mul(st), "pd.Series[str]"), pd.Series, str)
+
 
 def test_mul_pd_series(left: "pd.Series[int]") -> None:
     """Test pd.Series[int] * pandas Series"""
@@ -249,3 +253,7 @@ def test_mul_pd_series(left: "pd.Series[int]") -> None:
     if TYPE_CHECKING_INVALID_USAGE:
         left.rmul(s)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType,reportCallIssue] # pyrefly: ignore[no-matching-overload]
     check(assert_type(left.rmul(d), "pd.Series[pd.Timedelta]"), pd.Series, pd.Timedelta)
+
+    st = pd.Series(["a", "b", "c"])
+    check(assert_type(left * st, "pd.Series[str]"), pd.Series, str)
+    check(assert_type(left.mul(st), "pd.Series[str]"), pd.Series, str)

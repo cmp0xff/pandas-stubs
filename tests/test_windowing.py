@@ -45,6 +45,7 @@ DF_DTI = DataFrame(data=np.random.standard_normal(700), index=IDX)
 
 def _s_mean(s: Series) -> float:
     # TODO: remove ty ignore astral-sh/ty#4360 astral-sh/ty#4135
+    # mypy>=2.5 gives `Any` for a `Series[Any]` receiver (python/mypy#22011)
     return s.mean()  # type: ignore[no-any-return] # ty: ignore[unsound-return]
 
 
