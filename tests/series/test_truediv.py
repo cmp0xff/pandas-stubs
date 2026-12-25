@@ -17,6 +17,7 @@ from tests import (
     TYPE_CHECKING_INVALID_USAGE,
     check,
 )
+from tests._typing import np_ndarray
 
 
 @pytest.fixture
@@ -425,13 +426,13 @@ def test_truediv_td_scalar(left_td: pd.Series) -> None:
     check(assert_type(left_td / d64, "pd.Series[float]"), pd.Series, np.floating)  # type: ignore[assert-type,operator] # pyright: ignore[reportAssertTypeFailure,reportOperatorIssue]
     check(assert_type(left_td / td, "pd.Series[float]"), pd.Series, np.floating)  # type: ignore[assert-type,operator] # pyright: ignore[reportAssertTypeFailure,reportOperatorIssue]
     if TYPE_CHECKING_INVALID_USAGE:
-        _ = left_td / s  # type: ignore[operator] # pyright: ignore[reportOperatorIssue,reportUnknownVariableType] # pyrefly: ignore[unsupported-operation]
+        _04 = left_td / s  # type: ignore[operator] # pyright: ignore[reportOperatorIssue,reportUnknownVariableType] # pyrefly: ignore[unsupported-operation]
 
     check(assert_type(d / left_td, pd.Series), pd.Series, np.floating)
     check(assert_type(d64 / left_td, pd.Series), pd.Series, np.floating)
     check(assert_type(td / left_td, pd.Series), pd.Series, np.floating)
     if TYPE_CHECKING_INVALID_USAGE:
-        _ = s / left_td  # type: ignore[operator] # pyright: ignore[reportOperatorIssue,reportUnknownVariableType] # pyrefly: ignore[unsupported-operation]
+        _14 = s / left_td  # type: ignore[operator] # pyright: ignore[reportOperatorIssue,reportUnknownVariableType] # pyrefly: ignore[unsupported-operation]
     # i / left_td  # This invalid one cannot be detected by static type checking
     # f / left_td  # This invalid one cannot be detected by static type checking
 
@@ -485,13 +486,13 @@ def test_truediv_td_sequence(left_td: pd.Series) -> None:
     check(assert_type(left_td / d64, "pd.Series[float]"), pd.Series, np.floating)  # type: ignore[assert-type,operator] # pyright: ignore[reportAssertTypeFailure,reportOperatorIssue]
     check(assert_type(left_td / td, "pd.Series[float]"), pd.Series, np.floating)  # type: ignore[assert-type,operator] # pyright: ignore[reportAssertTypeFailure,reportOperatorIssue]
     if TYPE_CHECKING_INVALID_USAGE:
-        _ = left_td / s  # type: ignore[operator] # pyright: ignore[reportOperatorIssue,reportUnknownVariableType] # pyrefly: ignore[unsupported-operation]
+        _04 = left_td / s  # type: ignore[operator] # pyright: ignore[reportOperatorIssue,reportUnknownVariableType] # pyrefly: ignore[unsupported-operation]
 
     check(assert_type(d / left_td, pd.Series), pd.Series, np.floating)
     check(assert_type(d64 / left_td, pd.Series), pd.Series, np.floating)
     check(assert_type(td / left_td, pd.Series), pd.Series, np.floating)
     if TYPE_CHECKING_INVALID_USAGE:
-        _ = s / left_td  # type: ignore[operator] # pyright: ignore[reportOperatorIssue,reportUnknownVariableType] # pyrefly: ignore[unsupported-operation]
+        _14 = s / left_td  # type: ignore[operator] # pyright: ignore[reportOperatorIssue,reportUnknownVariableType] # pyrefly: ignore[unsupported-operation]
     # i / left_td  # This invalid one cannot be detected by static type checking
     # f / left_td  # This invalid one cannot be detected by static type checking
 
@@ -540,7 +541,7 @@ def test_truediv_td_numpy_array(left_td: pd.Series) -> None:
     check(assert_type(left_td / i, pd.Series), pd.Series, pd.Timedelta)
     check(assert_type(left_td / f, pd.Series), pd.Series, pd.Timedelta)
 
-    check(d / left_td, pd.Series, np.floating)
+    check(assert_type(d / left_td, np_ndarray[tuple[Any, ...], np.float64]), pd.Series, np.floating)  # type: ignore[assert-type]
     # i / left_td  # This invalid one cannot be detected by static type checking
     # f / left_td  # This invalid one cannot be detected by static type checking
     # s / left_td  # This invalid one cannot be detected by static type checking
@@ -583,11 +584,11 @@ def test_truediv_td_pd_index(left_td: pd.Series) -> None:
     check(assert_type(left_td / i, pd.Series), pd.Series, pd.Timedelta)
     check(assert_type(left_td / f, pd.Series), pd.Series, pd.Timedelta)
     if TYPE_CHECKING_INVALID_USAGE:
-        _ = left_td / s  # type: ignore[operator] # pyright: ignore[reportOperatorIssue,reportUnknownVariableType] # pyrefly: ignore[unsupported-operation]
+        _04 = left_td / s  # type: ignore[operator] # pyright: ignore[reportOperatorIssue,reportUnknownVariableType] # pyrefly: ignore[unsupported-operation]
 
     check(assert_type(d / left_td, pd.Series), pd.Series, np.floating)
     if TYPE_CHECKING_INVALID_USAGE:
-        _ = s / left_td  # type: ignore[operator] # pyright: ignore[reportOperatorIssue,reportUnknownVariableType] # pyrefly: ignore[unsupported-operation]
+        _14 = s / left_td  # type: ignore[operator] # pyright: ignore[reportOperatorIssue,reportUnknownVariableType] # pyrefly: ignore[unsupported-operation]
     # i / left_td  # This invalid one cannot be detected by static type checking
     # f / left_td  # This invalid one cannot be detected by static type checking
 
@@ -627,11 +628,11 @@ def test_truediv_td_pd_series(left_td: pd.Series) -> None:
     check(assert_type(left_td / f, pd.Series), pd.Series, pd.Timedelta)
     check(assert_type(left_td / d, "pd.Series[float]"), pd.Series, np.floating)
     if TYPE_CHECKING_INVALID_USAGE:
-        _ = left_td / s  # type: ignore[operator] # pyright: ignore[reportOperatorIssue,reportUnknownVariableType] # pyrefly: ignore[unsupported-operation]
+        _04 = left_td / s  # type: ignore[operator] # pyright: ignore[reportOperatorIssue,reportUnknownVariableType] # pyrefly: ignore[unsupported-operation]
 
     check(assert_type(d / left_td, pd.Series), pd.Series, np.floating)
     if TYPE_CHECKING_INVALID_USAGE:
-        _ = s / left_td  # type: ignore[operator] # pyright: ignore[reportOperatorIssue,reportUnknownVariableType] # pyrefly: ignore[unsupported-operation]
+        _14 = s / left_td  # type: ignore[operator] # pyright: ignore[reportOperatorIssue,reportUnknownVariableType] # pyrefly: ignore[unsupported-operation]
     # i / left_td  # This invalid one cannot be detected by static type checking
     # f / left_td  # This invalid one cannot be detected by static type checking
 
