@@ -1040,7 +1040,7 @@ class Series(IndexOpsMixin[S1], ElementOpsMixin[S1], NDFrame):
     def count(self) -> int: ...
     def mode(self, dropna: bool = True) -> Series[S1]: ...
     @overload
-    def unique(self: Series[float]) -> np_1darray: ...
+    def unique(self: Series[Never]) -> np_1darray: ...  # type: ignore[overload-overlap]
     @overload
     def unique(self: Series[Timestamp]) -> DatetimeArray: ...  # type: ignore[overload-overlap]
     @overload
@@ -1081,17 +1081,11 @@ class Series(IndexOpsMixin[S1], ElementOpsMixin[S1], NDFrame):
     ) -> Hashable: ...
     def round(self, decimals: int = 0, *args: Any, **kwargs: Any) -> Series[S1]: ...
     @overload
-    def quantile(
-        self: Series[float],
+    def quantile(  # type: ignore[overload-overlap]
+        self: Series[Never],
         q: float = 0.5,
         interpolation: QuantileInterpolation = "linear",
     ) -> np.floating: ...
-    @overload
-    def quantile(
-        self: Series[float],
-        q: ListLike,
-        interpolation: QuantileInterpolation = "linear",
-    ) -> Series[float]: ...
     @overload
     def quantile(
         self: Series[int], q: float = 0.5, *, interpolation: QuantileIntInterpolation
@@ -1108,6 +1102,18 @@ class Series(IndexOpsMixin[S1], ElementOpsMixin[S1], NDFrame):
     ) -> np.floating: ...
     @overload
     def quantile(
+        self: Series[float],
+        q: float = 0.5,
+        interpolation: QuantileInterpolation = "linear",
+    ) -> np.floating: ...
+    @overload
+    def quantile(  # type: ignore[overload-overlap]
+        self: Series[Never],
+        q: ListLike,
+        interpolation: QuantileInterpolation = "linear",
+    ) -> Series[float]: ...
+    @overload
+    def quantile(
         self: Series[int], q: ListLike, interpolation: QuantileIntInterpolation
     ) -> Series[int]: ...
     @overload
@@ -1115,6 +1121,12 @@ class Series(IndexOpsMixin[S1], ElementOpsMixin[S1], NDFrame):
         self: Series[int],
         q: ListLike,
         interpolation: QuantileFloatInterpolation = "linear",
+    ) -> Series[float]: ...
+    @overload
+    def quantile(
+        self: Series[float],
+        q: ListLike,
+        interpolation: QuantileInterpolation = "linear",
     ) -> Series[float]: ...
     def corr(
         self,
@@ -4991,7 +5003,7 @@ class Series(IndexOpsMixin[S1], ElementOpsMixin[S1], NDFrame):
     ) -> S1: ...
     @overload
     def mean(
-        self: Series[float],
+        self: Series[Never],
         *,
         axis: AxisIndex | None = ...,
         skipna: _bool = ...,
@@ -5021,7 +5033,7 @@ class Series(IndexOpsMixin[S1], ElementOpsMixin[S1], NDFrame):
     ) -> S2: ...
     @overload
     def median(
-        self: Series[float],
+        self: Series[Never],
         *,
         axis: AxisIndex | None = 0,
         skipna: _bool = True,
@@ -5173,7 +5185,7 @@ class Series(IndexOpsMixin[S1], ElementOpsMixin[S1], NDFrame):
     ) -> Scalar: ...
     @overload
     def std(
-        self: Series[float],
+        self: Series[Never],
         *,
         axis: AxisIndex | None = 0,
         skipna: _bool | None = True,
@@ -5215,9 +5227,9 @@ class Series(IndexOpsMixin[S1], ElementOpsMixin[S1], NDFrame):
     ) -> S2: ...
     @overload
     def sum(
-        self: Series[float],
+        self: Series[Never],
         *,
-        axis: AxisIndex | None = None,
+        axis: AxisIndex | None = 0,
         skipna: _bool | None = ...,
         numeric_only: _bool = ...,
         min_count: int = ...,
@@ -5227,7 +5239,7 @@ class Series(IndexOpsMixin[S1], ElementOpsMixin[S1], NDFrame):
     def sum(
         self: Iterable[SupportsSelfAdd[_T]],
         *,
-        axis: AxisIndex | None = None,
+        axis: AxisIndex | None = 0,
         skipna: _bool | None = ...,
         numeric_only: _bool = ...,
         min_count: int = ...,
@@ -5459,7 +5471,7 @@ class Series(IndexOpsMixin[S1], ElementOpsMixin[S1], NDFrame):
     ) -> np_1darray: ...
     @overload
     def var(
-        self: Series[float],
+        self: Series[Never],
         *,
         axis: AxisIndex | None = 0,
         skipna: _bool | None = True,
