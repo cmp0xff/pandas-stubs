@@ -329,6 +329,8 @@ def test_floordiv_td_scalar(left_td: pd.Series) -> None:
     if TYPE_CHECKING_INVALID_USAGE:
         left_td.rfloordiv(c)  # type: ignore[call-overload] # pyright: ignore[reportArgumentType,reportCallIssue] # pyrefly: ignore[no-matching-overload]
         left_td.rfloordiv(s)  # type: ignore[call-overload] # pyright: ignore[reportArgumentType,reportCallIssue] # pyrefly: ignore[no-matching-overload]
+    # left_td.rfloordiv(i)  # This invalid one cannot be detected by static type checking
+    # left_td.rfloordiv(f)  # This invalid one cannot be detected by static type checking
 
 
 def test_floordiv_td_sequence(left_td: pd.Series) -> None:
@@ -375,6 +377,8 @@ def test_floordiv_td_sequence(left_td: pd.Series) -> None:
     if TYPE_CHECKING_INVALID_USAGE:
         left_td.rfloordiv(c)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType,reportCallIssue] # pyrefly: ignore[no-matching-overload]
         left_td.rfloordiv(s)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType,reportCallIssue] # pyrefly: ignore[no-matching-overload]
+    # left_td.rfloordiv(i)  # This invalid one cannot be detected by static type checking
+    # left_td.rfloordiv(f)  # This invalid one cannot be detected by static type checking
 
 
 def test_floordiv_td_numpy_array(left_td: pd.Series) -> None:
@@ -455,6 +459,8 @@ def test_floordiv_td_pd_index(left_td: pd.Series) -> None:
     if TYPE_CHECKING_INVALID_USAGE:
         left_td.rfloordiv(c)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType,reportCallIssue] # pyrefly: ignore[no-matching-overload]
         left_td.rfloordiv(s)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType,reportCallIssue] # pyrefly: ignore[no-matching-overload]
+    # left_td.rfloordiv(i)  # This invalid one cannot be detected by static type checking
+    # left_td.rfloordiv(f)  # This invalid one cannot be detected by static type checking
 
 
 def test_floordiv_td_pd_series(left_td: pd.Series) -> None:
@@ -493,3 +499,5 @@ def test_floordiv_td_pd_series(left_td: pd.Series) -> None:
     if TYPE_CHECKING_INVALID_USAGE:
         left_td.rfloordiv(c)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType,reportCallIssue] # pyrefly: ignore[no-matching-overload]
         left_td.rfloordiv(s)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType,reportCallIssue] # pyrefly: ignore[no-matching-overload]
+    # left_td.rfloordiv(i)  # This invalid one cannot be detected by static type checking
+    # left_td.rfloordiv(f)  # This invalid one cannot be detected by static type checking

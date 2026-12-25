@@ -464,6 +464,8 @@ def test_truediv_td_scalar(left_td: pd.Series) -> None:
     check(assert_type(left_td.rdiv(td), pd.Series), pd.Series, np.floating)
     if TYPE_CHECKING_INVALID_USAGE:
         left_td.rdiv(s)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType,reportCallIssue] # pyrefly: ignore[no-matching-overload]
+    # left_td.rdiv(i)  # This invalid one cannot be detected by static type checking
+    # left_td.rdiv(f)  # This invalid one cannot be detected by static type checking
 
 
 def test_truediv_td_sequence(left_td: pd.Series) -> None:
@@ -522,6 +524,8 @@ def test_truediv_td_sequence(left_td: pd.Series) -> None:
     check(assert_type(left_td.rdiv(td), pd.Series), pd.Series, np.floating)
     if TYPE_CHECKING_INVALID_USAGE:
         left_td.rdiv(s)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType,reportCallIssue] # pyrefly: ignore[no-matching-overload]
+    # left_td.rdiv(i)  # This invalid one cannot be detected by static type checking
+    # left_td.rdiv(f)  # This invalid one cannot be detected by static type checking
 
 
 def test_truediv_td_numpy_array(left_td: pd.Series) -> None:
@@ -606,6 +610,8 @@ def test_truediv_td_pd_index(left_td: pd.Series) -> None:
     check(assert_type(left_td.rdiv(d), pd.Series), pd.Series, np.floating)
     if TYPE_CHECKING_INVALID_USAGE:
         left_td.rdiv(s)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType,reportCallIssue] # pyrefly: ignore[no-matching-overload]
+    # left_td.rdiv(i)  # This invalid one cannot be detected by static type checking
+    # left_td.rdiv(f)  # This invalid one cannot be detected by static type checking
 
 
 def test_truediv_td_pd_series(left_td: pd.Series) -> None:
@@ -650,3 +656,5 @@ def test_truediv_td_pd_series(left_td: pd.Series) -> None:
     check(assert_type(left_td.rdiv(d), pd.Series), pd.Series, np.floating)
     if TYPE_CHECKING_INVALID_USAGE:
         left_td.rdiv(s)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType,reportCallIssue] # pyrefly: ignore[no-matching-overload]
+    # left_td.rdiv(i)  # This invalid one cannot be detected by static type checking
+    # left_td.rdiv(f)  # This invalid one cannot be detected by static type checking
