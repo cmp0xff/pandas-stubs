@@ -5235,12 +5235,12 @@ class Series(IndexOpsMixin[S1], ElementOpsMixin[S1], NDFrame):
     ) -> _T: ...
     @overload
     def to_numpy(
-        self: Series[float],
-        dtype: None = None,
+        self: Series[Never],
+        dtype: DTypeLike | None = None,
         copy: bool = False,
         na_value: Scalar = ...,
         **kwargs: Any,
-    ) -> np_1darray_float: ...
+    ) -> np_1darray: ...
     @overload
     def to_numpy(
         self: Series[Timestamp],
