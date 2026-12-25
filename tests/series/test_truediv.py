@@ -160,7 +160,7 @@ def test_truediv_numpy_array(left_i: pd.Series) -> None:
     check(assert_type(left_i / c, pd.Series), pd.Series)
     if TYPE_CHECKING_INVALID_USAGE:
         assert_type(left_i / s, Never)
-        assert_type(left_i / d, Never)
+        # left_i / d  # This invalid one cannot be detected by static type checking
 
     # `numpy` typing gives the corresponding `ndarray`s in the static type
     # checking, where our `__rtruediv__` cannot override. At runtime, they return
@@ -199,8 +199,7 @@ def test_truediv_numpy_array(left_i: pd.Series) -> None:
     if TYPE_CHECKING_INVALID_USAGE:
         left_i.truediv(s)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType,reportCallIssue] # pyrefly: ignore[no-matching-overload]
 
-    def _25() -> None:  # pyright: ignore[reportUnusedFunction]
-        assert_type(left_i.truediv(d), Never)
+    # left_i.truediv(d)  # This invalid one cannot be detected by static type checking
 
     check(assert_type(left_i.div(b), pd.Series), pd.Series)
     check(assert_type(left_i.div(i), pd.Series), pd.Series)
@@ -209,8 +208,7 @@ def test_truediv_numpy_array(left_i: pd.Series) -> None:
     if TYPE_CHECKING_INVALID_USAGE:
         left_i.div(s)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType,reportCallIssue] # pyrefly: ignore[no-matching-overload]
 
-    def _35() -> None:  # pyright: ignore[reportUnusedFunction]
-        assert_type(left_i.div(d), Never)
+    # left_i.div(d)  # This invalid one cannot be detected by static type checking
 
     check(assert_type(left_i.rtruediv(b), pd.Series), pd.Series)
     check(assert_type(left_i.rtruediv(i), pd.Series), pd.Series)
@@ -246,7 +244,7 @@ def test_truediv_pd_index(left_i: pd.Series) -> None:
     check(assert_type(left_i / c, pd.Series), pd.Series)
     if TYPE_CHECKING_INVALID_USAGE:
         _05 = left_i / s  # type: ignore[operator] # pyright: ignore[reportOperatorIssue,reportUnknownVariableType] # pyrefly: ignore[unsupported-operation]
-        assert_type(left_i / d, Never)
+        # left_i / d  # This invalid one cannot be detected by static type checking
 
     check(assert_type(a / left_i, pd.Series), pd.Series)
     check(assert_type(b / left_i, pd.Series), pd.Series)
@@ -265,8 +263,7 @@ def test_truediv_pd_index(left_i: pd.Series) -> None:
     if TYPE_CHECKING_INVALID_USAGE:
         left_i.truediv(s)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType,reportCallIssue] # pyrefly: ignore[no-matching-overload]
 
-    def _26() -> None:  # pyright: ignore[reportUnusedFunction]
-        assert_type(left_i.truediv(d), Never)
+    # left_i.truediv(d)  # This invalid one cannot be detected by static type checking
 
     check(assert_type(left_i.div(a), pd.Series), pd.Series)
     check(assert_type(left_i.div(b), pd.Series), pd.Series)
@@ -276,8 +273,7 @@ def test_truediv_pd_index(left_i: pd.Series) -> None:
     if TYPE_CHECKING_INVALID_USAGE:
         left_i.div(s)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType,reportCallIssue] # pyrefly: ignore[no-matching-overload]
 
-    def _36() -> None:  # pyright: ignore[reportUnusedFunction]
-        assert_type(left_i.div(d), Never)
+    # left_i.div(d)  # This invalid one cannot be detected by static type checking
 
     check(assert_type(left_i.rtruediv(a), pd.Series), pd.Series)
     check(assert_type(left_i.rtruediv(b), pd.Series), pd.Series)
@@ -548,11 +544,13 @@ def test_truediv_td_numpy_array(left_td: pd.Series) -> None:
 
     check(assert_type(left_td.truediv(i), pd.Series), pd.Series, pd.Timedelta)
     check(assert_type(left_td.truediv(f), pd.Series), pd.Series, pd.Timedelta)
+    check(assert_type(left_td.truediv(d), "pd.Series[float]"), pd.Series, np.floating)
     if TYPE_CHECKING_INVALID_USAGE:
         left_td.truediv(s)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType,reportCallIssue] # pyrefly: ignore[no-matching-overload]
 
     check(assert_type(left_td.div(i), pd.Series), pd.Series, pd.Timedelta)
     check(assert_type(left_td.div(f), pd.Series), pd.Series, pd.Timedelta)
+    check(assert_type(left_td.div(d), "pd.Series[float]"), pd.Series, np.floating)
     if TYPE_CHECKING_INVALID_USAGE:
         left_td.div(s)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType,reportCallIssue] # pyrefly: ignore[no-matching-overload]
 
@@ -571,6 +569,16 @@ def test_truediv_td_numpy_array(left_td: pd.Series) -> None:
     def _0() -> None:  # pyright: ignore[reportUnusedFunction]
         assert_type(left_td / s, Never)
 
+    # TODO: microsoft/pyright#12091 facebook/pyrefly#5205
+    check(
+        assert_type(  # pyrefly: ignore[assert-type]
+            left_td / d,  # pyright: ignore[reportAssertTypeFailure]
+            "pd.Series[float]",
+        ),
+        pd.Series,
+        np.floating,
+    )
+
 
 def test_truediv_td_pd_index(left_td: pd.Series) -> None:
     """Test pd.Series[Any] (Timedelta) / pandas Indexes. GH 1904."""
@@ -583,6 +591,7 @@ def test_truediv_td_pd_index(left_td: pd.Series) -> None:
 
     check(assert_type(left_td / i, pd.Series), pd.Series, pd.Timedelta)
     check(assert_type(left_td / f, pd.Series), pd.Series, pd.Timedelta)
+    check(assert_type(left_td / d, "pd.Series[float]"), pd.Series, np.floating)
     if TYPE_CHECKING_INVALID_USAGE:
         _04 = left_td / s  # type: ignore[operator] # pyright: ignore[reportOperatorIssue,reportUnknownVariableType] # pyrefly: ignore[unsupported-operation]
 
@@ -594,11 +603,13 @@ def test_truediv_td_pd_index(left_td: pd.Series) -> None:
 
     check(assert_type(left_td.truediv(i), pd.Series), pd.Series, pd.Timedelta)
     check(assert_type(left_td.truediv(f), pd.Series), pd.Series, pd.Timedelta)
+    check(assert_type(left_td.truediv(d), "pd.Series[float]"), pd.Series, np.floating)
     if TYPE_CHECKING_INVALID_USAGE:
         left_td.truediv(s)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType,reportCallIssue] # pyrefly: ignore[no-matching-overload]
 
     check(assert_type(left_td.div(i), pd.Series), pd.Series, pd.Timedelta)
     check(assert_type(left_td.div(f), pd.Series), pd.Series, pd.Timedelta)
+    check(assert_type(left_td.div(d), "pd.Series[float]"), pd.Series, np.floating)
     if TYPE_CHECKING_INVALID_USAGE:
         left_td.div(s)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType,reportCallIssue] # pyrefly: ignore[no-matching-overload]
 

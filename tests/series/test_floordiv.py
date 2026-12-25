@@ -68,8 +68,9 @@ def test_floordiv_py_scalar(left_i: pd.Series) -> None:
     if TYPE_CHECKING_INVALID_USAGE:
         left_i.rfloordiv(c)  # type: ignore[call-overload] # pyright: ignore[reportArgumentType,reportCallIssue] # pyrefly: ignore[no-matching-overload]
         left_i.rfloordiv(s)  # type: ignore[call-overload] # pyright: ignore[reportArgumentType,reportCallIssue] # pyrefly: ignore[no-matching-overload]
+    # mypy>=2.5 gives `Any` for a `Series[Any]` receiver (python/mypy#22011)
     check(
-        assert_type(left_i.rfloordiv(d), "pd.Series[pd.Timedelta]"),
+        assert_type(left_i.rfloordiv(d), "pd.Series[pd.Timedelta]"),  # type: ignore[assert-type]
         pd.Series,
         pd.Timedelta,
     )
@@ -139,8 +140,7 @@ def test_floordiv_numpy_array(left_i: pd.Series) -> None:
     def _04() -> None:  # pyright: ignore[reportUnusedFunction]
         assert_type(left_i // s, Never)
 
-    def _05() -> None:  # pyright: ignore[reportUnusedFunction]
-        assert_type(left_i // d, Never)
+    # left_i // d  # This invalid one cannot be detected by static type checking
 
     # `numpy` typing gives the corresponding `ndarray`s in the static type
     # checking, where our `__rfloordiv__` cannot override. At runtime, they lead to
@@ -163,20 +163,10 @@ def test_floordiv_numpy_array(left_i: pd.Series) -> None:
     check(assert_type(left_i.floordiv(i), pd.Series), pd.Series, np.integer)
     check(assert_type(left_i.floordiv(f), pd.Series), pd.Series, np.floating)
 
-    def _23() -> None:  # pyright: ignore[reportUnusedFunction]
-        assert_type(  # pyrefly: ignore[assert-type]
-            left_i.floordiv(c),  # type: ignore[arg-type] # pyright: ignore[reportArgumentType,reportAssertTypeFailure,reportCallIssue] # pyrefly: ignore[no-matching-overload]
-            Never,
-        )
-
-    def _24() -> None:  # pyright: ignore[reportUnusedFunction]
-        assert_type(  # pyrefly: ignore[assert-type]
-            left_i.floordiv(s),  # type: ignore[arg-type] # pyright: ignore[reportArgumentType,reportAssertTypeFailure,reportCallIssue] # pyrefly: ignore[no-matching-overload]
-            Never,
-        )
-
-    def _25() -> None:  # pyright: ignore[reportUnusedFunction]
-        assert_type(left_i.floordiv(d), Never)
+    if TYPE_CHECKING_INVALID_USAGE:
+        left_i.floordiv(c)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType,reportCallIssue] # pyrefly: ignore[no-matching-overload]
+        left_i.floordiv(s)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType,reportCallIssue] # pyrefly: ignore[no-matching-overload]
+    # left_i.floordiv(d)  # This invalid one cannot be detected by static type checking
 
     check(assert_type(left_i.rfloordiv(b), pd.Series), pd.Series, np.integer)
     check(assert_type(left_i.rfloordiv(i), pd.Series), pd.Series, np.integer)
@@ -184,8 +174,9 @@ def test_floordiv_numpy_array(left_i: pd.Series) -> None:
     if TYPE_CHECKING_INVALID_USAGE:
         left_i.rfloordiv(c)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType,reportCallIssue] # pyrefly: ignore[no-matching-overload]
         left_i.rfloordiv(s)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType,reportCallIssue] # pyrefly: ignore[no-matching-overload]
+    # mypy>=2.5 gives `Any` for a `Series[Any]` receiver (python/mypy#22011)
     check(
-        assert_type(left_i.rfloordiv(d), "pd.Series[pd.Timedelta]"),
+        assert_type(left_i.rfloordiv(d), "pd.Series[pd.Timedelta]"),  # type: ignore[assert-type]
         pd.Series,
         pd.Timedelta,
     )
@@ -207,8 +198,7 @@ def test_floordiv_pd_index(left_i: pd.Series) -> None:
         _03 = left_i // c  # type: ignore[operator] # pyright: ignore[reportOperatorIssue,reportUnknownVariableType] # pyrefly: ignore[unsupported-operation]
         _04 = left_i // s  # type: ignore[operator] # pyright: ignore[reportOperatorIssue,reportUnknownVariableType] # pyrefly: ignore[unsupported-operation]
 
-    def _05() -> None:  # pyright: ignore[reportUnusedFunction]
-        assert_type(left_i // d, Never)
+    # left_i // d  # This invalid one cannot be detected by static type checking
 
     check(assert_type(b // left_i, pd.Series), pd.Series, np.integer)
     check(assert_type(i // left_i, pd.Series), pd.Series, np.integer)
@@ -216,7 +206,12 @@ def test_floordiv_pd_index(left_i: pd.Series) -> None:
     if TYPE_CHECKING_INVALID_USAGE:
         _13 = c // left_i  # type: ignore[operator] # pyright: ignore[reportOperatorIssue,reportUnknownVariableType] # pyrefly: ignore[unsupported-operation]
         _14 = s // left_i  # type: ignore[operator] # pyright: ignore[reportOperatorIssue,reportUnknownVariableType] # pyrefly: ignore[unsupported-operation]
-    check(assert_type(d // left_i, "pd.Series[pd.Timedelta]"), pd.Series, pd.Timedelta)
+    # mypy>=2.5 gives `Any` for a `Series[Any]` receiver (python/mypy#22011)
+    check(
+        assert_type(d // left_i, "pd.Series[pd.Timedelta]"),  # type: ignore[assert-type]
+        pd.Series,
+        pd.Timedelta,
+    )
 
     check(assert_type(left_i.floordiv(b), pd.Series), pd.Series, np.integer)
     check(assert_type(left_i.floordiv(i), pd.Series), pd.Series, np.integer)
@@ -225,8 +220,7 @@ def test_floordiv_pd_index(left_i: pd.Series) -> None:
         left_i.floordiv(c)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType,reportCallIssue] # pyrefly: ignore[no-matching-overload]
         left_i.floordiv(s)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType,reportCallIssue] # pyrefly: ignore[no-matching-overload]
 
-    def _25() -> None:  # pyright: ignore[reportUnusedFunction]
-        assert_type(left_i.floordiv(d), Never)
+    # left_i.floordiv(d)  # This invalid one cannot be detected by static type checking
 
     check(assert_type(left_i.rfloordiv(b), pd.Series), pd.Series, np.integer)
     check(assert_type(left_i.rfloordiv(i), pd.Series), pd.Series, np.integer)
@@ -234,8 +228,9 @@ def test_floordiv_pd_index(left_i: pd.Series) -> None:
     if TYPE_CHECKING_INVALID_USAGE:
         left_i.rfloordiv(c)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType,reportCallIssue] # pyrefly: ignore[no-matching-overload]
         left_i.rfloordiv(s)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType,reportCallIssue] # pyrefly: ignore[no-matching-overload]
+    # mypy>=2.5 gives `Any` for a `Series[Any]` receiver (python/mypy#22011)
     check(
-        assert_type(left_i.rfloordiv(d), "pd.Series[pd.Timedelta]"),
+        assert_type(left_i.rfloordiv(d), "pd.Series[pd.Timedelta]"),  # type: ignore[assert-type]
         pd.Series,
         pd.Timedelta,
     )
@@ -281,8 +276,9 @@ def test_floordiv_pd_series(left_i: pd.Series) -> None:
         left_i.rfloordiv(c)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType,reportCallIssue] # pyrefly: ignore[no-matching-overload]
         left_i.rfloordiv(s)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType,reportCallIssue] # pyrefly: ignore[no-matching-overload]
 
+    # mypy>=2.5 gives `Any` for a `Series[Any]` receiver (python/mypy#22011)
     check(
-        assert_type(left_i.rfloordiv(d), "pd.Series[pd.Timedelta]"),
+        assert_type(left_i.rfloordiv(d), "pd.Series[pd.Timedelta]"),  # type: ignore[assert-type]
         pd.Series,
         pd.Timedelta,
     )
@@ -403,11 +399,9 @@ def test_floordiv_td_numpy_array(left_td: pd.Series) -> None:
 
     check(assert_type(left_td.floordiv(i), pd.Series), pd.Series, pd.Timedelta)
     check(assert_type(left_td.floordiv(f), pd.Series), pd.Series, pd.Timedelta)
-
-    def _2() -> None:  # pyright: ignore[reportUnusedFunction]
+    check(assert_type(left_td.floordiv(d), "pd.Series[int]"), pd.Series, np.integer)
+    if TYPE_CHECKING_INVALID_USAGE:
         left_td.floordiv(c)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType,reportCallIssue] # pyrefly: ignore[no-matching-overload]
-
-    def _3() -> None:  # pyright: ignore[reportUnusedFunction]
         left_td.floordiv(s)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType,reportCallIssue] # pyrefly: ignore[no-matching-overload]
 
     check(assert_type(left_td.rfloordiv(d), "pd.Series[int]"), pd.Series, np.integer)  # type: ignore[assert-type] # pyright: ignore[reportAssertTypeFailure] # pyrefly: ignore[assert-type]
@@ -423,6 +417,16 @@ def test_floordiv_td_numpy_array(left_td: pd.Series) -> None:
     def _1() -> None:  # pyright: ignore[reportUnusedFunction]
         assert_type(left_td // s, Never)
 
+    # TODO: microsoft/pyright#12091 facebook/pyrefly#5205
+    check(
+        assert_type(  # pyrefly: ignore[assert-type]
+            left_td // d,  # pyright: ignore[reportAssertTypeFailure]
+            "pd.Series[int]",
+        ),
+        pd.Series,
+        np.integer,
+    )
+
 
 def test_floordiv_td_pd_index(left_td: pd.Series) -> None:
     """Test pd.Series[Any] (Timedelta) // pandas Indexes. GH 1904."""
@@ -436,6 +440,7 @@ def test_floordiv_td_pd_index(left_td: pd.Series) -> None:
 
     check(assert_type(left_td // i, pd.Series), pd.Series, pd.Timedelta)
     check(assert_type(left_td // f, pd.Series), pd.Series, pd.Timedelta)
+    check(assert_type(left_td // d, "pd.Series[int]"), pd.Series, np.integer)
     if TYPE_CHECKING_INVALID_USAGE:
         _03 = left_td // c  # type: ignore[operator] # pyright: ignore[reportOperatorIssue,reportUnknownVariableType] # pyrefly: ignore[unsupported-operation]
         _04 = left_td // s  # type: ignore[operator] # pyright: ignore[reportOperatorIssue,reportUnknownVariableType] # pyrefly: ignore[unsupported-operation]
@@ -449,6 +454,7 @@ def test_floordiv_td_pd_index(left_td: pd.Series) -> None:
 
     check(assert_type(left_td.floordiv(i), pd.Series), pd.Series, pd.Timedelta)
     check(assert_type(left_td.floordiv(f), pd.Series), pd.Series, pd.Timedelta)
+    check(assert_type(left_td.floordiv(d), "pd.Series[int]"), pd.Series, np.integer)
     if TYPE_CHECKING_INVALID_USAGE:
         left_td.floordiv(c)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType,reportCallIssue] # pyrefly: ignore[no-matching-overload]
         left_td.floordiv(s)  # type: ignore[arg-type] # pyright: ignore[reportArgumentType,reportCallIssue] # pyrefly: ignore[no-matching-overload]

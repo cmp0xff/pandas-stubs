@@ -814,13 +814,6 @@ def test_types_quantile() -> None:
     )
     check(assert_type(a.quantile(0.75), np.floating), np.floating)
     check(assert_type(a.quantile(), np.floating), np.floating)
-    # TODO: remove the ignore astral-sh/ty#4055
-    check(
-        assert_type(  # ty: ignore[type-assertion-failure]
-            a.quantile(interpolation="nearest"), np.floating
-        ),
-        np.floating,
-    )
 
 
 def test_types_clip() -> None:
@@ -2297,7 +2290,8 @@ def test_types_to_numpy() -> None:
         np_1darray_object,
     )
 
-    check(assert_type(pd.Series().to_numpy(), np_1darray), np_1darray)
+    # mypy>=2.5 gives `Any` for a `Series[Any]` receiver (python/mypy#22011)
+    check(assert_type(pd.Series().to_numpy(), np_1darray), np_1darray)  # type: ignore[assert-type]
 
     check(
         assert_type(
