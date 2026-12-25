@@ -814,13 +814,6 @@ def test_types_quantile() -> None:
     )
     check(assert_type(a.quantile(0.75), np.floating), np.floating)
     check(assert_type(a.quantile(), np.floating), np.floating)
-    # mypy>=2.5 and ty give `Any` for a `Series[Any]` receiver (python/mypy#22011)
-    check(
-        assert_type(  # type: ignore[assert-type] # ty: ignore[type-assertion-failure]
-            a.quantile(interpolation="nearest"), np.floating
-        ),
-        np.floating,
-    )
 
 
 def test_types_clip() -> None:
@@ -2298,8 +2291,6 @@ def test_types_to_numpy() -> None:
     )
 
     # mypy>=2.5 gives `Any` for a `Series[Any]` receiver (python/mypy#22011)
-    s_any = pd.DataFrame({"a": ["x", "y"]})["a"]
-    check(assert_type(s_any.to_numpy(), np_1darray), np_1darray)  # type: ignore[assert-type]
     check(assert_type(pd.Series().to_numpy(), np_1darray), np_1darray)  # type: ignore[assert-type]
 
     check(

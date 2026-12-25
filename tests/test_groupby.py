@@ -66,9 +66,7 @@ GB_S = cast(
 
 
 def s2scalar(val: Series) -> float:
-    # TODO: remove ty ignore astral-sh/ty#4360 astral-sh/ty#4135
-    # mypy>=2.5 gives `Any` for a `Series[Any]` receiver (python/mypy#22011)
-    return val.mean()  # type: ignore[no-any-return] # ty: ignore[unsound-return]
+    return float(val.mean())
 
 
 def test_frame_groupby_resample() -> None:

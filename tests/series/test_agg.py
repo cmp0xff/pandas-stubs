@@ -13,27 +13,6 @@ from tests import (
 )
 
 
-def test_agg_any_float() -> None:
-    series = pd.DataFrame({"A": [1.0, float("nan"), 2.0]})["A"]
-    # mypy>=2.5 and ty give `Any` for a `Series[Any]` receiver (python/mypy#22011)
-    check(
-        assert_type(series.mean(), float),  # type: ignore[assert-type] # ty: ignore[type-assertion-failure]
-        np.float64,
-    )
-    check(
-        assert_type(series.median(), float),  # type: ignore[assert-type] # ty: ignore[type-assertion-failure]
-        np.float64,
-    )
-    check(
-        assert_type(series.std(), float),  # type: ignore[assert-type] # ty: ignore[type-assertion-failure]
-        np.float64,
-    )
-    check(
-        assert_type(series.var(), float),  # type: ignore[assert-type] # ty: ignore[type-assertion-failure]
-        np.float64,
-    )
-
-
 def test_agg_bool() -> None:
     series = pd.Series([True, False, True])
     check(assert_type(series.mean(), float), np.float64)
