@@ -1385,6 +1385,26 @@ class Series(IndexOpsMixin[S1], ElementOpsMixin[S1], NDFrame):
         *args: Any,
         **kwargs: Any,
     ) -> DataFrame: ...
+    # by_row=False passes the whole Series to func and returns its result as is
+    @overload
+    def apply(
+        self,
+        func: Callable[Concatenate[Series[S1], ...], _T],
+        args: SequenceNotStr[Any] = ...,
+        *,
+        by_row: Literal[False],
+        **kwargs: Any,
+    ) -> _T: ...
+    # mypy cannot infer a lambda against Concatenate, so keep this plain arm
+    @overload
+    def apply(  # pyright: ignore[reportOverlappingOverload]
+        self,
+        func: Callable[[Series[S1]], _T],
+        args: SequenceNotStr[Any] = ...,
+        *,
+        by_row: Literal[False],
+        **kwargs: Any,
+    ) -> _T: ...
     @overload
     def apply(
         self,
@@ -1398,6 +1418,8 @@ class Series(IndexOpsMixin[S1], ElementOpsMixin[S1], NDFrame):
             | None,
         ],
         args: SequenceNotStr[Any] = ...,
+        *,
+        by_row: Literal["compat"] = "compat",
         **kwargs: Any,
     ) -> Series: ...
     @overload
@@ -1405,6 +1427,8 @@ class Series(IndexOpsMixin[S1], ElementOpsMixin[S1], NDFrame):
         self,
         func: Callable[..., BaseOffset],
         args: SequenceNotStr[Any] = ...,
+        *,
+        by_row: Literal["compat"] = "compat",
         **kwargs: Any,
     ) -> Series[BaseOffset]: ...
     @overload
@@ -1412,6 +1436,8 @@ class Series(IndexOpsMixin[S1], ElementOpsMixin[S1], NDFrame):
         self,
         func: Callable[..., Series],
         args: SequenceNotStr[Any] = ...,
+        *,
+        by_row: Literal["compat"] = "compat",
         **kwargs: Any,
     ) -> DataFrame: ...
     @final

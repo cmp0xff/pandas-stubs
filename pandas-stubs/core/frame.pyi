@@ -1601,6 +1601,7 @@ class DataFrame(NDFrame, OpsMixin, _GetItemHack):
         raw: _bool = ...,
         result_type: None = None,
         args: SequenceNotStr[Any] = ...,
+        by_row: Literal[False, "compat"] = "compat",
         **kwargs: Any,
     ) -> Self: ...
     @overload
@@ -1612,6 +1613,7 @@ class DataFrame(NDFrame, OpsMixin, _GetItemHack):
         raw: _bool = ...,
         result_type: None = None,
         args: SequenceNotStr[Any] = ...,
+        by_row: Literal[False, "compat"] = "compat",
         **kwargs: Any,
     ) -> Series[S2]: ...
     # Since non-scalar type T is not supported in Series[T],
@@ -1624,6 +1626,7 @@ class DataFrame(NDFrame, OpsMixin, _GetItemHack):
         raw: _bool = ...,
         result_type: None = None,
         args: SequenceNotStr[Any] = ...,
+        by_row: Literal[False, "compat"] = "compat",
         **kwargs: Any,
     ) -> Series: ...
 
@@ -1636,6 +1639,7 @@ class DataFrame(NDFrame, OpsMixin, _GetItemHack):
         axis: Axis = 0,
         raw: _bool = ...,
         args: SequenceNotStr[Any] = ...,
+        by_row: Literal[False, "compat"] = "compat",
         *,
         result_type: Literal["expand", "reduce"],
         **kwargs: Any,
@@ -1647,6 +1651,7 @@ class DataFrame(NDFrame, OpsMixin, _GetItemHack):
         axis: Axis = 0,
         raw: _bool = ...,
         args: SequenceNotStr[Any] = ...,
+        by_row: Literal[False, "compat"] = "compat",
         *,
         result_type: Literal["expand"],
         **kwargs: Any,
@@ -1658,6 +1663,7 @@ class DataFrame(NDFrame, OpsMixin, _GetItemHack):
         axis: Axis = 0,
         raw: _bool = ...,
         args: SequenceNotStr[Any] = ...,
+        by_row: Literal[False, "compat"] = "compat",
         *,
         result_type: Literal["reduce"],
         **kwargs: Any,
@@ -1671,6 +1677,7 @@ class DataFrame(NDFrame, OpsMixin, _GetItemHack):
         axis: Axis = 0,
         raw: _bool = ...,
         args: SequenceNotStr[Any] = ...,
+        by_row: Literal[False, "compat"] = "compat",
         *,
         result_type: Literal["broadcast"],
         **kwargs: Any,
@@ -1684,6 +1691,7 @@ class DataFrame(NDFrame, OpsMixin, _GetItemHack):
         axis: AxisIndex = 0,
         raw: _bool = ...,
         args: SequenceNotStr[Any] = ...,
+        by_row: Literal[False, "compat"] = "compat",
         *,
         result_type: Literal["reduce"],
         **kwargs: Any,
@@ -1699,6 +1707,7 @@ class DataFrame(NDFrame, OpsMixin, _GetItemHack):
         raw: _bool = ...,
         result_type: None = None,
         args: SequenceNotStr[Any] = ...,
+        by_row: Literal[False, "compat"] = "compat",
         axis: AxisColumn,
         **kwargs: Any,
     ) -> Series[S2]: ...
@@ -1710,6 +1719,7 @@ class DataFrame(NDFrame, OpsMixin, _GetItemHack):
         raw: _bool = ...,
         result_type: None = None,
         args: SequenceNotStr[Any] = ...,
+        by_row: Literal[False, "compat"] = "compat",
         axis: AxisColumn,
         **kwargs: Any,
     ) -> Series: ...
@@ -1721,6 +1731,7 @@ class DataFrame(NDFrame, OpsMixin, _GetItemHack):
         raw: _bool = ...,
         result_type: None = None,
         args: SequenceNotStr[Any] = ...,
+        by_row: Literal[False, "compat"] = "compat",
         axis: AxisColumn,
         **kwargs: Any,
     ) -> Self: ...
@@ -1734,6 +1745,7 @@ class DataFrame(NDFrame, OpsMixin, _GetItemHack):
         raw: _bool = ...,
         result_type: None = None,
         args: SequenceNotStr[Any] = ...,
+        by_row: Literal[False, "compat"] = "compat",
         **kwargs: Any,
     ) -> Series: ...
 
@@ -1745,6 +1757,7 @@ class DataFrame(NDFrame, OpsMixin, _GetItemHack):
         *,
         raw: _bool = ...,
         args: SequenceNotStr[Any] = ...,
+        by_row: Literal[False, "compat"] = "compat",
         axis: AxisColumn,
         result_type: Literal["reduce"],
         **kwargs: Any,
